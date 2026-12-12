@@ -1,5 +1,7 @@
 # @openagents/plugin-abilities
 
+> **OpenCode V2 entrypoint.** `src/opencode-plugin.ts` uses `@opencode/plugin` 2.5.x, `ctx.session.hook("prompt")`, `ctx.tool.hook`, `ctx.tool.transform`, and `ctx.event.subscribe`. The internal `src/plugin.ts` class remains V1-shaped for its existing unit tests; it is not the OpenCode entrypoint.
+
 Enforced, validated workflows for OpenCode agents.
 
 ## Overview
@@ -19,14 +21,18 @@ Add to your `opencode.json`:
 
 ```json
 {
-  "plugin": [
-    "file://./packages/plugin-abilities/src/opencode-plugin.ts"
-  ],
-  "abilities": {
-    "enabled": true,
-    "auto_trigger": true,
-    "enforcement": "strict"
-  }
+  "plugins": [
+    {
+      "package": "./packages/plugin-abilities",
+      "options": {
+        "abilities": {
+          "enabled": true,
+          "auto_trigger": true,
+          "enforcement": "strict"
+        }
+      }
+    }
+  ]
 }
 ```
 
@@ -217,13 +223,13 @@ settings:
 
 ### How Enforcement Works
 
-1. **tool.execute.before** - Blocks tools based on current step type:
+1. **ctx.tool.hook("execute.before")** - Blocks tools based on current step type:
    - Script steps: Block ALL tools (script runs deterministically)
    - Agent steps: Allow only agent invocation tools (task, background_task)
    - Approval steps: Block until user approves
    - Skill steps: Allow only skill-loading tools
 
-2. **chat.message** - Injects ability context into every message:
+2. **ctx.session.hook("prompt")** - Injects ability context into every message:
    - Shows current ability name and progress
    - Shows current step instructions
    - Reminds AI what to do next

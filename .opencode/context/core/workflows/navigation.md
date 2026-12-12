@@ -11,7 +11,7 @@
 | File | Topic | Priority | Load When |
 |------|-------|----------|-----------|
 | `code-review.md` | Code review process | ⭐⭐⭐⭐ | Reviewing code |
-| `task-delegation-basics.md` | Core delegation workflow | ⭐⭐⭐⭐ | Using task tool |
+| `task-delegation-basics.md` | Core delegation workflow | ⭐⭐⭐⭐ | Using subagent tool |
 | `task-delegation-specialists.md` | When to delegate to whom | ⭐⭐⭐⭐ | Choosing specialist |
 | `task-delegation-caching.md` | Context caching | ⭐⭐⭐ | Repeated tasks |
 | `external-libraries-workflow.md` | External library process | ⭐⭐⭐⭐ | External packages |

@@ -61,8 +61,8 @@ Feature Request
 ### Input Format
 
 ```javascript
-task(
-  subagent_type="ArchitectureAnalyzer",
+subagent(
+  agent="ArchitectureAnalyzer",
   description="Analyze architecture for {feature}",
   prompt="Analyze domain structure for {feature}.
          Requirements: {requirements}
@@ -177,7 +177,7 @@ StoryMapper maps user stories to bounded contexts for service boundary alignment
 
 ### Related Files
 
-- Agent definition: `@.opencode/agent/subagents/planning/architecture-analyzer.md`
+- Agent definition: `@.opencode/agents/subagents/planning/architecture-analyzer.md`
 - DDD patterns: Discovered via ContextScout
 - Task schema: `@.opencode/context/core/task-management/standards/enhanced-task-schema.md`
 
@@ -203,8 +203,8 @@ StoryMapper maps user stories to bounded contexts for service boundary alignment
 ### Input Format
 
 ```javascript
-task(
-  subagent_type="StoryMapper",
+subagent(
+  agent="StoryMapper",
   description="Map user journeys for {feature}",
   prompt="Transform user requirements into user journeys, epics, and stories for {feature}.
          Requirements: {requirements}
@@ -375,7 +375,7 @@ TaskManager converts stories into implementation subtasks.
 
 ### Related Files
 
-- Agent definition: `@.opencode/agent/subagents/planning/story-mapper.md`
+- Agent definition: `@.opencode/agents/subagents/planning/story-mapper.md`
 - User journey patterns: Discovered via ContextScout
 - Story format standards: Discovered via ContextScout
 
@@ -401,8 +401,8 @@ TaskManager converts stories into implementation subtasks.
 ### Input Format
 
 ```javascript
-task(
-  subagent_type="PrioritizationEngine",
+subagent(
+  agent="PrioritizationEngine",
   description="Prioritize backlog for {feature}",
   prompt="Score and prioritize backlog items for {feature} using RICE and WSJF.
          Input: {path-to-story-mapper-output}
@@ -553,7 +553,7 @@ TaskManager creates subtasks for MVP features first.
 
 ### Related Files
 
-- Agent definition: `@.opencode/agent/subagents/planning/prioritization-engine.md`
+- Agent definition: `@.opencode/agents/subagents/planning/prioritization-engine.md`
 - Business goals: Discovered via ContextScout
 - Prioritization frameworks: RICE (Intercom), WSJF (SAFe)
 
@@ -580,8 +580,8 @@ TaskManager creates subtasks for MVP features first.
 ### Input Format
 
 ```javascript
-task(
-  subagent_type="ContractManager",
+subagent(
+  agent="ContractManager",
   description="Define API contracts for {service}",
   prompt="Create API contracts for {service} to enable parallel development.
          Bounded contexts: {contexts-from-architecture-analyzer}
@@ -714,7 +714,7 @@ TaskManager creates parallel frontend/backend subtasks using contracts.
 
 ### Related Files
 
-- Agent definition: `@.opencode/agent/subagents/planning/contract-manager.md`
+- Agent definition: `@.opencode/agents/subagents/planning/contract-manager.md`
 - API design patterns: Discovered via ContextScout
 - OpenAPI specification: https://spec.openapis.org/oas/v3.0.3
 - Contract testing: Pact (https://docs.pact.io/)
@@ -742,8 +742,8 @@ TaskManager creates parallel frontend/backend subtasks using contracts.
 ### Input Format
 
 ```javascript
-task(
-  subagent_type="ADRManager",
+subagent(
+  agent="ADRManager",
   description="Document decision for {topic}",
   prompt="Create ADR for {decision topic}.
          Context: {problem statement}
@@ -888,7 +888,7 @@ Tasks reference ADRs for implementation constraints.
 
 ### Related Files
 
-- Agent definition: `@.opencode/agent/subagents/planning/adr-manager.md`
+- Agent definition: `@.opencode/agents/subagents/planning/adr-manager.md`
 - ADR format standards: Discovered via ContextScout
 - ADR examples: `docs/adr/` directory
 - Lightweight ADR format: https://adr.github.io/
@@ -951,8 +951,8 @@ Tasks reference ADRs for implementation constraints.
 
 ```javascript
 // Before any planning work
-task(
-  subagent_type="ContextScout",
+subagent(
+  agent="ContextScout",
   description="Find context for {agent-task}",
   prompt="Find {standards/patterns/conventions} for {agent-task}.
          I need to understand {specific-requirements}."
@@ -1112,13 +1112,13 @@ task(
 
 ## Related Documentation
 
-- **ArchitectureAnalyzer**: `@.opencode/agent/subagents/planning/architecture-analyzer.md`
-- **StoryMapper**: `@.opencode/agent/subagents/planning/story-mapper.md`
-- **PrioritizationEngine**: `@.opencode/agent/subagents/planning/prioritization-engine.md`
-- **ContractManager**: `@.opencode/agent/subagents/planning/contract-manager.md`
-- **ADRManager**: `@.opencode/agent/subagents/planning/adr-manager.md`
-- **ContextScout**: `@.opencode/agent/subagents/core/context-scout.md`
-- **TaskManager**: `@.opencode/agent/subagents/core/task-manager.md`
+- **ArchitectureAnalyzer**: `@.opencode/agents/subagents/planning/architecture-analyzer.md`
+- **StoryMapper**: `@.opencode/agents/subagents/planning/story-mapper.md`
+- **PrioritizationEngine**: `@.opencode/agents/subagents/planning/prioritization-engine.md`
+- **ContractManager**: `@.opencode/agents/subagents/planning/contract-manager.md`
+- **ADRManager**: `@.opencode/agents/subagents/planning/adr-manager.md`
+- **ContextScout**: `@.opencode/agents/subagents/core/context-scout.md`
+- **TaskManager**: `@.opencode/agents/subagents/core/task-manager.md`
 
 ---
 

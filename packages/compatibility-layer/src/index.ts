@@ -11,7 +11,7 @@
  * import { loadAgent, registry, CursorAdapter } from '@openagents-control/compatibility-layer';
  * 
  * // Load an OAC agent
- * const agent = await loadAgent('.opencode/agent/opencoder.md');
+ * const agent = await loadAgent('.opencode/agents/opencoder.md');
  * 
  * // Convert to Cursor format
  * const cursorAdapter = registry.get('cursor');
@@ -48,10 +48,10 @@ export * from "./types.js";
  * import { loadAgent, loadAgents } from '@openagents-control/compatibility-layer';
  * 
  * // Load single agent
- * const agent = await loadAgent('.opencode/agent/opencoder.md');
+ * const agent = await loadAgent('.opencode/agents/opencoder.md');
  * 
  * // Load all agents from directory
- * const agents = await loadAgents('.opencode/agent/');
+ * const agents = await loadAgents('.opencode/agents/');
  * ```
  */
 export {

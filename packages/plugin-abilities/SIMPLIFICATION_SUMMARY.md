@@ -1,3 +1,5 @@
+> **Internal core / legacy terminology.** `src/plugin.ts` and the unit tests retain V1-shaped hook names as an internal test harness. The OpenCode V2 runtime entrypoint is `src/opencode-plugin.ts`.
+
 # Abilities Plugin - Simplification Summary
 
 ## What We Did

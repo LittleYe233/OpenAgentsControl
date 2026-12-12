@@ -5,7 +5,7 @@
 Test suite for the system builder agent.
 
 **Agent Path**: `meta/system-builder`  
-**Agent File**: `.opencode/agent/meta/system-builder.md`
+**Agent File**: `.opencode/agents/meta/system-builder.md`
 
 ## Test Coverage
 

@@ -1,3 +1,5 @@
+> **Internal core / legacy terminology.** `src/plugin.ts` and the unit tests retain V1-shaped hook names as an internal test harness. The OpenCode V2 runtime entrypoint is `src/opencode-plugin.ts`.
+
 # Abilities Plugin: Architecture & System Overview
 
 ## Executive Summary
@@ -805,7 +807,7 @@ bun test
 - Check `max_retries` configured
 
 ### Plugin crashes OpenCode
-- Check hook signatures match SDK (`@opencode-ai/plugin`)
+- Check hook signatures match SDK (`@opencode/plugin`)
 - Ensure all hooks have try-catch blocks
 - Check console for error messages
 

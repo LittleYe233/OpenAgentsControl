@@ -5,7 +5,7 @@
 ### Step 1: Create Your Command (Template Only)
 
 ```markdown
-# .opencode/command/security/scan.md
+# .opencode/commands/security/scan.md
 ---
 description: "Security vulnerability scan"
 # NO agent field - let caller decide
@@ -26,7 +26,7 @@ Check for:
 ### Step 2: Create Your Subagent
 
 ```markdown
-# .opencode/agent/security/scanner.md
+# .opencode/agents/security/scanner.md
 ---
 mode: "subagent"
 description: "Security vulnerability detection specialist"
@@ -134,7 +134,7 @@ Subagent executes → Returns result → Main agent responds to user
 ### 1. Command Template
 
 ```markdown
-# .opencode/command/test/generate.md
+# .opencode/commands/test/generate.md
 ---
 description: "Generate comprehensive unit tests"
 ---
@@ -157,7 +157,7 @@ Requirements:
 ### 2. Subagent
 
 ```markdown
-# .opencode/agent/testing/generator.md
+# .opencode/agents/testing/generator.md
 ---
 mode: "subagent"
 description: "Use AFTER writing new code to generate comprehensive tests"
@@ -250,7 +250,7 @@ Main Agent (reads AGENTS.md, sees testing workflow):
   )
 
 Command System:
-  - Loads .opencode/command/test/generate.md
+  - Loads .opencode/commands/test/generate.md
   - Replaces $1 with "src/services/payment.ts"
   - Attaches payment.ts file
   - Finds existing test files in same directory

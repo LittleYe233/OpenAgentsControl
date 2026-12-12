@@ -3724,7 +3724,7 @@ Custom agents migrated:
 
 **Issue**: Alice has very old custom agent (v0.3.x format)
 
-**Location**: `/Users/alice/.opencode/agent/legacy-agent.md`
+**Location**: `/Users/alice/.opencode/agents/legacy-agent.md`
 
 **Action Required**:
 1. Update to v1.0.0 format
@@ -3782,7 +3782,7 @@ Can you handle this today? Let me know if you need help.
 
 # Contact Alice
 slack-send @alice "Hey Alice, found an old custom agent during migration:
-  /Users/alice/.opencode/agent/legacy-agent.md
+  /Users/alice/.opencode/agents/legacy-agent.md
 
 Is this still needed? If not, we can remove it.
 If yes, needs update to v1.0.0 format (I can help).

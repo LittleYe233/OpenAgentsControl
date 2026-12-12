@@ -145,8 +145,8 @@ Key Validations:
 
 ## Related Documentation
 
-- [OpenCoder Agent](.opencode/agent/core/opencoder.md)
-- [ContextScout Agent](.opencode/agent/ContextScout.md)
+- [OpenCoder Agent](.opencode/agents/core/opencoder.md)
+- [ContextScout Agent](.opencode/agents/ContextScout.md)
 - [OpenAgent Integration Tests](../../openagent/tests/contextscout-integration/)
 - [ContextScout Tests](../../../ContextScout/tests/)
 

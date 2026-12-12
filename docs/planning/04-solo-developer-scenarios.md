@@ -131,7 +131,7 @@ oac search react
 oac add frontend-specialist
 
 ✓ Downloaded frontend-specialist v1.2.0
-✓ Installed to .opencode/agent/
+✓ Installed to .opencode/agents/
 ✓ Ready to use!
 
 💡 Try: Ask your IDE about "React component patterns"
@@ -142,7 +142,7 @@ oac add frontend-specialist
 oac remove frontend-specialist
 
 ⚠ This will remove:
-  - .opencode/agent/frontend-specialist.md
+  - .opencode/agents/frontend-specialist.md
   - Related context files (2)
 
 ? Are you sure? (y/N) y
@@ -369,7 +369,7 @@ oac add frontend-specialist
   ✓ frontend-specialist (local)
 
 # Agent resolution:
-# 1. Check local (.opencode/agent/)
+# 1. Check local (.opencode/agents/)
 # 2. Fall back to global (~/.config/oac/)
 ```
 
@@ -643,7 +643,7 @@ oac try frontend-specialist
 oac add frontend-specialist --from-preview
 
 ✓ Converted preview to permanent install
-✓ Installed to .opencode/agent/
+✓ Installed to .opencode/agents/
 ```
 
 **Alternative: Sandbox Mode**:
@@ -1753,7 +1753,7 @@ oac doctor
    Line 45: Invalid YAML frontmatter
    Expected 'permissions:', found 'permisions:'
    
-   Location: .opencode/agent/core/openagent.md:45
+   Location: .opencode/agents/core/openagent.md:45
    
 ? Fix automatically? (Y/n) y
 
@@ -1767,7 +1767,7 @@ oac doctor
 # Choose "restore last working version"
 
 ✓ Restored from backup
-  .opencode/agent/core/openagent.md
+  .opencode/agents/core/openagent.md
   ← .opencode/.backups/openagent.md.2026-02-14-07-00
   
 ✅ Fixed!
@@ -1791,7 +1791,7 @@ oac doctor
   > No, show me the error
 
 Error location:
-  File: .opencode/agent/core/openagent.md
+  File: .opencode/agents/core/openagent.md
   Line 45: permisions:
            ^^^^^^^^^^
   Expected: permissions:

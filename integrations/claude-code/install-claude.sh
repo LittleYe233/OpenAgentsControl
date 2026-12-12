@@ -15,7 +15,7 @@ NC='\033[0m' # No Color
 # Determine paths
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-OPENCODE_DIR="$REPO_ROOT/.opencode/agent"
+OPENCODE_DIR="$REPO_ROOT/.opencode/agents"
 CONVERTER_DIR="$SCRIPT_DIR/converter"
 PLUGIN_DEST="$HOME/.claude/plugins/openagents-control-bridge"
 NODE_BIN="${NODE_BIN:-node}"

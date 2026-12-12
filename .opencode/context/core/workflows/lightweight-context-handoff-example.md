@@ -12,7 +12,7 @@ This document shows a complete orchestrator workflow using the lightweight conte
 ### Step 1: Initialize Context Index
 
 ```typescript
-import { createContextIndex } from './@.opencode/skill/task-management/scripts/context-index';
+import { createContextIndex } from './@.opencode/skills/task-management/scripts/context-index';
 
 // Create lightweight index with initial context
 const result = createContextIndex('auth-system', {
@@ -58,7 +58,7 @@ const result = createContextIndex('auth-system', {
 ### Step 2: Get Context for ArchitectureAnalyzer
 
 ```typescript
-import { getContextForAgent } from './@.opencode/skill/task-management/scripts/context-index';
+import { getContextForAgent } from './@.opencode/skills/task-management/scripts/context-index';
 
 const archContext = getContextForAgent('auth-system', 'ArchitectureAnalyzer');
 
@@ -87,8 +87,8 @@ const archContext = getContextForAgent('auth-system', 'ArchitectureAnalyzer');
 ### Step 3: Delegate to ArchitectureAnalyzer
 
 ```typescript
-task(
-  subagent_type="ArchitectureAnalyzer",
+subagent(
+  agent="ArchitectureAnalyzer",
   description="Analyze authentication system architecture",
   prompt=`
     Analyze the architecture for implementing JWT authentication.
@@ -113,7 +113,7 @@ task(
 ### Step 4: ArchitectureAnalyzer Completes → Update Index
 
 ```typescript
-import { addAgentOutput } from './@.opencode/skill/task-management/scripts/context-index';
+import { addAgentOutput } from './@.opencode/skills/task-management/scripts/context-index';
 
 // Read ArchitectureAnalyzer output
 const archOutput = JSON.parse(
@@ -189,8 +189,8 @@ const storyContext = getContextForAgent('auth-system', 'StoryMapper');
 ### Step 6: Delegate to StoryMapper
 
 ```typescript
-task(
-  subagent_type="StoryMapper",
+subagent(
+  agent="StoryMapper",
   description="Create user story map for authentication",
   prompt=`
     Create a user story map for JWT authentication system.
@@ -266,8 +266,8 @@ const prioContext = getContextForAgent('auth-system', 'PrioritizationEngine');
 ### Step 9: Delegate to PrioritizationEngine
 
 ```typescript
-task(
-  subagent_type="PrioritizationEngine",
+subagent(
+  agent="PrioritizationEngine",
   description="Prioritize authentication stories",
   prompt=`
     Prioritize user stories for authentication system.
@@ -352,8 +352,8 @@ const taskContext = getContextForAgent('auth-system', 'TaskManager');
 ### Step 12: Delegate to TaskManager
 
 ```typescript
-task(
-  subagent_type="TaskManager",
+subagent(
+  agent="TaskManager",
   description="Break down authentication into subtasks",
   prompt=`
     Create task breakdown for JWT authentication system.
@@ -433,8 +433,8 @@ const taskJson = JSON.parse(
 for (let seq = 1; seq <= taskJson.subtask_count; seq++) {
   const subtaskPath = `.tmp/tasks/auth-system/subtask_${seq.toString().padStart(2, '0')}.json`;
   
-  task(
-    subagent_type="CoderAgent",
+  subagent(
+    agent="CoderAgent",
     description=`Implement subtask ${seq}`,
     prompt=`
       Implement the subtask defined in: ${subtaskPath}
@@ -557,7 +557,7 @@ import {
   createContextIndex, 
   addAgentOutput, 
   getContextForAgent 
-} from './@.opencode/skill/task-management/scripts/context-index';
+} from './@.opencode/skills/task-management/scripts/context-index';
 
 // 1. Initialize
 createContextIndex(feature, { contextFiles, referenceFiles });
@@ -576,8 +576,8 @@ for (const agentType of agentTypes) {
   const context = getContextForAgent(feature, agentType);
   
   // Delegate with minimal context
-  const result = task(
-    subagent_type=agentType,
+  const result = subagent(
+    agent=agentType,
     description=`Execute ${agentType} for ${feature}`,
     prompt=`
       Context files: ${context.contextFiles.join(', ')}

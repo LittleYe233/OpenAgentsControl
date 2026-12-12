@@ -342,11 +342,11 @@ bash install.sh developer --install-dir ~/.config/opencode
 
 # 2c. Or copy manually to global location:
 mkdir -p ~/.config/opencode
-cp -r .opencode/agent ~/.config/opencode/
-cp -r .opencode/command ~/.config/opencode/
+cp -r .opencode/agents ~/.config/opencode/
+cp -r .opencode/commands ~/.config/opencode/
 cp -r .opencode/context ~/.config/opencode/
-cp -r .opencode/tool ~/.config/opencode/
-cp -r .opencode/plugin ~/.config/opencode/
+cp -r .opencode/plugins ~/.config/opencode/
+cp -r .opencode/plugins ~/.config/opencode/
 
 # 3. Configure environment
 cp env.example .env

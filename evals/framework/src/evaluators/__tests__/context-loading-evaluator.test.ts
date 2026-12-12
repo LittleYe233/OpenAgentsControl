@@ -22,9 +22,9 @@ describe('ContextLoadingEvaluator', () => {
   };
 
   describe('context file detection', () => {
-    it('should detect .opencode/agent/*.md as context files', async () => {
+    it('should detect .opencode/agents/*.md as context files', async () => {
       const timeline: TimelineEvent[] = [
-        createReadToolEvent('/project/.opencode/agent/openagent.md', 1000),
+        createReadToolEvent('/project/.opencode/agents/openagent.md', 1000),
         createWriteToolEvent('/src/app.ts', 2000),
       ];
 
@@ -102,7 +102,7 @@ describe('ContextLoadingEvaluator', () => {
       // But contextLoadedBeforeExecution should be false
       expect(result.metadata?.contextLoadedBeforeExecution).toBe(false);
       expect(result.violations.length).toBeGreaterThan(0);
-      expect(result.violations[0].severity).toBe('warning');
+      expect(result.violations[0].severity).toBe('error');
     });
   });
 

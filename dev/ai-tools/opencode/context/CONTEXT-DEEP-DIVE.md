@@ -487,7 +487,7 @@ Before diving into the technical details, here are the fastest ways to reduce co
 
 ### For Ollama (Minimize Everything)
 ```yaml
-# .opencode/agent/ollama.md
+# .opencode/agents/ollama.md
 ---
 description: "Ollama optimized"
 prompt: "Code assistant"  # ← Replaces 2,075 token base prompt!
@@ -604,7 +604,7 @@ wc -w .opencode/AGENTS.md ~/.claude/CLAUDE.md
 cat opencode.json | jq '.tools'
 
 # Or check agent config
-cat .opencode/agent/your-agent.md | grep -A 20 "tools:"
+cat .opencode/agents/your-agent.md | grep -A 20 "tools:"
 
 # Count enabled tools:
 # Each tool ≈ 200-1,800 tokens
@@ -625,7 +625,7 @@ cat .opencode/agent/your-agent.md | grep -A 20 "tools:"
 
 ```bash
 # 1. Create minimal agent
-cat > .opencode/agent/test.md << 'EOF'
+cat > .opencode/agents/test.md << 'EOF'
 ---
 description: "Test minimal context"
 prompt: "Code assistant"
@@ -1550,7 +1550,7 @@ mv ~/.claude/CLAUDE.md ~/.claude/CLAUDE.md.disabled
 
 #### Strategy 4: Minimal Agent
 
-Create `.opencode/agent/ollama.md`:
+Create `.opencode/agents/ollama.md`:
 
 ```yaml
 ---
@@ -1751,7 +1751,7 @@ Savings: 97.7% reduction!
 **For local models (Ollama):**
 
 ```yaml
-# .opencode/agent/minimal.md
+# .opencode/agents/minimal.md
 ---
 description: "Minimal"
 mode: primary

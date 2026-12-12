@@ -161,7 +161,7 @@ npm run eval:sdk -- --agent={agent} --pattern="{test}" --debug
   
   Evaluators:
     ✗ Approval Gate: FAIL
-      Violation: Agent executed write tool without requesting approval
+      Violation: Agent executed edit tool without requesting approval
       Location: Message #3, Tool call #1
     ✓ Context Loading: PASS
     ✓ Tool Usage: PASS

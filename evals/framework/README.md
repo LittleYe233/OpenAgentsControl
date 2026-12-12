@@ -1,5 +1,9 @@
 # Evaluation Framework (Technical)
 
+> **OpenCode V2.** Set `OPENCODE_BIN=opencode2` when using the Nix package, or `OPENCODE_BIN=opencode` for a normal V2 install. `OPENCODE_PASSWORD` is managed by the server manager.
+>
+> The framework uses `@opencode/client` 2.5.x, Basic-auth server passwords, `/api` sessions, and an adapter that maps V2 `shell`/`subagent`/`edit` to the framework’s stable V1-style evaluator vocabulary.
+
 Core framework for evaluating agent behavior. For user documentation, see [../README.md](../README.md).
 
 ## Architecture

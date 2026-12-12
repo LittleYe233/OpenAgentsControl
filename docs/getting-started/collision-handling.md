@@ -129,17 +129,17 @@ Use when:
 ⚠ Found 8 file collision(s):
 
   Agents (2):
-    .opencode/agent/core/task-manager.md
-    .opencode/agent/core/opencoder.md
+    .opencode/agents/core/task-manager.md
+    .opencode/agents/core/opencoder.md
     
   Subagents (3):
-    .opencode/agent/subagents/reviewer.md
-    .opencode/agent/subagents/tester.md
-    .opencode/agent/subagents/coder-agent.md
+    .opencode/agents/subagents/reviewer.md
+    .opencode/agents/subagents/tester.md
+    .opencode/agents/subagents/coder-agent.md
     
   Commands (2):
-    .opencode/command/test.md
-    .opencode/command/commit.md
+    .opencode/commands/test.md
+    .opencode/commands/commit.md
     
   Context (1):
     .opencode/context/core/essential-patterns.md
@@ -169,7 +169,7 @@ Use when:
 ls -la .opencode.backup.*/
 
 # Restore one file
-cp .opencode.backup.20251118-143022/.opencode/agent/my-agent.md .opencode/agent/
+cp .opencode.backup.20251118-143022/.opencode/agents/my-agent.md .opencode/agents/
 
 # Restore everything
 rm -rf .opencode
@@ -179,7 +179,7 @@ mv .opencode.backup.20251118-143022/.opencode .opencode
 ### Update One File Only
 ```bash
 # Delete the file you want to update
-rm .opencode/agent/task-manager.md
+rm .opencode/agents/task-manager.md
 
 # Run installer with "Skip existing"
 # Only the deleted file gets reinstalled
@@ -188,7 +188,7 @@ rm .opencode/agent/task-manager.md
 ### See What Changed
 ```bash
 # Compare with backup
-diff .opencode/agent/my-agent.md .opencode.backup.*/agent/my-agent.md
+diff .opencode/agents/my-agent.md .opencode.backup.*/agent/my-agent.md
 
 # Or use git
 git diff .opencode/

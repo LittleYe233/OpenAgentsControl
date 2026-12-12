@@ -186,7 +186,7 @@ $ npm run eval:sdk -- --subagent=contextscout
 ## Documentation Updates
 
 ### Added Testing Instructions
-Updated `.opencode/agent/ContextScout.md`:
+Updated `.opencode/agents/ContextScout.md`:
 
 ```yaml
 # Testing
@@ -228,7 +228,7 @@ The framework properly:
 
 1. `evals/framework/src/sdk/run-sdk-tests.ts` - Added contextscout to maps
 2. `evals/framework/src/sdk/test-runner.ts` - Added contextscout to agentMap
-3. `.opencode/agent/ContextScout.md` - Added testing instructions
+3. `.opencode/agents/ContextScout.md` - Added testing instructions
 4. `.opencode/context/openagents-repo/guides/testing-subagents.md` - Updated guide
 
 ---

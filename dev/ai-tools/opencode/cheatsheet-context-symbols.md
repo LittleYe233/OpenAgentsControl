@@ -1,3 +1,5 @@
+> **V1 documentation (deprecated).** This file describes the OpenCode 1.x plugin or subagent API. For OpenCode V2, use `@opencode/plugin` with `Plugin.define({ id, setup })` and see https://opencode.ai/v2/docs/build/plugins. V2 tool actions are `shell`, `edit`, `subagent`, and custom tools are registered with `ctx.tool.transform`.
+
 # OpenCode Context Reference Cheat Sheet
 
 > **Purpose**: Master reference for defining files, agents, and tools in prompts that work seamlessly with OpenCode's automatic tool resolution.
@@ -15,7 +17,7 @@
 | **Sub-Agent (Invoke)** | `task(subagent_type="name")` | ❌ No | ✅ Yes (task tool) | Delegate tasks |
 | **Shell Command** | `` !`command` `` | ✅ Yes | ❌ No | Inline command output |
 | **Config File** | `instructions: []` in `opencode.json` | ✅ Yes | ❌ No | Always-needed context |
-| **Agent (Markdown)** | `.opencode/agent/**/*.md` | ✅ Auto-registered | ❌ No | Define agents |
+| **Agent (Markdown)** | `.opencode/agents/**/*.md` | ✅ Auto-registered | ❌ No | Define agents |
 
 ---
 
@@ -25,7 +27,7 @@
 1. **@ in agent markdown** = Just informational text
 2. **@ in user prompt** = OpenCode processes it (loads files/metadata)
 3. **To invoke agents** = Always use `task` tool
-4. **Agent names** = Full path from `.opencode/agent/` directory
+4. **Agent names** = Full path from `.opencode/agents/` directory
 5. **Don't use @ to list agents** in your prompt - it's confusing!
 
 The `@` symbol only has special meaning in **USER PROMPTS**, not in **AGENT SYSTEM PROMPTS**.
@@ -1410,15 +1412,15 @@ All the markdown content becomes the agent's system prompt.
 ```
 
 **How OpenCode determines agent names (from source code):**
-1. Scans `.opencode/agent/**/*.md` files recursively
+1. Scans `.opencode/agents/**/*.md` files recursively
 2. Parses YAML frontmatter (between `---` markers) for config
 3. Uses markdown content as the agent's system prompt
 4. Agent name = file path from `agent/` directory (minus `.md`)
 
 **Examples:**
-- File: `.opencode/agent/task-manager.md` → Name: `task-manager`
-- File: `.opencode/agent/TaskManager.md` → Name: `TaskManager`
-- File: `.opencode/agent/code/reviewer.md` → Name: `code/reviewer`
+- File: `.opencode/agents/task-manager.md` → Name: `task-manager`
+- File: `.opencode/agents/TaskManager.md` → Name: `TaskManager`
+- File: `.opencode/agents/code/reviewer.md` → Name: `code/reviewer`
 
 **No opencode.json needed!** Everything is in markdown.
 
@@ -1443,8 +1445,8 @@ Have @orchestration-agent coordinate the work
 ## 📋 Context Files (Load FIRST)
 
 **Agent Documentation** (optional - only if you need to understand agent capabilities):
-- @.opencode/agent/orchestration-agent.md - Main agent guidelines
-- @.opencode/agent/TaskManager.md - Task breakdown process
+- @.opencode/agents/orchestration-agent.md - Main agent guidelines
+- @.opencode/agents/TaskManager.md - Task breakdown process
 
 **Project Documentation**:
 - @docs/coding-standards.md
@@ -1462,7 +1464,7 @@ Files: !`find src/dashboard -name "*.ts"`
 
 **IMPORTANT**: Agent is defined in a MARKDOWN file. The agent name comes from the file path!
 
-**File location**: `.opencode/agent/TaskManager.md`
+**File location**: `.opencode/agents/TaskManager.md`
 **Agent name**: `TaskManager` (path from `agent/` directory)
 **Format**: Markdown with YAML frontmatter
 
@@ -1710,7 +1712,7 @@ From @.opencode/agents/orchestration-agent.md:
 
 | What | File Syntax | Agent Invocation |
 |------|-------------|------------------|
-| Load agent docs | `@.opencode/agent/TaskManager.md` | N/A |
+| Load agent docs | `@.opencode/agents/TaskManager.md` | N/A |
 | Invoke task-manager | N/A | `task(subagent_type="TaskManager", ...)` |
 | Reference in text | "the task-manager agent" or "TaskManager" | N/A |
 | Load project docs | `@docs/standards.md` | N/A |

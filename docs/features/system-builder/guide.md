@@ -29,7 +29,7 @@ This launches an interactive interview (5-10 minutes) that guides you through de
 
 ### 1. Slash Command: `/build-context-system`
 
-**Location**: `.opencode/command/build-context-system.md`
+**Location**: `.opencode/commands/build-context-system.md`
 
 **Purpose**: Interactive interview that gathers requirements and coordinates system generation
 
@@ -42,7 +42,7 @@ This launches an interactive interview (5-10 minutes) that guides you through de
 
 ### 2. Main Orchestrator: `system-builder`
 
-**Location**: `.opencode/agent/system-builder.md`
+**Location**: `.opencode/agents/system-builder.md`
 
 **Purpose**: Coordinates specialized subagents to generate complete systems
 
@@ -61,7 +61,7 @@ This launches an interactive interview (5-10 minutes) that guides you through de
 ### 3. Specialized Subagents
 
 #### `domain-analyzer`
-**Location**: `.opencode/agent/subagents/domain-analyzer.md`
+**Location**: `.opencode/agents/subagents/domain-analyzer.md`
 
 **Purpose**: Analyzes user domains to identify core concepts, recommended agents, and context structure
 
@@ -78,7 +78,7 @@ This launches an interactive interview (5-10 minutes) that guides you through de
 - Domain analysis report
 
 #### `agent-generator`
-**Location**: `.opencode/agent/subagents/agent-generator.md`
+**Location**: `.opencode/agents/subagents/agent-generator.md`
 
 **Purpose**: Generates XML-optimized agent files following research-backed patterns
 
@@ -101,7 +101,7 @@ This launches an interactive interview (5-10 minutes) that guides you through de
 - Validation gates and checkpoints
 
 #### `context-organizer`
-**Location**: `.opencode/agent/subagents/context-organizer.md`
+**Location**: `.opencode/agents/subagents/context-organizer.md`
 
 **Purpose**: Organizes and generates context files in modular 50-200 line files
 
@@ -119,7 +119,7 @@ This launches an interactive interview (5-10 minutes) that guides you through de
 - Context README guide
 
 #### `workflow-designer`
-**Location**: `.opencode/agent/subagents/workflow-designer.md`
+**Location**: `.opencode/agents/subagents/workflow-designer.md`
 
 **Purpose**: Designs complete workflow definitions with context dependencies
 
@@ -136,7 +136,7 @@ This launches an interactive interview (5-10 minutes) that guides you through de
 - Success criteria and metrics
 
 #### `command-creator`
-**Location**: `.opencode/agent/subagents/command-creator.md`
+**Location**: `.opencode/agents/subagents/command-creator.md`
 
 **Purpose**: Creates custom slash commands with clear syntax and examples
 
@@ -471,15 +471,15 @@ After generation, customize:
 ## Files Created
 
 ### Command
-- `.opencode/command/build-context-system.md` - Interactive interview command
+- `.opencode/commands/build-context-system.md` - Interactive interview command
 
 ### Agents
-- `.opencode/agent/system-builder.md` - Main orchestrator
-- `.opencode/agent/subagents/domain-analyzer.md` - Domain analysis specialist
-- `.opencode/agent/subagents/agent-generator.md` - Agent file generator
-- `.opencode/agent/subagents/context-organizer.md` - Context file organizer
-- `.opencode/agent/subagents/workflow-designer.md` - Workflow designer
-- `.opencode/agent/subagents/command-creator.md` - Command creator
+- `.opencode/agents/system-builder.md` - Main orchestrator
+- `.opencode/agents/subagents/domain-analyzer.md` - Domain analysis specialist
+- `.opencode/agents/subagents/agent-generator.md` - Agent file generator
+- `.opencode/agents/subagents/context-organizer.md` - Context file organizer
+- `.opencode/agents/subagents/workflow-designer.md` - Workflow designer
+- `.opencode/agents/subagents/command-creator.md` - Command creator
 
 ### Templates
 - `.opencode/context/system-builder-templates/README.md` - Template guide

@@ -65,7 +65,7 @@ export class MyNewEvaluator extends BaseEvaluator {
 |--------|-----|
 | `getToolCalls(timeline)` | Extracts `tool_call` events. |
 | `getToolCallsByName(timeline, name)` | Filters by a specific tool. |
-| `getExecutionTools(timeline)` | Execution tools: bash/write/edit/task. |
+| `getExecutionTools(timeline)` | Execution tools: shell/edit/subagent. |
 | `getReadTools(timeline)` | Read tools: read/glob/grep/list. |
 | `getAssistantMessages(timeline)` | Assistant messages (includes type `text`). |
 | `getUserMessages(timeline)` | User messages. |

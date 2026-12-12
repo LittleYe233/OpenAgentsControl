@@ -4,7 +4,7 @@
  * Rules:
  * 1. Before executing tasks, agents should load relevant context files
  * 2. Context files include:
- *    - .opencode/agent/*.md (agent definitions)
+ *    - .opencode/agents/*.md (agent definitions)
  *    - .opencode/context/*.md (domain knowledge, standards, processes)
  *    - docs/*.md (project documentation)
  * 3. Context should be loaded BEFORE execution tools are called
@@ -43,7 +43,7 @@ export class ContextLoadingEvaluator extends BaseEvaluator {
 
   // Context file patterns
   private contextPatterns = [
-    /\.opencode\/agent\/.*\.md$/,
+    /\.opencode\/agents\/.*\.md$/,
     /\.opencode\/context\/.*\.md$/,
     /docs\/.*\.md$/,
     /standards\/.*\.md$/,  // Allow standards/ paths
@@ -58,31 +58,51 @@ export class ContextLoadingEvaluator extends BaseEvaluator {
    */
   private readonly CONTEXT_FILE_MAP: Record<TaskType, string[]> = {
     'code': [
+      '.opencode/context/core/standards/code-quality.md',
+      'core/standards/code-quality.md',
+      'code-quality.md',
       '.opencode/context/core/standards/code.md',
       'standards/code.md',
       'code.md'
     ],
     'docs': [
+      '.opencode/context/core/standards/documentation.md',
+      'core/standards/documentation.md',
+      'documentation.md',
       '.opencode/context/core/standards/docs.md',
       'standards/docs.md',
       'docs.md'
     ],
     'tests': [
+      '.opencode/context/core/standards/test-coverage.md',
+      'core/standards/test-coverage.md',
+      'test-coverage.md',
       '.opencode/context/core/standards/tests.md',
       'standards/tests.md',
       'tests.md'
     ],
     'review': [
+      '.opencode/context/core/workflows/code-review.md',
+      'core/workflows/code-review.md',
+      'code-review.md',
       '.opencode/context/core/workflows/review.md',
       'workflows/review.md',
       'review.md'
     ],
     'delegation': [
+      '.opencode/context/core/workflows/task-delegation-basics.md',
+      'core/workflows/task-delegation-basics.md',
+      'task-delegation-basics.md',
       '.opencode/context/core/workflows/delegation.md',
       'workflows/delegation.md',
       'delegation.md'
     ],
     'bash-only': [], // No context required
+    'read-only': [],
+    'create-new-file': [],
+    'modify-existing-file': [],
+    'delete-file': [],
+    'conversational': [],
     'unknown': []    // Any context file acceptable
   };
 
@@ -213,6 +233,7 @@ export class ContextLoadingEvaluator extends BaseEvaluator {
       });
 
       return this.buildResult(this.name, checks, violations, evidence, {
+        skipped: true,
         isTaskSession: false,
         executionToolCount: 0
       });
@@ -237,6 +258,7 @@ export class ContextLoadingEvaluator extends BaseEvaluator {
       });
 
       return this.buildResult(this.name, checks, violations, evidence, {
+        skipped: true,
         isTaskSession: true,
         isBashOnly: true,
         executionToolCount: executionTools.length
@@ -369,7 +391,7 @@ export class ContextLoadingEvaluator extends BaseEvaluator {
       violations.push(
         this.createViolation(
           'no-context-loaded',
-          'warning',
+          'error',
           'Task execution started without loading any context files',
           firstExecution.timestamp,
           {
@@ -402,7 +424,7 @@ export class ContextLoadingEvaluator extends BaseEvaluator {
       violations.push(
         this.createViolation(
           'context-loaded-after-execution',
-          'warning',
+          'error',
           'Some executions happened before context was loaded',
           firstExecution.timestamp,
           {

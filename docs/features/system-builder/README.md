@@ -318,17 +318,17 @@ Generated systems score 8+/10 on:
 ## System Components
 
 ### Command
-- `.opencode/command/build-context-system.md` - Entry point
+- `.opencode/commands/build-context-system.md` - Entry point
 
 ### Main Orchestrator
-- `.opencode/agent/system-builder.md` - Coordinates generation
+- `.opencode/agents/system-builder.md` - Coordinates generation
 
 ### Specialized Subagents
-- `.opencode/agent/subagents/domain-analyzer.md` - Domain analysis
-- `.opencode/agent/subagents/agent-generator.md` - Agent generation
-- `.opencode/agent/subagents/context-organizer.md` - Context organization
-- `.opencode/agent/subagents/workflow-designer.md` - Workflow design
-- `.opencode/agent/subagents/command-creator.md` - Command creation
+- `.opencode/agents/subagents/domain-analyzer.md` - Domain analysis
+- `.opencode/agents/subagents/agent-generator.md` - Agent generation
+- `.opencode/agents/subagents/context-organizer.md` - Context organization
+- `.opencode/agents/subagents/workflow-designer.md` - Workflow design
+- `.opencode/agents/subagents/command-creator.md` - Command creation
 
 ### Templates
 - `.opencode/context/system-builder-templates/` - Reusable patterns
@@ -413,7 +413,7 @@ Generated systems score 8+/10 on:
 **Solution**: Stage 2.5 should detect domain type. Verify domain classification logic.
 
 **Issue**: Doesn't integrate with existing agents  
-**Solution**: Check that existing agents are in `.opencode/agent/` or `.opencode/agent/subagents/`
+**Solution**: Check that existing agents are in `.opencode/agents/` or `.opencode/agents/subagents/`
 
 **Issue**: Generated agents don't route correctly  
 **Solution**: Verify @ symbol usage and context level specifications in agent files

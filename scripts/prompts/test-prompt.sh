@@ -34,7 +34,7 @@ MODEL=""  # Will be set from metadata or user input
 
 # Paths
 PROMPTS_DIR="$ROOT_DIR/.opencode/prompts"
-AGENT_DIR="$ROOT_DIR/.opencode/agent"
+AGENT_DIR="$ROOT_DIR/.opencode/agents"
 EVALS_DIR="$ROOT_DIR/evals/framework"
 RESULTS_FILE="$ROOT_DIR/evals/results/latest.json"
 
@@ -90,7 +90,7 @@ usage() {
     echo "  --help, -h         Show this help"
     echo ""
     echo -e "${BLUE}Architecture:${NC}"
-    echo "  • default = Canonical agent file (.opencode/agent/<agent>.md)"
+    echo "  • default = Canonical agent file (.opencode/agents/<agent>.md)"
     echo "  • Other variants = Model-specific optimizations (.opencode/prompts/<agent>/<model>.md)"
     echo "  • Results always saved to .opencode/prompts/<agent>/results/"
     echo ""

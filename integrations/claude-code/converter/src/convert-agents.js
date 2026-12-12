@@ -13,7 +13,7 @@ const path = require('path');
 // Configuration - Use absolute paths from the script location
 const SCRIPT_DIR = __dirname;
 const REPO_ROOT = path.resolve(path.join(SCRIPT_DIR, '../../../../'));
-const SOURCE_DIR = path.join(REPO_ROOT, '.opencode/agent');
+const SOURCE_DIR = path.join(REPO_ROOT, '.opencode/agents');
 const OUTPUT_DIR = path.join(SCRIPT_DIR, '../generated');
 
 const CLAUDE_AGENTS_DIR = path.join(OUTPUT_DIR, 'agents');

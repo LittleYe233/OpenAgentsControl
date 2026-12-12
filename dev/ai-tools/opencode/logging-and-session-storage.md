@@ -429,7 +429,7 @@ The `mode` field in assistant messages identifies which agent handled the messag
 | `task-manager` | 1 | Task management agent |
 | `plan` | 1 | Planning agent |
 
-**Note:** Agent mode names may vary based on your `.opencode/agent/` configuration.
+**Note:** Agent mode names may vary based on your `.opencode/agents/` configuration.
 
 ---
 
@@ -1434,7 +1434,7 @@ function getCachedSession(sessionID: string) {
 
 ## Integration with Validator Plugin
 
-The Agent Validator Plugin (`.opencode/plugin/agent-validator.ts`) provides real-time tracking that complements the session storage:
+The Agent Validator Plugin (`.opencode/plugins/agent-validator/index.ts`) provides real-time tracking that complements the session storage:
 
 **Session Storage (Native):**
 - ✅ Persistent across sessions
@@ -1681,7 +1681,7 @@ This foundation enables building robust evaluation frameworks, quality monitorin
 
 ## Related Documentation
 
-- [Agent Validator Plugin Guide](/.opencode/plugin/docs/VALIDATOR_GUIDE.md)
+- [Agent Validator Plugin Guide](/.opencode/plugins/agent-validator/docs/VALIDATOR_GUIDE.md)
 - [Building Plugins](./building-plugins.md)
 - [How Context Works](./how-context-works.md)
 - [Slash Commands and Subagents](./slash-commands-and-subagents.md)

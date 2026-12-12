@@ -26,8 +26,8 @@ OpenCode fires over 25 events that you can hook into. These are categorized belo
 - `session.compacted`: Session was compacted (context summarized).
 
 ## Tool Events (Interception)
-- `tool.execute.before`: Fired before a tool runs. **Can block execution** by throwing an error.
-- `tool.execute.after`: Fired after a tool completes with result.
+- `execute.before tool hook`: Fired before a tool runs. **Can block execution** by throwing an error.
+- `execute.after tool hook`: Fired after a tool completes with result.
 
 ## TUI Events
 - `tui.prompt.append`: Text appended to prompt input.
@@ -38,7 +38,7 @@ OpenCode fires over 25 events that you can hook into. These are categorized belo
 
 | Claude Hook | OpenCode Event |
 |---|---|
-| PreToolUse | tool.execute.before |
-| PostToolUse | tool.execute.after |
+| PreToolUse | execute.before tool hook |
+| PostToolUse | execute.after tool hook |
 | UserPromptSubmit | message.* events |
 | SessionEnd | session.idle |

@@ -128,7 +128,7 @@ Enabled tools:
 | Aspect | OAC | Cursor |
 |--------|-----|--------|
 | File format | Markdown with YAML frontmatter | Plain text with optional frontmatter |
-| File location | `.opencode/agent/*.md` | `.cursorrules` (project root) |
+| File location | `.opencode/agents/*.md` | `.cursorrules` (project root) |
 | Multiple agents | Supported | Single file only |
 | Permissions | Granular (allow/deny/ask per path) | Binary (on/off) |
 | Skills | Full system | Not supported |

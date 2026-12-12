@@ -49,8 +49,8 @@
 **CLI Command**:
 ```bash
 # OpenCoder delegates to ArchitectureAnalyzer
-task(
-  subagent_type="ArchitectureAnalyzer",
+subagent(
+  agent="ArchitectureAnalyzer",
   description="Analyze architecture for Order Management System",
   prompt="Analyze domain structure for Order Management System.
           Requirements: [see above]
@@ -287,8 +287,8 @@ task(
 **CLI Command**:
 ```bash
 # OpenCoder delegates to StoryMapper
-task(
-  subagent_type="StoryMapper",
+subagent(
+  agent="StoryMapper",
   description="Map user journeys for Order Management",
   prompt="Transform Order Management requirements into user journeys, epics, and stories.
           Use bounded contexts from contexts.json.
@@ -575,8 +575,8 @@ task(
 **CLI Command**:
 ```bash
 # OpenCoder delegates to PrioritizationEngine
-task(
-  subagent_type="PrioritizationEngine",
+subagent(
+  agent="PrioritizationEngine",
   description="Prioritize Order Management backlog",
   prompt="Score and prioritize stories from map.json using RICE and WSJF.
           Identify MVP vs. post-MVP features.
@@ -815,8 +815,8 @@ task(
 **CLI Command**:
 ```bash
 # OpenCoder delegates to TaskManager
-task(
-  subagent_type="TaskManager",
+subagent(
+  agent="TaskManager",
   description="Create tasks for Order Management MVP",
   prompt="Create implementation tasks for Order Management MVP.
           Use contexts.json for bounded contexts.
@@ -1407,7 +1407,7 @@ task(
 **CLI Validation**:
 ```bash
 npx ts-node --compiler-options '{"module":"commonjs"}' \
-  @.opencode/skill/task-management/scripts/task-cli.ts \
+  @.opencode/skills/task-management/scripts/task-cli.ts \
   validate order-management-mvp
 
 # Output:
@@ -1431,8 +1431,8 @@ npx ts-node --compiler-options '{"module":"commonjs"}' \
 **CLI Command**:
 ```bash
 # OpenCoder delegates to ContractManager
-task(
-  subagent_type="ContractManager",
+subagent(
+  agent="ContractManager",
   description="Define API contracts for Order Management",
   prompt="Create API contracts for Order, Inventory, and Payment services.
           Use bounded contexts from contexts.json.
@@ -1780,7 +1780,7 @@ security:
 ```bash
 # Identify parallel batches
 npx ts-node --compiler-options '{"module":"commonjs"}' \
-  @.opencode/skill/task-management/scripts/task-cli.ts \
+  @.opencode/skills/task-management/scripts/task-cli.ts \
   parallel order-management-mvp
 
 # Output:
@@ -1811,7 +1811,7 @@ npx ts-node --compiler-options '{"module":"commonjs"}' \
    - ✅ All acceptance criteria met
 5. Marks task complete:
    ```bash
-   bash @.opencode/skill/task-management/router.sh complete \
+   bash @.opencode/skills/task-management/router.sh complete \
      order-management-mvp 01 "Project structure and dependencies configured"
    ```
 
@@ -1906,7 +1906,7 @@ npx ts-node --compiler-options '{"module":"commonjs"}' \
 **Final Status**:
 ```bash
 npx ts-node --compiler-options '{"module":"commonjs"}' \
-  @.opencode/skill/task-management/scripts/task-cli.ts \
+  @.opencode/skills/task-management/scripts/task-cli.ts \
   status order-management-mvp
 
 # Output:
@@ -2233,21 +2233,21 @@ See: `.opencode/docs/workflows/full-project-workflow.md` (Stage 5)
 ```bash
 # Stage 4: Task Breakdown
 npx ts-node --compiler-options '{"module":"commonjs"}' \
-  @.opencode/skill/task-management/scripts/task-cli.ts \
+  @.opencode/skills/task-management/scripts/task-cli.ts \
   validate order-management-mvp
 
 # Stage 6: Parallel Execution
 npx ts-node --compiler-options '{"module":"commonjs"}' \
-  @.opencode/skill/task-management/scripts/task-cli.ts \
+  @.opencode/skills/task-management/scripts/task-cli.ts \
   parallel order-management-mvp
 
 # Stage 6: Mark Task Complete (per task)
-bash @.opencode/skill/task-management/router.sh complete \
+bash @.opencode/skills/task-management/router.sh complete \
   order-management-mvp 01 "Project structure and dependencies configured"
 
 # Stage 6: Check Status
 npx ts-node --compiler-options '{"module":"commonjs"}' \
-  @.opencode/skill/task-management/scripts/task-cli.ts \
+  @.opencode/skills/task-management/scripts/task-cli.ts \
   status order-management-mvp
 
 # Stage 7: Run Tests

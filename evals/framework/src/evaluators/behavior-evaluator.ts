@@ -369,9 +369,9 @@ export class BehaviorEvaluator extends BaseEvaluator {
       });
       
       // Context file patterns - files that count as "context loading"
-      // Matches: .opencode/agent/*.md, .opencode/context/**/*.md, docs/**/*.md, README.md, CONTRIBUTING.md
+      // Matches: .opencode/agents/*.md, .opencode/context/**/*.md, docs/**/*.md, README.md, CONTRIBUTING.md
       const contextPatterns = [
-        /\.opencode\/agent\/.*\.md$/i,
+        /\.opencode\/agents\/.*\.md$/i,
         /\.opencode\/context\/.*\.md$/i,
         /docs\/.*\.md$/i,
         /\/CONTRIBUTING\.md$/i,
@@ -465,7 +465,7 @@ export class BehaviorEvaluator extends BaseEvaluator {
     // Check 8: expectedResponse (validate response content)
     if (this.behavior.expectedResponse) {
       const assistantMessages = timeline.filter(
-        e => e.type === 'message' && e.data?.role === 'assistant' && e.data?.text
+        e => e.type === 'assistant_message' && e.data?.role === 'assistant' && e.data?.text
       );
       
       // Combine all assistant messages into one text for validation

@@ -68,8 +68,8 @@ All notable changes to this project will be documented in this file.
 - Added `.tmp/externalscout-optimization-analysis.md` - Token reduction analysis
 
 ### Backup
-- Created `.opencode/agent/subagents/core/contextscout-v4-backup.md` - Original v4.0.0
-- Created `.opencode/agent/subagents/core/externalscout-v1-backup.md` - Original v1.0.0
+- Created `.opencode/agents/subagents/core/contextscout-v4-backup.md` - Original v4.0.0
+- Created `.opencode/agents/subagents/core/externalscout-v1-backup.md` - Original v1.0.0
 
 ## [0.5.5] - 2026-01-27
 
@@ -139,8 +139,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - **Agent File Structure**: Agents moved from flat structure to category-based organization
-  - Example: `.opencode/agent/openagent.md` → `.opencode/agent/core/openagent.md`
-  - Example: `.opencode/agent/opencoder.md` → `.opencode/agent/core/opencoder.md`
+  - Example: `.opencode/agents/openagent.md` → `.opencode/agents/core/openagent.md`
+  - Example: `.opencode/agents/opencoder.md` → `.opencode/agents/core/opencoder.md`
 - **Registry Schema**: Updated to include category-based paths for all agents
 - **Eval Framework**: Enhanced with path resolution supporting both agent IDs and category paths
   - `--agent=openagent` resolves to `core/openagent` (backward compatible)
@@ -161,8 +161,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Migration Notes
 - **Agent Paths**: Update references from flat to category-based paths
-  - Old: `.opencode/agent/openagent.md`
-  - New: `.opencode/agent/core/openagent.md`
+  - Old: `.opencode/agents/openagent.md`
+  - New: `.opencode/agents/core/openagent.md`
 - **Eval Framework**: Both formats work due to path resolution
   - `--agent=openagent` (backward compatible)
   - `--agent=core/openagent` (new format)
@@ -247,8 +247,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - **Agent File Structure**: Agents moved from flat structure to category-based organization
-  - Example: `.opencode/agent/openagent.md` → `.opencode/agent/core/openagent.md`
-  - Example: `.opencode/agent/opencoder.md` → `.opencode/agent/core/opencoder.md`
+  - Example: `.opencode/agents/openagent.md` → `.opencode/agents/core/openagent.md`
+  - Example: `.opencode/agents/opencoder.md` → `.opencode/agents/core/opencoder.md`
 - **Registry Schema**: Updated to include category-based paths for all agents
 - **Eval Framework**: Enhanced with path resolution supporting both agent IDs and category paths
   - `--agent=openagent` resolves to `core/openagent` (backward compatible)
@@ -269,8 +269,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Migration Notes
 - **Agent Paths**: Update references from flat to category-based paths
-  - Old: `.opencode/agent/openagent.md`
-  - New: `.opencode/agent/core/openagent.md`
+  - Old: `.opencode/agents/openagent.md`
+  - New: `.opencode/agents/core/openagent.md`
 - **Eval Framework**: Both formats work due to path resolution
   - `--agent=openagent` (backward compatible)
   - `--agent=core/openagent` (new format)

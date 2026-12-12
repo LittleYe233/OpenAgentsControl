@@ -66,9 +66,14 @@ hooks:
 ---
 name: debugger
 description: Debugging specialist for errors and test failures
-tools: Read, Edit, Bash, Grep, Glob
-model: inherit
-permissionMode: default
+mode: subagent
+permissions:
+  - action: edit
+    resource: "*"
+    effect: allow
+  - action: shell
+    resource: "*"
+    effect: ask
 ---
 
 You are an expert debugger...

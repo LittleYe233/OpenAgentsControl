@@ -20,12 +20,12 @@
 
 ```
 .opencode/
-├── agent/           # AI agents for specific tasks
+├── agents/          # AI agents for specific tasks
 │   ├── subagents/   # Specialized subagents
 │   └── *.md         # Primary agents
-├── command/         # Slash commands
+├── commands/        # Slash commands
 ├── context/         # Knowledge base for agents
-└── plugin/          # Extensions and integrations
+└── plugins/         # Extensions and integrations
 
 tasks/               # Task management files
 ```
@@ -36,9 +36,14 @@ tasks/               # Task management files
 ```markdown
 ---
 description: "What this agent does"
-mode: primary|subagent
-tools: [read, edit, bash, etc.]
-permissions: [security restrictions]
+mode: primary
+permissions:
+  - action: shell
+    resource: "*"
+    effect: ask
+  - action: edit
+    resource: "**/*.env*"
+    effect: deny
 ---
 
 # Agent Name

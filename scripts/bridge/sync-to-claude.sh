@@ -3,7 +3,7 @@
 # sync-to-claude.sh
 # Syncs OpenCode Agents to Claude Code plugin directory
 
-SOURCE_DIR=".opencode/agent"
+SOURCE_DIR=".opencode/agents"
 DEST_DIR=".opencode/integrations/claude-code/agents"
 CLAUDE_DIR=".claude/plugins/openagent"
 
@@ -14,7 +14,7 @@ mkdir -p "$DEST_DIR"
 
 # 1. Sync Subagents (Core logic)
 echo "📦 Syncing subagents..."
-cp .opencode/agent/subagents/core/*.md "$DEST_DIR/" 2>/dev/null
+cp .opencode/agents/subagents/core/*.md "$DEST_DIR/" 2>/dev/null
 
 # 2. Sync Category Agents (Convert to Claude Subagents)
 # Note: We rename them to be flatter for Claude's /agents menu

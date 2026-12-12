@@ -19,7 +19,7 @@ Migrate your OpenAgents Control (OAC) agent configurations to Windsurf format. T
 One command converts your OAC agent to Windsurf:
 
 ```bash
-oac convert --from oac --to windsurf --input .opencode/agent/my-agent.md --output .windsurf/
+oac convert --from oac --to windsurf --input .opencode/agents/my-agent.md --output .windsurf/
 ```
 
 **Output:**
@@ -123,7 +123,7 @@ contexts:
 | Aspect | OAC | Windsurf |
 |--------|-----|----------|
 | **Format** | Markdown + YAML frontmatter | JSON |
-| **Location** | `.opencode/agent/*.md` | `.windsurf/config.json` or `.windsurf/agents/*.json` |
+| **Location** | `.opencode/agents/*.md` | `.windsurf/config.json` or `.windsurf/agents/*.json` |
 | **Temperature** | Numeric (0.0-2.0) | String: `low`, `medium`, `high` |
 | **Permissions** | Granular (allow/deny/ask per path) | Binary (on/off) |
 | **Hooks** | Full support | Not supported |
@@ -381,7 +381,7 @@ The CLI outputs warnings for feature degradation:
 **Solution:**
 ```bash
 # Validate your source OAC file first
-oac validate .opencode/agent/my-agent.md
+oac validate .opencode/agents/my-agent.md
 
 # Check for YAML syntax errors in frontmatter
 ```
@@ -445,7 +445,7 @@ cp .opencode/context/*.md .windsurf/context/
 
 1. **Run the migration:**
    ```bash
-   oac convert --from oac --to windsurf --input .opencode/agent/ --output .windsurf/
+   oac convert --from oac --to windsurf --input .opencode/agents/ --output .windsurf/
    ```
 
 2. **Review warnings** for feature degradation

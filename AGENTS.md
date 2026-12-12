@@ -134,8 +134,10 @@ OpenAgentsControl/
 │   │   └── logging/         # Logging utilities
 │   └── package.json
 ├── .opencode/               # Agent definitions & contexts
-│   ├── agent/               # Agent configurations
+│   ├── agents/              # Agent configurations
+│   ├── commands/            # Slash commands
 │   ├── context/             # Context files (patterns, standards)
+│   ├── plugins/             # V2 plugins
 │   └── skills/              # Agent skills
 └── packages/                # Shared packages
 ```

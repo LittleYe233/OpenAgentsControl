@@ -254,7 +254,7 @@ Tests validate that proper agent behavior doesn't trigger violations:
 Tests use:
 - Real OpenCode server
 - Real LLM (grok-code-fast)
-- Real SDK (`@opencode-ai/sdk`)
+- Real SDK (`@opencode/client` in V2)
 - Real sessions
 - Real evaluators
 

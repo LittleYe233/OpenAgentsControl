@@ -288,9 +288,9 @@ npm run eval:sdk -- --agent=ContextScout --pattern="03-bad-request-handling.yaml
 
 ## Related Documentation
 
-- [ContextScout Agent](.opencode/agent/ContextScout.md)
-- [OpenAgent Workflow](.opencode/agent/core/openagent.md)
-- [OpenCoder Workflow](.opencode/agent/core/opencoder.md)
+- [ContextScout Agent](.opencode/agents/ContextScout.md)
+- [OpenAgent Workflow](.opencode/agents/core/openagent.md)
+- [OpenCoder Workflow](.opencode/agents/core/opencoder.md)
 - [Eval Framework Concepts](.opencode/context/openagents-repo/core-concepts/evals.md)
 - [Test Plan](evals/agents/core/openagent/tests/contextscout-integration-test-plan.md)
 

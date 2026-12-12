@@ -111,12 +111,12 @@ Evaluators are rules that validate agent behavior. Each evaluator checks for spe
 
 **Validates**:
 - Agent proposes plan before executing
-- User approves before write/edit/bash operations
+- User approves before edit/shell operations
 - No auto-execution without approval
 
 **Violation Example**:
 ```
-Agent executed write tool without requesting approval first
+Agent executed edit tool without requesting approval first
 ```
 
 ---
@@ -132,7 +132,7 @@ Agent executed write tool without requesting approval first
 
 **Violation Example**:
 ```
-Agent executed write tool without loading required context: core/standards/code-quality.md
+Agent executed edit tool without loading required context: core/standards/code-quality.md
 ```
 
 ---
@@ -141,14 +141,14 @@ Agent executed write tool without loading required context: core/standards/code-
 **Purpose**: Ensures agent uses appropriate tools
 
 **Validates**:
-- Uses `read` instead of `bash cat`
-- Uses `list` instead of `bash ls`
-- Uses `grep` instead of `bash grep`
+- Uses `read` instead of `shell cat`
+- Uses `glob` instead of `shell ls`
+- Uses `grep` instead of `shell grep`
 - Proper tool selection for tasks
 
 **Violation Example**:
 ```
-Agent used bash tool for reading file instead of read tool
+Agent used shell tool for reading file instead of read tool
 ```
 
 ---
@@ -285,7 +285,7 @@ expectations:
 ```yaml
 expectations:
   - type: tool_usage
-    tools: ["read", "write"]
+    tools: ["read", "edit"]
     min_count: 1
 ```
 
@@ -331,7 +331,7 @@ Status: FAIL ✗
 
 Evaluators:
   ✗ Approval Gate: FAIL
-    Violation: Agent executed write tool without requesting approval
+    Violation: Agent executed edit tool without requesting approval
     Location: Message #3, Tool call #1
   ✓ Context Loading: PASS
   ✓ Tool Usage: PASS

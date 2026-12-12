@@ -109,7 +109,7 @@ hooks: {"PreToolUse": [{"matcher": "edit", "hooks": [{"type": "command", "comman
 | Aspect | OAC | Claude Code |
 |--------|-----|-------------|
 | File format | Markdown + YAML frontmatter | Markdown + YAML frontmatter |
-| File location | `.opencode/agent/*.md` | `.claude/agents/*.md` (subagents) or `.claude/config.json` (primary) |
+| File location | `.opencode/agents/*.md` | `.claude/agents/*.md` (subagents) or `.claude/config.json` (primary) |
 | Multiple agents | Supported | Supported (as subagents) |
 | Permissions | Granular (allow/deny/ask per path) | Binary (permissionMode) |
 | Skills | Full system | Supported (`.claude/skills/`) |

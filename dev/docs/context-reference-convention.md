@@ -116,9 +116,9 @@ Load patterns from @/Users/username/.config/opencode/context/core/essential-patt
 
 The transformation applies to **EVERY** file during installation:
 
-- ✅ Agent files (`.opencode/agent/*.md`)
-- ✅ Subagent files (`.opencode/agent/subagents/*.md`)
-- ✅ Command files (`.opencode/command/*.md`)
+- ✅ Agent files (`.opencode/agents/*.md`)
+- ✅ Subagent files (`.opencode/agents/subagents/*.md`)
+- ✅ Command files (`.opencode/commands/*.md`)
 - ✅ Context files (`.opencode/context/**/*.md`)
 - ✅ Any other markdown files
 
@@ -268,7 +268,7 @@ grep -E '@[^~$]' file.md | grep -v '@.opencode/context/'
 
 ### Example 1: Agent File
 
-**File:** `.opencode/agent/core/openagent.md`
+**File:** `.opencode/agents/core/openagent.md`
 
 ```markdown
 # OpenAgent
@@ -303,7 +303,7 @@ Load project context from @/Users/username/.config/opencode/context/project/proj
 
 ### Example 2: Command File
 
-**File:** `.opencode/command/commit.md`
+**File:** `.opencode/commands/commit.md`
 
 ```markdown
 # Commit Command

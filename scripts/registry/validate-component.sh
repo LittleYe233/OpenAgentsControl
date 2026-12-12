@@ -45,7 +45,7 @@ validate_markdown_frontmatter() {
     fi
     
     # For agents, check for mode
-    if [[ "$file" == *"/agent/"* ]] && [[ "$file" != *"/subagents/"* ]]; then
+    if [[ "$file" == *"/agents/"* ]] && [[ "$file" != *"/agents/subagents/"* ]]; then
         if ! echo "$frontmatter" | grep -q "^mode:"; then
             print_warning "Missing 'mode' in agent frontmatter of $file"
         fi
@@ -77,9 +77,9 @@ validate_directory_structure() {
     
     local required_dirs=(
         ".opencode"
-        ".opencode/agent"
-        ".opencode/command"
-        ".opencode/tool"
+        ".opencode/agents"
+        ".opencode/commands"
+        ".opencode/plugins"
     )
     
     for dir in "${required_dirs[@]}"; do
@@ -92,12 +92,12 @@ validate_directory_structure() {
     
     # Check for category subdirectories (optional but recommended)
     local category_dirs=(
-        ".opencode/agent/core"
-        ".opencode/agent/development"
-        ".opencode/agent/content"
-        ".opencode/agent/data"
-        ".opencode/agent/learning"
-        ".opencode/agent/product"
+        ".opencode/agents/core"
+        ".opencode/agents/development"
+        ".opencode/agents/content"
+        ".opencode/agents/data"
+        ".opencode/agents/learning"
+        ".opencode/agents/product"
     )
     
     local found_categories=0

@@ -102,15 +102,13 @@ extract_metadata_from_file() {
 detect_component_type() {
     local path=$1
     
-    if [[ "$path" == *"/agent/subagents/"* ]]; then
+    if [[ "$path" == *"/agents/subagents/"* ]]; then
         echo "subagent"
-    elif [[ "$path" == *"/agent/"* ]]; then
+    elif [[ "$path" == *"/agents/"* ]]; then
         echo "agent"
-    elif [[ "$path" == *"/command/"* ]]; then
+    elif [[ "$path" == *"/commands/"* ]]; then
         echo "command"
-    elif [[ "$path" == *"/tool/"* ]]; then
-        echo "tool"
-    elif [[ "$path" == *"/plugin/"* ]]; then
+    elif [[ "$path" == *"/plugins/"* ]]; then
         echo "plugin"
     elif [[ "$path" == *"/context/"* ]]; then
         echo "context"
@@ -136,7 +134,7 @@ scan_for_new_components() {
     registry_paths=$(jq -r '.components | to_entries[] | .value[] | .path' "$REGISTRY_FILE" 2>/dev/null | sort -u)
     
     # Scan .opencode directory
-    local categories=("agent" "command" "tool" "plugin" "context")
+    local categories=("agents" "commands" "plugins" "context" "skills")
     
     for category in "${categories[@]}"; do
         local category_dir="$REPO_ROOT/.opencode/$category"

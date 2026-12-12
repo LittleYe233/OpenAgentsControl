@@ -339,7 +339,7 @@ tags:
 
 ## Resources
 
-- **OpenAgent Prompt**: `.opencode/agent/openagent.md`
+- **OpenAgent Prompt**: `.opencode/agents/openagent.md`
 - **Test Framework**: `evals/framework/`
 - **How Tests Work**: `evals/HOW_TESTS_WORK.md`
 - **OpenAgent Rules**: `evals/agents/openagent/docs/OPENAGENT_RULES.md`

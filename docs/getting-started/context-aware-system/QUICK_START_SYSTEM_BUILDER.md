@@ -241,7 +241,7 @@ Options:
 /process-order "ORD-12345"
 
 **Review your orchestrator:**
-cat .opencode/agent/ecommerce-orchestrator.md
+cat .opencode/agents/ecommerce-orchestrator.md
 
 **Your system is production-ready!** 🎉
 ```
@@ -351,8 +351,8 @@ When you install **advanced** profile, you get:
 ## 📚 Learn More
 
 - **Full Documentation**: `SYSTEM_BUILDER_REGISTRATION.md`
-- **Architecture Details**: `.opencode/agent/system-builder.md`
-- **Command Reference**: `.opencode/command/build-context-system.md`
+- **Architecture Details**: `.opencode/agents/system-builder.md`
+- **Command Reference**: `.opencode/commands/build-context-system.md`
 
 ---
 

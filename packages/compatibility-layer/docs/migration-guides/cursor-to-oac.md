@@ -119,7 +119,7 @@ You are a senior TypeScript developer.
 | Aspect | Cursor | OAC |
 |--------|--------|-----|
 | **File format** | `.cursorrules` (plain/YAML) | `.md` with YAML frontmatter |
-| **Location** | Project root | `.opencode/agent/` directory |
+| **Location** | Project root | `.opencode/agents/` directory |
 | **Multiple agents** | Not supported | Full support |
 | **Tool config** | Implicit or comma-separated | Explicit object with booleans |
 | **Permissions** | Binary only | Granular rules per path |

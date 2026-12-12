@@ -17,8 +17,8 @@
 
 **Delegation pattern:**
 ```javascript
-task(
-  subagent_type="OpenFrontendSpecialist",
+subagent(
+  agent="OpenFrontendSpecialist",
   description="Design {feature} UI",
   prompt="Load context from .tmp/sessions/{session-id}/context.md
   
@@ -47,8 +47,8 @@ task(
 
 **Delegation pattern:**
 ```javascript
-task(
-  subagent_type="TestEngineer",
+subagent(
+  agent="TestEngineer",
   description="Write tests for {feature}",
   prompt="Load context from .tmp/sessions/{session-id}/context.md
   
@@ -70,8 +70,8 @@ task(
 
 **Delegation pattern:**
 ```javascript
-task(
-  subagent_type="CodeReviewer",
+subagent(
+  agent="CodeReviewer",
   description="Review {feature}",
   prompt="Load context from .tmp/sessions/{session-id}/context.md
   
@@ -92,8 +92,8 @@ task(
 
 **Delegation pattern:**
 ```javascript
-task(
-  subagent_type="CoderAgent",
+subagent(
+  agent="CoderAgent",
   description="Implement {subtask}",
   prompt="Load context from .tmp/sessions/{session-id}/context.md
   

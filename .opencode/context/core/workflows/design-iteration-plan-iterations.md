@@ -103,8 +103,8 @@ Agent:
 **Pattern**:
 ```javascript
 // When delegating to subagent
-task(
-  subagent_type="OpenFrontendSpecialist",
+subagent(
+  agent="OpenFrontendSpecialist",
   description="Implement Stage 4",
   prompt="Load design plan from .tmp/design-plans/saas-landing-page.md
   

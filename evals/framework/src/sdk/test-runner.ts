@@ -44,8 +44,7 @@ import type { ServerEvent } from './event-stream-handler.js';
 import type { AggregatedResult } from '../evaluators/evaluator-runner.js';
 import { homedir } from 'os';
 import { join } from 'path';
-import { execSync } from 'child_process';
-import { existsSync } from 'fs';
+import { existsSync, readFileSync, writeFileSync } from 'fs';
 import { findGitRoot } from '../config.js';
 
 export interface TestRunnerConfig {
@@ -215,7 +214,7 @@ export class TestRunner {
    * For subagent standalone testing, forces mode: primary
    */
   private setupEvalRunner(agentName: string, forceStandalone: boolean = false): void {
-    const agentDir = join(this.config.projectPath, '.opencode', 'agent');
+    const agentDir = join(this.config.projectPath, '.opencode', 'agents');
     const evalRunnerPath = join(agentDir, 'eval-runner.md');
     
     // Map agent names to their actual file paths in category subfolders
@@ -250,8 +249,9 @@ export class TestRunner {
       // Subagents - code
       'coder-agent': 'subagents/code/coder-agent.md',
       'CoderAgent': 'subagents/code/coder-agent.md',
-      'tester': 'subagents/code/tester.md',
-      'TestEngineer': 'subagents/code/tester.md',
+      'tester': 'subagents/code/test-engineer.md',
+      'test-engineer': 'subagents/code/test-engineer.md',
+      'TestEngineer': 'subagents/code/test-engineer.md',
       'reviewer': 'subagents/code/reviewer.md',
       'CodeReviewer': 'subagents/code/reviewer.md',
       'build-agent': 'subagents/code/build-agent.md',
@@ -282,6 +282,7 @@ export class TestRunner {
       // Subagents - utils
       'image-specialist': 'subagents/utils/image-specialist.md',
       'ImageSpecialist': 'subagents/utils/image-specialist.md',
+      'Image Specialist': 'subagents/utils/image-specialist.md',
     };
     
     // Support full paths (e.g., "subagents/code/coder-agent") or just names (e.g., "coder-agent")
@@ -298,19 +299,17 @@ export class TestRunner {
     }
     
     try {
-      // Copy target agent's prompt to eval-runner.md
-      execSync(`cp "${sourceAgentPath}" "${evalRunnerPath}"`, { cwd: agentDir });
+      // Copy the target agent prompt into eval-runner.md, but force the V2
+      // `name` field back to eval-runner so agent selection keeps working.
+      const source = readFileSync(sourceAgentPath, 'utf8');
+      writeFileSync(
+        evalRunnerPath,
+        rewriteEvalRunnerFrontmatter(source, forceStandalone),
+        'utf8'
+      );
       
-      // If testing subagent standalone, force mode: primary
-      if (forceStandalone) {
-        execSync(
-          `sed -i '' 's/mode: subagent/mode: primary/' "${evalRunnerPath}"`,
-          { cwd: agentDir }
-        );
-        
-        if (this.config.debug) {
-          this.logger.log(`[TestRunner] Forced mode: primary for standalone subagent testing`);
-        }
+      if (forceStandalone && this.config.debug) {
+        this.logger.log(`[TestRunner] Forced mode: primary for standalone subagent testing`);
       }
       
       if (this.config.debug) {
@@ -327,20 +326,14 @@ export class TestRunner {
    * Creates a minimal template that clearly states it's a test harness
    */
   private restoreEvalRunner(): void {
-    const agentDir = join(this.config.projectPath, '.opencode', 'agent');
+    const agentDir = join(this.config.projectPath, '.opencode', 'agents');
     const evalRunnerPath = join(agentDir, 'eval-runner.md');
     
     const template = `---
-# OpenCode Agent Configuration
-id: eval-runner
-name: Eval Runner
+# OpenCode V2 agent configuration
+name: eval-runner
 description: "Test harness for evaluation framework - DO NOT USE DIRECTLY"
-category: testing
-type: utility
-version: 1.0.0
-author: opencode
 mode: subagent
-temperature: 0.2
 ---
 
 # Eval Runner - Test Harness
@@ -367,10 +360,7 @@ If you see this prompt during a test run, something went wrong with the test set
     
     try {
       // Write the simple template back
-      execSync(`cat > "${evalRunnerPath}" << 'EVALRUNNER_EOF'\n${template}\nEVALRUNNER_EOF`, { 
-        cwd: agentDir,
-        shell: '/bin/bash'
-      });
+      writeFileSync(evalRunnerPath, template, 'utf8');
       
       if (this.config.debug) {
         this.logger.log(`[TestRunner] Restored eval-runner.md to template`);
@@ -391,11 +381,11 @@ If you see this prompt during a test run, something went wrong with the test set
     this.setupEvalRunner(agentName, forceStandalone);
     
     this.logger.log('Starting opencode server...');
-    const { url } = await this.server.start();
+    const { url, password } = await this.server.start();
     this.logger.log(`Server started at ${url}`);
 
-    this.client = new ClientManager({ baseUrl: url });
-    this.eventHandler = new EventStreamHandler(url, this.config.projectPath);
+    this.client = new ClientManager({ baseUrl: url, password });
+    this.eventHandler = new EventStreamHandler(url, this.config.projectPath, password);
 
     // Initialize multi-agent logger (always enabled, verbose only in debug mode)
     this.multiAgentLogger = new MultiAgentLogger(true, this.config.debug);
@@ -749,4 +739,33 @@ If you see this prompt during a test run, something went wrong with the test set
         throw new Error(`Unknown approval strategy: ${(strategy as any).type}`);
     }
   }
+}
+
+
+/**
+ * Rewrite an agent prompt so it can serve as the eval-runner harness.
+ * V2 uses `name` as the agent ID, so the copied prompt must use the
+ * eval-runner name rather than the target agent's name.
+ */
+function rewriteEvalRunnerFrontmatter(content: string, forceStandalone: boolean): string {
+  if (!content.startsWith('---\n')) return content;
+
+  const end = content.indexOf('\n---', 4);
+  if (end === -1) return content;
+
+  let frontmatter = content
+    .slice(4, end)
+    .split('\n')
+    .filter((line) => !/^name\s*:/.test(line))
+    .join('\n');
+
+  if (forceStandalone) {
+    if (/^mode\s*:/m.test(frontmatter)) {
+      frontmatter = frontmatter.replace(/^mode\s*:\s*subagent\s*$/m, 'mode: primary');
+    } else {
+      frontmatter += '\nmode: primary';
+    }
+  }
+
+  return `---\n${frontmatter.trimEnd()}\nname: eval-runner\n---${content.slice(end + 4)}`;
 }

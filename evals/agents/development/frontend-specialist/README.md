@@ -5,7 +5,7 @@
 Test suite for the frontend specialist agent.
 
 **Agent Path**: `development/frontend-specialist`  
-**Agent File**: `.opencode/agent/development/frontend-specialist.md`
+**Agent File**: `.opencode/agents/development/frontend-specialist.md`
 
 ## Test Coverage
 

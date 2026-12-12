@@ -28,7 +28,7 @@ cd evals/framework && npm run eval:sdk -- --agent=core/openagent --pattern="smok
 
 **Symptoms**:
 ```
-ERROR: Path does not exist: (example: @.opencode/agent/core/missing.md)
+ERROR: Path does not exist: (example: @.opencode/agents/core/missing.md)
 ```
 
 **Diagnosis**:
@@ -61,7 +61,7 @@ ERROR: Path does not exist: (example: @.opencode/agent/core/missing.md)
 **Diagnosis**:
 ```bash
 # Check frontmatter
-head -10 @.opencode/agent/{category}/{agent}.md
+head -10 @.opencode/agents/{category}/{agent}.md
 
 # Dry run auto-detect
 ./scripts/registry/auto-detect-components.sh --dry-run
@@ -75,7 +75,7 @@ head -10 @.opencode/agent/{category}/{agent}.md
 **Fix**:
 ```bash
 # Add frontmatter
-cat > @.opencode/agent/{category}/{agent}.md << 'EOF'
+cat > @.opencode/agents/{category}/{agent}.md << 'EOF'
 ---
 description: "Brief description"
 category: "category"
@@ -98,7 +98,7 @@ EOF
 **Symptoms**:
 ```
 ✗ Approval Gate: FAIL
-  Violation: Agent executed write tool without requesting approval
+  Violation: Agent executed edit tool without requesting approval
 ```
 
 **Diagnosis**:
@@ -128,7 +128,7 @@ Before executing:
 **Symptoms**:
 ```
 ✗ Context Loading: FAIL
-  Violation: Agent executed write tool without loading required context
+  Violation: Agent executed edit tool without loading required context
 ```
 
 **Diagnosis**:
@@ -152,7 +152,7 @@ Before implementing:
 **Symptoms**:
 ```
 ✗ Tool Usage: FAIL
-  Violation: Agent used bash tool for reading file instead of read tool
+  Violation: Agent used shell tool for reading file instead of read tool
 ```
 
 **Diagnosis**:
@@ -211,7 +211,7 @@ REGISTRY_URL="file://$(pwd)/registry.json" ./install.sh --list
 
 **Symptoms**:
 ```
-File exists: @.opencode/agent/core/openagent.md
+File exists: @.opencode/agents/core/openagent.md
 ```
 
 **Solutions**:
@@ -245,7 +245,7 @@ ERROR: Agent not found: development/frontend-specialist
 **Diagnosis**:
 ```bash
 # Check file exists
-ls -la @.opencode/agent/subagents/development/frontend-specialist.md
+ls -la @.opencode/agents/subagents/development/frontend-specialist.md
 
 # Check registry
 cat registry.json | jq '.components.agents[] | select(.id == "frontend-specialist")'
@@ -344,7 +344,7 @@ Auto-detect takes too long
 Limit scope:
 ```bash
 # Only scan specific directory
-./scripts/registry/auto-detect-components.sh --path @.opencode/agent/development/
+./scripts/registry/auto-detect-components.sh --path @.opencode/agents/development/
 ```
 
 ---

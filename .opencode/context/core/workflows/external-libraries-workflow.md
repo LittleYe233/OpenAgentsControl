@@ -61,8 +61,8 @@ Read scripts if found: What does it do? Environment variables? Prerequisites?
 ### 3. Fetch Current Documentation (MANDATORY)
 
 ```javascript
-task(
-  subagent_type="ExternalScout",
+subagent(
+  agent="ExternalScout",
   description="Fetch [Library] docs for [topic]",
   prompt="Fetch current documentation for [Library]: [specific question]
   
@@ -135,4 +135,4 @@ STEP 1: ContextScout → Search internal context
 
 - `external-libraries-scenarios.md` - Common scenarios and examples
 - `external-libraries-faq.md` - Troubleshooting FAQ
-- `@.opencode/agent/subagents/core/externalscout.md` - ExternalScout agent
+- `@.opencode/agents/subagents/core/externalscout.md` - ExternalScout agent

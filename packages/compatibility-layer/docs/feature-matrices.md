@@ -134,7 +134,7 @@ These conversions result in feature loss or degradation:
 ## Platform-Specific Notes
 
 ### OpenAgents Control (OAC)
-- **Config location**: `.opencode/agent/` directory
+- **Config location**: `.opencode/agents/` directory
 - **Format**: Markdown files with YAML frontmatter
 - **Strengths**: Full feature support, granular permissions, 4-level priorities
 - **Best for**: Complex multi-agent workflows requiring fine-grained control

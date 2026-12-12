@@ -138,8 +138,8 @@ In your main agent (before approval):
 const externalLibraries = ["drizzle-orm", "better-auth", "next.js"];
 
 // Call ExternalScout
-task(
-  subagent_type="ExternalScout",
+subagent(
+  agent="ExternalScout",
   description="Fetch external documentation",
   prompt="Fetch documentation for these libraries:
           - Drizzle ORM: modular schema organization
@@ -250,8 +250,8 @@ These are live documentation files fetched from external libraries. Subagents sh
 ### Step 4: Delegate to TaskManager
 
 ```javascript
-task(
-  subagent_type="TaskManager",
+subagent(
+  agent="TaskManager",
   description="Break down Drizzle + Better Auth integration",
   prompt="Load context from .tmp/sessions/2026-01-28-drizzle-auth/context.md
 
@@ -455,7 +455,7 @@ CoderAgent reads subtask JSON and:
 
 ## References
 
-- **ExternalScout**: `@.opencode/agent/subagents/core/externalscout.md`
+- **ExternalScout**: `@.opencode/agents/subagents/core/externalscout.md`
 - **External Context Management**: `@.opencode/context/core/workflows/external-context-management.md`
 - **Task Delegation**: `@.opencode/context/core/workflows/task-delegation-basics.md`
 - **Management Script**: `scripts/external-context/manage-external-context.sh`

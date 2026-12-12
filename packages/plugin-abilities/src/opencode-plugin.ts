@@ -1,227 +1,134 @@
-import type { Plugin } from '@opencode-ai/plugin'
-import { tool } from '@opencode-ai/plugin'
-import type { Ability, LoadedAbility, ExecutorContext } from './types/index.js'
-import { loadAbilities } from './loader/index.js'
-import { validateAbility, validateInputs } from './validator/index.js'
-import { formatExecutionResult } from './executor/index.js'
-import { ExecutionManager } from './executor/execution-manager.js'
+import { Plugin } from '@opencode/plugin'
+import { AbilitiesPlugin as CoreAbilitiesPlugin } from './plugin.js'
 
 /**
- * Minimal Abilities Plugin
- * 
- * Stripped to essentials:
- * - Load abilities from YAML
- * - Execute script steps sequentially
- * - Block tools during execution (enforcement)
- * - Inject context into chat messages
- * 
- * NO: sessions, agents, triggers, toasts, cleanup timers
+ * OpenCode V2 entrypoint for the abilities package.
+ *
+ * The tested logic lives in `plugin.ts`; this file adapts OpenCode V2:
+ * - `ctx.location.directory` instead of `ctx.directory`
+ * - `ctx.session.hook("prompt")` instead of `chat.message`
+ * - `ctx.tool.hook("execute.before"/"execute.after")`
+ * - `ctx.tool.transform` with JSON Schema tool input
+ * - `ctx.event.subscribe`
  */
 
-// Tools that are ALWAYS allowed (read-only)
-const ALWAYS_ALLOWED_TOOLS = [
-  'ability.list',
-  'ability.status',
-  'ability.cancel',
-  'read',
-  'glob',
-  'grep',
-]
+type V2Tool = {
+  description?: string
+  parameters?: Record<string, unknown>
+  execute: (input: any) => Promise<unknown> | unknown
+}
 
-export const AbilitiesPlugin: Plugin = async (ctx) => {
-  const abilities = new Map<string, LoadedAbility>()
-  const executionManager = new ExecutionManager()
-
-  const abilitiesDir = `${ctx.directory}/.opencode/abilities`
-
-  // Load abilities on startup
-  try {
-    const loaded = await loadAbilities({ projectDir: abilitiesDir, includeGlobal: false })
-    for (const [name, ability] of loaded) {
-      abilities.set(name, ability)
-    }
-    console.log(`[abilities] Loaded ${abilities.size} abilities from ${abilitiesDir}`)
-  } catch (err) {
-    console.log(`[abilities] Could not load abilities:`, err instanceof Error ? err.message : err)
-  }
-
-  const createExecutorContext = (): ExecutorContext => {
-    return {
-      cwd: ctx.directory,
-      env: {},
-    }
-  }
-
-  const buildAbilityContextInjection = (execution: any): string => {
-    const ability = execution.ability
-    const currentStep = execution.currentStep
-    const completed = execution.completedSteps.length
-    const total = ability.steps.length
-
-    const lines = [
-      `## 🔄 Active Ability: ${ability.name}`,
-      '',
-      `**Progress:** ${completed}/${total} steps completed`,
-      '',
-    ]
-
-    if (currentStep) {
-      lines.push(`### Current Step: ${currentStep.id}`)
-      if (currentStep.description) lines.push(currentStep.description)
-      lines.push('')
-      lines.push(`**Action:** Script is executing. Wait for completion.`)
-      lines.push('')
-      lines.push('⚠️ **ENFORCEMENT ACTIVE** - Other tools are blocked until step completes.')
-    }
-
-    return lines.join('\n')
-  }
-
+function toJsonSchema(parameters: Record<string, unknown> | undefined) {
   return {
-    // Hook: Inject ability context into every chat message
-    async 'chat.message'(_input, output) {
-      try {
-        const activeExecution = executionManager.getActive()
-
-        if (activeExecution && activeExecution.status === 'running') {
-          output.parts.unshift({
-            type: 'text',
-            text: buildAbilityContextInjection(activeExecution),
-          } as any)
-        }
-      } catch (err) {
-        console.error('[abilities] chat.message error:', err)
-      }
-    },
-
-    // Hook: Block unauthorized tools during ability execution
-    async 'tool.execute.before'(input, _output) {
-      try {
-        const execution = executionManager.getActive()
-        if (!execution) return // No ability running, allow all tools
-
-        const currentStep = execution.currentStep
-        if (!currentStep) return
-
-        // Always allow read-only tools
-        if (ALWAYS_ALLOWED_TOOLS.includes(input.tool)) return
-
-        // Script steps block ALL other tools (deterministic execution)
-        if (currentStep.type === 'script') {
-          throw new Error(
-            `[abilities] Tool '${input.tool}' blocked during script step '${currentStep.id}'. ` +
-            `Script steps run deterministically - wait for completion.`
-          )
-        }
-      } catch (err) {
-        if (err instanceof Error && err.message.startsWith('[abilities]')) {
-          throw err
-        }
-        console.error('[abilities] tool.execute.before error:', err)
-      }
-    },
-
-    // Hook: Cleanup on session deletion
-    async event({ event }) {
-      try {
-        if (event.type === 'session.deleted') {
-          executionManager.cleanup()
-        }
-      } catch (err) {
-        console.error('[abilities] event handler error:', err)
-      }
-    },
-
-    tool: {
-      'ability.list': tool({
-        description: 'List all available abilities',
-        args: {},
-        async execute() {
-          if (abilities.size === 0) return 'No abilities loaded.'
-          
-          const list = Array.from(abilities.values()).map(loaded => {
-            const stepCount = loaded.ability.steps.length
-            return `- **${loaded.ability.name}**: ${loaded.ability.description} (${stepCount} steps)`
-          })
-          
-          return list.join('\n')
-        },
-      }),
-
-      'ability.run': tool({
-        description: `Execute an ability workflow. Available: ${Array.from(abilities.keys()).join(', ') || 'none loaded'}`,
-        args: {
-          name: tool.schema.string().describe('Ability name to run'),
-          inputs: tool.schema.optional(tool.schema.any()).describe('Input values for the ability'),
-        },
-        async execute({ name, inputs = {} }) {
-          const loaded = abilities.get(name)
-          if (!loaded) {
-            return JSON.stringify({ error: `Ability '${name}' not found` })
-          }
-
-          const ability = loaded.ability
-          
-          // Validate inputs
-          const inputErrors = validateInputs(ability, inputs as Record<string, unknown>)
-          if (inputErrors.length > 0) {
-            return JSON.stringify({ 
-              error: 'Input validation failed', 
-              details: inputErrors.map(e => e.message) 
-            })
-          }
-
-          try {
-            const execution = await executionManager.execute(
-              ability, 
-              inputs as Record<string, unknown>, 
-              createExecutorContext()
-            )
-            
-            return JSON.stringify({
-              status: execution.status,
-              ability: ability.name,
-              result: formatExecutionResult(execution),
-            })
-          } catch (error) {
-            return JSON.stringify({ 
-              status: 'error', 
-              error: error instanceof Error ? error.message : String(error) 
-            })
-          }
-        },
-      }),
-
-      'ability.status': tool({
-        description: 'Get status of active ability execution',
-        args: {},
-        async execute() {
-          const execution = executionManager.getActive()
-          if (!execution) {
-            return JSON.stringify({ status: 'none', message: 'No active ability' })
-          }
-
-          return JSON.stringify({
-            status: execution.status,
-            ability: execution.ability.name,
-            currentStep: execution.currentStep?.id,
-            progress: `${execution.completedSteps.length}/${execution.ability.steps.length}`,
-          })
-        },
-      }),
-
-      'ability.cancel': tool({
-        description: 'Cancel the active ability execution',
-        args: {},
-        async execute() {
-          const cancelled = executionManager.cancel()
-          return JSON.stringify(cancelled
-            ? { status: 'cancelled', message: 'Ability cancelled' }
-            : { status: 'none', message: 'No active ability' })
-        },
-      }),
-    },
+    type: 'object',
+    properties: parameters ?? {},
+    additionalProperties: false,
   }
 }
+
+function content(result: unknown): { content: string } {
+  if (typeof result === 'string') return { content: result }
+  return { content: JSON.stringify(result, null, 2) }
+}
+
+function sessionInfo(event: any) {
+  const data = event.data ?? {}
+  return {
+    id: data.sessionID ?? data.id,
+    parentID: data.parentID,
+  }
+}
+
+const core = new CoreAbilitiesPlugin()
+
+export const AbilitiesPlugin = Plugin.define({
+  id: 'openagents.abilities',
+  async setup(ctx) {
+    await core.initialize(
+      {
+        directory: ctx.location.directory,
+        worktree: ctx.location.directory,
+        // The core class only uses the client for optional agent/skill/approval
+        // adapters and the V1 toast API. V2 has no equivalent toast API here.
+        client: undefined as any,
+        $: undefined as any,
+      },
+      (ctx.options ?? {}) as any,
+    )
+
+    await ctx.session.hook('prompt', (event) => {
+      const output = {
+        parts: [{ type: 'text' as const, text: event.prompt.text }],
+      }
+
+      // Core handleChatMessage has no awaits; it mutates `output` synchronously.
+      void core.handleChatMessage({}, output)
+      event.prompt.text = output.parts.map((part) => part.text).join('\n')
+    })
+
+    await ctx.tool.hook('execute.before', async (event) => {
+      await core.handleToolExecuteBefore(
+        { tool: event.tool, sessionID: event.sessionID, callID: event.id },
+        { args: (event.input ?? {}) as Record<string, unknown> },
+      )
+    })
+
+    await ctx.tool.hook('execute.after', async (event) => {
+      const args =
+        event.status === 'completed'
+          ? (event.result as Record<string, unknown>)
+          : { error: event.error }
+      await core.handleToolExecuteAfter(
+        { tool: event.tool, sessionID: event.sessionID, callID: event.id },
+        { args },
+      )
+    })
+
+    await ctx.tool.transform((editor) => {
+      for (const [name, definition] of Object.entries(core.getTools() as Record<string, V2Tool>)) {
+        editor.add({
+          name: name.replace(/\./g, '_'),
+          description: definition.description ?? name,
+          input: toJsonSchema(definition.parameters),
+          async execute(input) {
+            return content(await definition.execute(input))
+          },
+        })
+      }
+    })
+
+    const controller = new AbortController()
+    void (async () => {
+      for await (const event of ctx.event.subscribe({ signal: controller.signal })) {
+        if (event.type === 'session.created') {
+          await core.handleEvent({
+            event: { type: 'session.created', properties: { info: sessionInfo(event) } },
+          })
+        } else if (event.type === 'session.deleted') {
+          await core.handleEvent({
+            event: { type: 'session.deleted', properties: { info: sessionInfo(event) } },
+          })
+        } else if (event.type === 'session.idle') {
+          const result = await core.handleSessionIdle()
+          if (result.inject) {
+            const sessionID = (event.data as any)?.sessionID
+            if (sessionID) {
+              await ctx.session.prompt({
+                sessionID,
+                text: result.inject,
+                delivery: 'queue',
+              })
+            }
+          }
+        }
+      }
+    })()
+
+    return () => {
+      controller.abort()
+      core.cleanup()
+    }
+  },
+})
 
 export default AbilitiesPlugin

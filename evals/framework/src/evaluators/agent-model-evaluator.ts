@@ -64,7 +64,7 @@ export class AgentModelEvaluator extends BaseEvaluator {
     const metadata: AgentMetadata = {};
     
     try {
-      const evalRunnerPath = join(projectPath, '.opencode', 'agent', 'eval-runner.md');
+      const evalRunnerPath = join(projectPath, '.opencode', 'agents', 'eval-runner.md');
       
       if (!existsSync(evalRunnerPath)) {
         return metadata;

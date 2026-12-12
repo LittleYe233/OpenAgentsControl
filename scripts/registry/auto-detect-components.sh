@@ -142,7 +142,7 @@ run_security_checks() {
     print_info "Running security checks..."
     echo ""
     
-    local categories=("agent" "command" "tool" "plugin" "context")
+    local categories=("agents" "commands" "plugins" "context" "skills")
     
     for category in "${categories[@]}"; do
         local category_dir="$REPO_ROOT/.opencode/$category"
@@ -195,9 +195,9 @@ find_similar_path() {
     filename=$(basename "$wrong_path")
     
     # First, try to find exact filename match in category subdirectories
-    # e.g., .opencode/agent/opencoder.md → .opencode/agent/core/opencoder.md
+    # e.g., .opencode/agents/opencoder.md → .opencode/agents/core/opencoder.md
     local base_dir
-    base_dir=$(echo "$dir" | cut -d'/' -f1-2)  # e.g., .opencode/agent
+    base_dir=$(echo "$dir" | cut -d'/' -f1-2)  # e.g., .opencode/agents
     
     if [ -d "$REPO_ROOT/$base_dir" ]; then
         # Search recursively in the base directory for exact filename match
@@ -496,17 +496,15 @@ extract_metadata_from_file() {
 detect_component_type() {
     local path=$1
     
-    # Handle category-based paths (e.g., .opencode/agent/core/openagent.md)
-    # and flat paths (e.g., .opencode/agent/openagent.md)
-    if [[ "$path" == *"/agent/subagents/"* ]]; then
+    # Handle category-based paths (e.g., .opencode/agents/core/openagent.md)
+    # and flat paths (e.g., .opencode/agents/openagent.md)
+    if [[ "$path" == *"/agents/subagents/"* ]]; then
         echo "subagent"
-    elif [[ "$path" == *"/agent/"* ]]; then
+    elif [[ "$path" == *"/agents/"* ]]; then
         echo "agent"
-    elif [[ "$path" == *"/command/"* ]]; then
+    elif [[ "$path" == *"/commands/"* ]]; then
         echo "command"
-    elif [[ "$path" == *"/tool/"* ]]; then
-        echo "tool"
-    elif [[ "$path" == *"/plugin/"* ]]; then
+    elif [[ "$path" == *"/plugins/"* ]]; then
         echo "plugin"
     elif [[ "$path" == *"/context/"* ]]; then
         echo "context"
@@ -518,16 +516,16 @@ detect_component_type() {
 extract_category_from_path() {
     local path=$1
     
-    # Extract category from path like .opencode/agent/core/openagent.md → core
-    # or .opencode/agent/subagents/code/tester.md → code (for subagents)
-    if [[ "$path" == *"/agent/subagents/"* ]]; then
-        # For subagents: .opencode/agent/subagents/code/tester.md → code
-        echo "$path" | sed -E 's|.*/agent/subagents/([^/]+)/.*|\1|'
-    elif [[ "$path" == *"/agent/"* ]]; then
-        # For agents: .opencode/agent/core/openagent.md → core
+    # Extract category from path like .opencode/agents/core/openagent.md → core
+    # or .opencode/agents/subagents/code/tester.md → code (for subagents)
+    if [[ "$path" == *"/agents/subagents/"* ]]; then
+        # For subagents: .opencode/agents/subagents/code/tester.md → code
+        echo "$path" | sed -E 's|.*/agents/subagents/([^/]+)/.*|\1|'
+    elif [[ "$path" == *"/agents/"* ]]; then
+        # For agents: .opencode/agents/core/openagent.md → core
         # Check if there's a category subdirectory
         local category
-        category=$(echo "$path" | sed -E 's|.*/agent/([^/]+)/.*|\1|')
+        category=$(echo "$path" | sed -E 's|.*/agents/([^/]+)/.*|\1|')
         # If category is the filename, it's a flat structure (no category)
         if [[ "$category" == *.md ]]; then
             echo "standard"
@@ -556,7 +554,7 @@ scan_for_new_components() {
     registry_paths=$(jq -r '.components | to_entries[] | .value[] | .path' "$REGISTRY_FILE" 2>/dev/null | sort -u)
     
     # Scan .opencode directory
-    local categories=("agent" "command" "tool" "plugin" "context")
+    local categories=("agents" "commands" "plugins" "context" "skills")
     
     for category in "${categories[@]}"; do
         local category_dir="$REPO_ROOT/.opencode/$category"

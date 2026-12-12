@@ -389,14 +389,23 @@ OpenCoder adapts to your language:
 
 ## Configuration
 
-OpenCoder is configured in `.opencode/agent/core/opencoder.md`. Default settings:
+OpenCoder is configured in `.opencode/agents/core/opencoder.md`. Default settings:
 
 ```yaml
-temperature: 0.1  # Deterministic, precise
-tools: read, edit, write, grep, glob, bash, patch
+mode: primary
 permissions:
-  bash: Limited (ask for risky commands)
-  edit: Deny secrets, node_modules, .git
+  - action: shell
+    resource: "*"
+    effect: ask
+  - action: edit
+    resource: "**/*.env*"
+    effect: deny
+  - action: edit
+    resource: node_modules/**
+    effect: deny
+  - action: edit
+    resource: .git/**
+    effect: deny
 ```
 
 ---

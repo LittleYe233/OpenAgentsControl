@@ -49,10 +49,10 @@ Result: Broken code ❌
 
 ```javascript
 // 1. ContextScout: Project standards
-task(subagent_type="ContextScout", ...)
+subagent(agent="ContextScout", description="Find relevant project context", ...)
 
 // 2. ExternalScout: Library docs  
-task(subagent_type="ExternalScout", ...)
+subagent(agent="ExternalScout", description="Fetch external library documentation", ...)
 
 // 3. Combine: Implement using both
 ```
@@ -73,8 +73,8 @@ If library not in Context7: Auto-fallback to official docs via webfetch.
 
 **Template:**
 ```javascript
-task(
-  subagent_type="ExternalScout",
+subagent(
+  agent="ExternalScout",
   description="Fetch [Library] docs for [specific topic]",
   prompt="Fetch current documentation for [Library]: [specific question]
   
@@ -97,8 +97,8 @@ task(
 1. Read error message carefully
 2. ExternalScout again with specific error:
 ```javascript
-task(
-  subagent_type="ExternalScout",
+subagent(
+  agent="ExternalScout",
   description="Fetch docs for error resolution",
   prompt="Fetch [Library] docs: [error message]
   Error: [paste actual error]
@@ -162,4 +162,4 @@ Not listed? ExternalScout can still fetch from official docs.
 
 - `external-libraries-workflow.md` - Core workflow
 - `external-libraries-scenarios.md` - Common scenarios
-- `@.opencode/agent/subagents/core/externalscout.md` - ExternalScout agent
+- `@.opencode/agents/subagents/core/externalscout.md` - ExternalScout agent

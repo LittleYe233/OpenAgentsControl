@@ -154,7 +154,7 @@ OpenCode processes `@` references only in command templates, NOT recursively in 
 
 ## The System Components
 
-### 1. Commands (.opencode/command/)
+### 1. Commands (.opencode/commands/)
 
 **What they do:** Entry points that load context based on request analysis
 
@@ -171,7 +171,7 @@ OpenCode processes `@` references only in command templates, NOT recursively in 
 - Passes everything to an agent
 - Agent executes with full context
 
-### 2. Agents (.opencode/agent/)
+### 2. Agents (.opencode/agents/)
 
 **What they do:** AI workers with specific capabilities and predictable behavior
 

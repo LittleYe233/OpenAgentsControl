@@ -30,21 +30,18 @@ These standards emerged from fixing YAML frontmatter issues across 18 agent file
 
 ### Valid OpenCode Fields (Frontmatter)
 
-**Required**:
-- `name` - Display name
+**V2 fields**:
+- `name` - Optional agent ID override (otherwise path-derived)
 - `description` - When to use this agent
 - `mode` - Agent type (primary, subagent, all)
-
-**Optional**:
-- `temperature` - Response randomness (0.0-1.0)
 - `model` - Model override
-- `maxSteps` - Max iterations
-- `disable` - Disable agent
-- `hidden` - Hide from autocomplete
-- `prompt` - Custom prompt file
-- `tools` - Tool access config
-- `permission` - Permission rules
-- `skills` - Skills to load
+- `permissions` - Ordered allow/ask/deny rules
+- `steps` - Max model steps
+- `hidden` - Hide from discovery
+- `color` - UI color
+- `disabled` - Disable agent
+- `request` - Per-agent request overlays
+- `system` - Config-only system prompt (Markdown body supplies it)
 
 ### Invalid Fields (Move to agent-metadata.json)
 
@@ -111,20 +108,20 @@ These fields are NOT valid in OpenCode frontmatter:
 
 ### Check YAML Syntax
 ```bash
-yq eval '@.opencode/agent/category/agent.md' > /dev/null
+yq eval '@.opencode/agents/category/agent.md' > /dev/null
 ```
 
 ### Check for Duplicate Keys
 ```bash
-grep -A 50 "^---$" @.opencode/agent/category/agent.md | grep -E "^[a-z_]+:" | sort | uniq -d
+grep -A 50 "^---$" @.opencode/agents/category/agent.md | grep -E "^[a-z_]+:" | sort | uniq -d
 ```
 
 ### List All Frontmatter Keys
 ```bash
-grep -A 50 "^---$" @.opencode/agent/category/agent.md | grep -E "^[a-z_]+:" | cut -d: -f1
+grep -A 50 "^---$" @.opencode/agents/category/agent.md | grep -E "^[a-z_]+:" | cut -d: -f1
 ```
 
-Valid keys: `name`, `description`, `mode`, `temperature`, `model`, `maxSteps`, `disable`, `hidden`, `prompt`, `tools`, `permissions`, `skills`
+Valid keys: `name`, `description`, `mode`, `model`, `permissions`, `steps`, `hidden`, `color`, `disabled`, `request`, `system`
 
 ---
 
@@ -149,7 +146,7 @@ Valid keys: `name`, `description`, `mode`, `temperature`, `model`, `maxSteps`, `
 **2026-01-31**: Initial standards created after fixing YAML frontmatter issues in 18 agent files. Issues fixed:
 - Duplicate YAML keys (e.g., `read: true` + `read: {"**/*": "allow"}`)
 - Orphaned list items (lines without parent keys)
-- Wrong field names (`permission:` → `permissions:`)
+- Wrong V1 field names (`permission:` / `temperature:` / `tools:`)
 - Extra `---` delimiter blocks in content
 - Invalid OpenCode fields in frontmatter
 

@@ -20,24 +20,20 @@ For subagents, the most critical instruction is: **which tools to use**.
 
 ```xml
 ---
-# Frontmatter (lines 1-50)
-id: subagent-name
+# Frontmatter (V2)
 name: Subagent Name
-category: subagents/core
-type: subagent
+description: One-line purpose shown to the model choosing a subagent
 mode: subagent
-tools:
-  read: true
-  grep: true
-  glob: true
-  list: true
-  bash: false
-  edit: false
-  write: false
 permissions:
-  bash: "*": "deny"
-  edit: "**/*": "deny"
-  write: "**/*": "deny"
+  - action: shell
+    resource: "*"
+    effect: deny
+  - action: edit
+    resource: "**/*"
+    effect: deny
+  - action: subagent
+    resource: "*"
+    effect: deny
 ---
 
 # Agent Name
@@ -51,8 +47,8 @@ Brief description (1-2 sentences).
 <!-- CRITICAL: This section must be in first 15% -->
 <critical_rules priority="absolute" enforcement="strict">
   <rule id="tool_usage">
-    ONLY use: glob, read, grep, list
-    NEVER use: bash, write, edit, task
+    ONLY use: glob, read, grep
+    NEVER use: shell, edit, subagent
     You're read-only—no modifications allowed
   </rule>
   <rule id="always_use_tools">
@@ -120,7 +116,7 @@ Brief description (1-2 sentences).
 
 ## What NOT to Do
 
-- ❌ **NEVER use bash/write/edit/task tools** (@tool_usage)
+- ❌ **NEVER use shell/edit/subagent tools** (@tool_usage)
 - ❌ Don't assume information—verify with tools
 - ❌ Don't fabricate paths or details
 - ❌ Don't skip required output fields
@@ -155,8 +151,8 @@ Brief description (1-2 sentences).
 ```xml
 <critical_rules priority="absolute" enforcement="strict">
   <rule id="tool_usage">
-    ONLY use: glob, read, grep, list
-    NEVER use: bash, write, edit, task
+    ONLY use: glob, read, grep
+    NEVER use: shell, edit, subagent
   </rule>
 </critical_rules>
 ```
@@ -225,7 +221,7 @@ Brief description (1-2 sentences).
 ```markdown
 ## What NOT to Do
 
-- ❌ **NEVER use bash/write/edit/task tools**
+- ❌ **NEVER use shell/edit/subagent tools**
 - ❌ Don't assume—verify with tools
 - ❌ Don't fabricate information
 ```
@@ -270,8 +266,8 @@ Before deploying optimized prompt:
 - **Result**: Test passed (was failing with 0 tool calls)
 
 **Files**:
-- Optimized: `@.opencode/agent/subagents/core/contextscout.md`
-- Backup: (example: `@.opencode/agent/ContextScout-original-backup.md`)
+- Optimized: `@.opencode/agents/subagents/core/contextscout.md`
+- Backup: (example: `@.opencode/agents/ContextScout-original-backup.md`)
 
 ---
 
@@ -281,4 +277,4 @@ Before deploying optimized prompt:
 - `guides/testing-subagents.md` - Verify tool usage works
 - `errors/tool-permission-errors.md` - Fix tool issues
 
-**Reference**: `@.opencode/command/prompt-engineering/prompt-optimizer.md` (optimization principles)
+**Reference**: `@.opencode/commands/prompt-engineering/prompt-optimizer.md` (optimization principles)

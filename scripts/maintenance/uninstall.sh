@@ -108,9 +108,11 @@ if [ "$FORCE" != "true" ]; then
     echo -e "${RED}⚠️  This will remove all OpenCode Agents files from: $TARGET_DIR${NC}"
     echo ""
     echo "The following will be removed:"
-    echo "  - $TARGET_DIR/agent/"
-    echo "  - $TARGET_DIR/command/"
+    echo "  - $TARGET_DIR/agents/"
+    echo "  - $TARGET_DIR/commands/"
     echo "  - $TARGET_DIR/context/"
+    echo "  - $TARGET_DIR/plugins/"
+    echo "  - $TARGET_DIR/skills/"
     echo "  - $TARGET_DIR/.opencode-agents-version"
     echo ""
     read -p "Are you sure you want to uninstall? (y/N): " -n 1 -r
@@ -128,16 +130,16 @@ echo "Uninstalling..."
 
 removed_count=0
 
-# Remove agent directory
-if [ -d "$TARGET_DIR/agent" ]; then
-    rm -rf "$TARGET_DIR/agent"
+# Remove agents directory
+if [ -d "$TARGET_DIR/agents" ]; then
+    rm -rf "$TARGET_DIR/agents"
     echo -e "${GREEN}✓${NC} Removed agents"
     removed_count=$((removed_count + 1))
 fi
 
-# Remove command directory
-if [ -d "$TARGET_DIR/command" ]; then
-    rm -rf "$TARGET_DIR/command"
+# Remove commands directory
+if [ -d "$TARGET_DIR/commands" ]; then
+    rm -rf "$TARGET_DIR/commands"
     echo -e "${GREEN}✓${NC} Removed commands"
     removed_count=$((removed_count + 1))
 fi
@@ -146,6 +148,20 @@ fi
 if [ -d "$TARGET_DIR/context" ]; then
     rm -rf "$TARGET_DIR/context"
     echo -e "${GREEN}✓${NC} Removed context files"
+    removed_count=$((removed_count + 1))
+fi
+
+# Remove plugins directory
+if [ -d "$TARGET_DIR/plugins" ]; then
+    rm -rf "$TARGET_DIR/plugins"
+    echo -e "${GREEN}✓${NC} Removed plugins"
+    removed_count=$((removed_count + 1))
+fi
+
+# Remove skills directory
+if [ -d "$TARGET_DIR/skills" ]; then
+    rm -rf "$TARGET_DIR/skills"
+    echo -e "${GREEN}✓${NC} Removed skills"
     removed_count=$((removed_count + 1))
 fi
 

@@ -1,11 +1,11 @@
 #!/bin/bash
 # Validate prompt library structure
-# Agent files in .opencode/agent/ are the canonical defaults
+# Agent files in .opencode/agents/ are the canonical defaults
 # Prompts in .opencode/prompts/ are model-specific variants
 
 set -e
 
-AGENT_DIR=".opencode/agent"
+AGENT_DIR=".opencode/agents"
 PROMPTS_DIR=".opencode/prompts"
 FAILED=0
 WARNINGS=0
@@ -30,7 +30,7 @@ fi
 
 # Validate structure: agent files are canonical, prompts are variants
 echo -e "${BLUE}Architecture:${NC}"
-echo "  • Agent files (.opencode/agent/*.md) = Canonical defaults"
+echo "  • Agent files (.opencode/agents/*.md) = Canonical defaults"
 echo "  • Prompt variants (.opencode/prompts/<agent>/<model>.md) = Model-specific optimizations"
 echo ""
 
@@ -101,7 +101,7 @@ else
   echo -e "${RED}❌ PR validation failed - $FAILED issue(s) found${NC}"
   echo ""
   echo "The new prompt architecture:"
-  echo "  • Agent files (.opencode/agent/*.md) are the canonical defaults"
+  echo "  • Agent files (.opencode/agents/*.md) are the canonical defaults"
   echo "  • Prompt variants (.opencode/prompts/<agent>/<model>.md) are model-specific"
   echo "  • default.md files should NOT exist"
   echo ""

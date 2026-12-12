@@ -5,7 +5,7 @@
 Test suite for the core development agent (formerly `opencoder`).
 
 **Agent Path**: `core/opencoder`  
-**Agent File**: `.opencode/agent/core/opencoder.md`
+**Agent File**: `.opencode/agents/core/opencoder.md`
 
 ## Test Coverage
 

@@ -177,7 +177,7 @@ jobs:
           echo "Installing ${{ matrix.profile }} profile..."
           bash install.sh ${{ matrix.profile }} --install-dir="$TEST_DIR/.opencode"
           
-          if [ -d "$TEST_DIR/.opencode/agent" ]; then
+          if [ -d "$TEST_DIR/.opencode/agents" ]; then
             echo "✅ Profile ${{ matrix.profile }} installed successfully"
             echo "Files installed:"
             find "$TEST_DIR/.opencode" -type f -name "*.md" | head -10

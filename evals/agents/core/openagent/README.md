@@ -5,7 +5,7 @@
 Test suite for the core orchestrator agent (formerly `openagent`).
 
 **Agent Path**: `core/openagent`  
-**Agent File**: `.opencode/agent/core/openagent.md`
+**Agent File**: `.opencode/agents/core/openagent.md`
 
 ## Test Coverage
 

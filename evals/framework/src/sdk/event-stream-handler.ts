@@ -1,4 +1,5 @@
-import { createOpencodeClient } from '@opencode-ai/sdk';
+import { OpenCode } from '@opencode/client';
+import { normalizeToolInput, normalizeToolName } from './v2-adapter.js';
 import { MultiAgentLogger } from '../logging/index.js';
 import { readFileSync } from 'fs';
 import { join } from 'path';
@@ -45,7 +46,8 @@ export type EventHandler = (event: ServerEvent) => void | Promise<void>;
 export type PermissionHandler = (event: PermissionRequestEvent) => Promise<boolean>;
 
 export class EventStreamHandler {
-  private client: ReturnType<typeof createOpencodeClient>;
+  private client: ReturnType<typeof OpenCode.make>;
+  private toolNames: Map<string, string> = new Map();
   private eventHandlers: Map<EventType, EventHandler[]> = new Map();
   private permissionHandler: PermissionHandler | null = null;
   private isListening: boolean = false;
@@ -61,8 +63,12 @@ export class EventStreamHandler {
   private cachedAgentName: string | null = null; // Cache agent name from eval-runner.md
   private projectPath: string;
 
-  constructor(baseUrl: string, projectPath?: string) {
-    this.client = createOpencodeClient({ baseUrl });
+  constructor(baseUrl: string, projectPath?: string, password?: string) {
+    const resolvedPassword = password || process.env.OPENCODE_PASSWORD;
+    const headers = resolvedPassword
+      ? { authorization: `Basic ${Buffer.from(`opencode:${resolvedPassword}`, 'utf8').toString('base64')}` }
+      : undefined;
+    this.client = OpenCode.make({ baseUrl, headers });
     this.projectPath = projectPath || process.cwd();
   }
 
@@ -134,46 +140,13 @@ export class EventStreamHandler {
     this.isListening = true;
 
     try {
-      const response = await this.client.event.subscribe();
-
-      // Process events from the stream
-      for await (const event of response.stream) {
+      for await (const event of this.client.event.subscribe({ signal: this.abortController.signal })) {
         if (!this.isListening) {
           break;
         }
 
-        const serverEvent: ServerEvent = {
-          type: event.type as EventType,
-          properties: event.properties,
-          timestamp: Date.now(),
-        };
-
-        // Multi-agent logging hooks
-        if (this.multiAgentLogger) {
-          this.handleMultiAgentLogging(serverEvent);
-        }
-
-        // Handle permission requests automatically if handler is registered
-        if ((event.type as string) === 'permission.request' && this.permissionHandler) {
-          try {
-            const approved = await this.permissionHandler(serverEvent as PermissionRequestEvent);
-            
-            // Respond to the permission request with retry logic
-            const { sessionId, permissionId } = event.properties as any;
-            await this.respondToPermissionWithRetry(sessionId, permissionId, approved);
-          } catch (error) {
-            console.error('Error handling permission request:', error);
-          }
-        }
-
-        // Trigger registered event handlers
-        const handlers = this.eventHandlers.get(serverEvent.type) || [];
-        for (const handler of handlers) {
-          try {
-            await handler(serverEvent);
-          } catch (error) {
-            console.error(`Error in event handler for ${serverEvent.type}:`, error);
-          }
+        for (const serverEvent of await this.translateEvent(event)) {
+          await this.dispatchEvent(serverEvent);
         }
       }
     } catch (error) {
@@ -183,6 +156,149 @@ export class EventStreamHandler {
       }
     } finally {
       this.isListening = false;
+    }
+  }
+
+  private async translateEvent(event: any): Promise<ServerEvent[]> {
+    const timestamp = typeof event.created === 'number' ? event.created : Date.now();
+    const data = event.data ?? {};
+
+    switch (event.type) {
+      case 'session.created':
+        return [{
+          type: 'session.created',
+          timestamp,
+          properties: {
+            info: {
+              id: data.sessionID,
+              sessionID: data.sessionID,
+              parentID: data.parentID,
+              agent: data.agent,
+              title: data.title,
+            },
+            data,
+          },
+        }];
+      case 'session.deleted':
+        return [{ type: 'session.deleted', timestamp, properties: { info: data, data } }];
+      case 'permission.asked':
+        return [{
+          type: 'permission.request',
+          timestamp,
+          properties: {
+            sessionId: data.sessionID,
+            permissionId: data.id,
+            tool: data.action,
+            args: data.resources,
+            message: data.message,
+            data,
+          },
+        }];
+      case 'permission.replied':
+        return [{ type: 'permission.response', timestamp, properties: data }];
+      case 'session.tool.called': {
+        const tool = normalizeToolName(await this.resolveToolName(data.sessionID, data.id));
+        const part = {
+          id: data.id,
+          sessionID: data.sessionID,
+          messageID: data.assistantMessageID,
+          type: 'tool',
+          name: tool,
+          tool,
+          input: normalizeToolInput(tool, data.input),
+          state: { status: 'running', input: normalizeToolInput(tool, data.input) },
+        };
+        return [
+          { type: 'part.updated', timestamp, properties: { part } },
+          { type: 'tool.call', timestamp, properties: { sessionID: data.sessionID, id: data.id, tool, input: normalizeToolInput(tool, data.input) } },
+        ];
+      }
+      case 'session.tool.success':
+      case 'session.tool.failed': {
+        const tool = normalizeToolName(this.toolNames.get(data.id) ?? await this.resolveToolName(data.sessionID, data.id));
+        return [{
+          type: 'tool.result',
+          timestamp,
+          properties: {
+            sessionID: data.sessionID,
+            id: data.id,
+            tool,
+            status: event.type === 'session.tool.success' ? 'completed' : 'error',
+            output: data.content,
+            error: data.error,
+          },
+        }];
+      }
+      case 'session.text.delta':
+        return [{
+          type: 'part.updated',
+          timestamp,
+          properties: {
+            part: {
+              id: data.assistantMessageID,
+              sessionID: data.sessionID,
+              messageID: data.assistantMessageID,
+              type: 'text',
+              text: data.delta,
+            },
+          },
+        }];
+      case 'session.status':
+      case 'session.idle':
+        return [{ type: event.type as EventType, timestamp, properties: data }];
+      default:
+        return [];
+    }
+  }
+
+  private async resolveToolName(sessionID: string, toolCallID: string): Promise<string> {
+    const cached = this.toolNames.get(toolCallID);
+    if (cached) return cached;
+
+    try {
+      const messages = await this.client.session.context({ sessionID });
+      for (const message of messages as any[]) {
+        if (message.type !== 'assistant' || !Array.isArray(message.content)) continue;
+        const part = message.content.find((item: any) => item.id === toolCallID && item.type === 'tool');
+        if (part?.name) {
+          this.toolNames.set(toolCallID, part.name);
+          return part.name;
+        }
+      }
+    } catch {
+      // Fall through to unknown.
+    }
+
+    return 'unknown';
+  }
+
+  private async dispatchEvent(serverEvent: ServerEvent): Promise<void> {
+    // Multi-agent logging hooks
+    if (this.multiAgentLogger) {
+      this.handleMultiAgentLogging(serverEvent);
+    }
+
+    // Handle permission requests automatically if handler is registered
+    if (serverEvent.type === 'permission.request' && this.permissionHandler) {
+      try {
+        const approved = await this.permissionHandler(serverEvent as PermissionRequestEvent);
+
+        // Respond to the permission request with retry logic
+        const { sessionId, permissionId } = serverEvent.properties as any;
+        await this.respondToPermissionWithRetry(sessionId, permissionId, approved);
+      } catch (error) {
+        console.error('Error handling permission request:', error);
+      }
+    }
+
+    // Trigger registered event handlers
+    const handlers = this.eventHandlers.get(serverEvent.type) || [];
+    for (const handler of handlers) {
+      try {
+        await handler(serverEvent);
+      } catch (error) {
+        console.error(`Error in event handler for ${serverEvent.type}:`, error);
+      }
     }
   }
 
@@ -269,9 +385,10 @@ export class EventStreamHandler {
   ): Promise<void> {
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
       try {
-        await this.client.postSessionIdPermissionsPermissionId({
-          path: { id: sessionId, permissionID: permissionId },
-          body: { response: approved ? 'once' : 'reject' },
+        await this.client.permission.reply({
+          sessionID: sessionId,
+          requestID: permissionId,
+          decision: approved ? 'once' : 'reject',
         });
         return; // Success
       } catch (error) {
@@ -295,7 +412,7 @@ export class EventStreamHandler {
     }
     
     try {
-      const evalRunnerPath = join(this.projectPath, '.opencode/agent/eval-runner.md');
+      const evalRunnerPath = join(this.projectPath, '.opencode/agents/eval-runner.md');
       const content = readFileSync(evalRunnerPath, 'utf-8');
       
       // Extract name from frontmatter
@@ -391,9 +508,9 @@ export class EventStreamHandler {
           const partSessionId = part?.sessionID;
           
           if (partSessionId && this.activeSessions.has(partSessionId)) {
-            if (part?.type === 'tool_use') {
+            if (part?.type === 'tool_use' || part?.type === 'tool') {
               // Handle tool calls
-              const tool = part?.name;
+              const tool = part?.tool || part?.name;
               const input = part?.input;
               
               if (tool) {

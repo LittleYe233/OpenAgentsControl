@@ -320,7 +320,7 @@ describe('BehaviorEvaluator', () => {
 
     it('should recognize various context file patterns', async () => {
       const contextFiles = [
-        '/project/.opencode/agent/openagent.md',
+        '/project/.opencode/agents/openagent.md',
         '/project/.opencode/context/core/standards.md',
         '/project/docs/api.md',
         '/project/CONTRIBUTING.md',

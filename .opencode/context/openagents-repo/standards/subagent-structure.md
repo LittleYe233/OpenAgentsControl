@@ -1,192 +1,92 @@
-<!-- Context: openagents-repo/standards/subagent-structure | Priority: critical | Version: 1.0 | Updated: 2026-01-31 -->
-# Standard: Subagent File Structure
+<!-- Context: openagents-repo/standards/subagent-structure | Priority: critical | Version: 2.0 | Updated: 2026-12-11 -->
+# Standard: Subagent File Structure (OpenCode V2)
 
-**Purpose**: Standard structure for subagent files  
-**Priority**: CRITICAL - Load this before creating subagent files
+**Purpose**: Standard V2 subagent file layout
+**Priority**: CRITICAL - Load before creating subagent files
 
 ---
 
-## File Template
+## Template
 
 ```markdown
 ---
-name: AgentName
-description: Brief description
+# OpenCode V2 agent configuration
+name: TestEngineer
+description: Writes unit and integration tests
 mode: subagent
-temperature: 0.1
-tools: {...}
-permissions: {...}
+permissions:
+  - action: shell
+    resource: "npx vitest *"
+    effect: allow
+  - action: shell
+    resource: "*"
+    effect: ask
 ---
 
-# AgentName
-> **Mission**: One-sentence mission
-
-<rule id="rule_name">Rule description</rule>
+# TestEngineer
+> **Mission**: Author tests following TDD, grounded in project standards.
 
 <context>
-  <system>Role in pipeline</system>
-  <domain>Expertise area</domain>
-  <task>What agent does</task>
-  <constraints>Limitations</constraints>
+  <system>Role in the delegation pipeline</system>
+  <domain>Testing expertise</domain>
+  <task>What this agent produces</task>
+  <constraints>What it must not do</constraints>
 </context>
-
-<tier level="1" desc="Critical">
-  - @rule_id: Description
-</tier>
 
 ## Workflow
-### Step 1: Preparation
-### Step 2: Execution
-### Step 3: Output
+
+### Step 1: Load context
+### Step 2: Implement
+### Step 3: Verify
+### Step 4: Report
 
 ## Output Format
+
 ```yaml
-status: "success" | "failure"
+status: success | failure
+summary: "..."
+files: []
+validation: "..."
 ```
 ```
 
 ---
 
-## Section Details
+## Rules
 
-### 1. Frontmatter
-- ONLY valid OpenCode fields (see agent-frontmatter.md)
-- No duplicate keys, orphaned items, or invalid fields
+1. **Frontmatter**: use only V2 fields. Prefer `name` only when the path-derived ID is
+   not the desired ID.
+2. **Description**: mandatory in practice; it is how the parent model chooses the agent.
+3. **Mode**: `subagent` for delegated agents.
+4. **Permissions**: ordered array; broad first, exceptions later.
+5. **Context**: state the role, task scope, constraints, and handoff expectations.
+6. **Output**: define a compact, parseable result the parent can use.
+7. **No conversation history**: subagents receive task inputs, not the parent transcript.
 
-### 2. Header + Mission
-```markdown
-# TestEngineer
-> **Mission**: Author tests following TDD — grounded in project standards.
+---
+
+## Naming
+
+```
+.opencode/agents/subagents/code/test-engineer.md  → subagents/code/test-engineer
+.opencode/agents/subagents/utils/image-specialist.md → name: Image Specialist
 ```
 
-### 3. Critical Rules (3-5 max)
-```markdown
-<rule id="context_first">ALWAYS call ContextScout BEFORE writing tests.</rule>
-<rule id="positive_and_negative">EVERY behavior needs positive AND negative tests.</rule>
-```
+Keep IDs stable once other agents reference them.
 
-### 4. Context
-```markdown
-<context>
-  <system>Code quality gate</system>
-  <domain>Code review, security, quality</domain>
-  <task>Review code against standards</task>
-  <constraints>Read-only, no modifications</constraints>
-</context>
-```
+---
 
-### 5. Execution Tiers
-```markdown
-<tier level="1" desc="Critical">
-  - @context_first: Load context first
-</tier>
-<tier level="2" desc="Core">
-  - Load standards
-  - Analyze code
-</tier>
-<conflict_resolution>Tier 1 overrides Tier 2/3</conflict_resolution>
+## Validation
+
+```bash
+rg -n '^mode: subagent' .opencode/agents --glob '*.md'
+rg -n 'temperature:|^tools:|^permission:' .opencode/agents --glob '*.md'
 ```
 
 ---
 
-## Tool Permission Patterns
-
-### Read-Only (Reviewers, Analyzers)
-```yaml
-tools: {read: true, grep: true, glob: true, bash: false, edit: false, write: false}
-permissions:
-  bash: {"*": "deny"}
-  edit: {"**/*": "deny"}
-  task: {contextscout: "allow", "*": "deny"}
-```
-
-### Write-Enabled (Coders, Testers)
-```yaml
-tools: {read: true, edit: true, write: true, bash: true}
-permissions:
-  bash: {"npm test *": "allow", "git *": "allow", "sudo *": "deny", "*": "deny"}
-  edit: {"**/*.env*": "deny", "**/*.key": "deny"}
-  task: {contextscout: "allow", "*": "deny"}
-```
-
-### Restricted Bash (Task Managers)
-```yaml
-tools: {read: true, bash: true}
-permissions:
-  bash: {"npx ts-node*task-cli*": "allow", "mkdir -p .tmp/tasks*": "allow", "*": "deny"}
-```
-
----
-
-## File Organization
-
-```
-@.opencode/agent/subagents/
-├── code/           # tester, reviewer, coder-agent, build-agent
-├── core/           # task-manager, contextscout, documentation
-├── system-builder/ # agent-generator, command-creator
-└── utils/          # image-specialist
-```
-
----
-
-## Validation Checklist
-
-- [ ] Valid OpenCode frontmatter (no extra fields)?
-- [ ] Mission statement present?
-- [ ] 3-5 critical rules with unique IDs?
-- [ ] Context section complete?
-- [ ] Execution tiers defined with conflict resolution?
-- [ ] Workflow steps clear and actionable?
-- [ ] Output format specified?
-- [ ] Tool permissions appropriate for role?
-- [ ] File in correct category directory?
-- [ ] No YAML syntax errors?
-
----
-
-## Common Patterns
-
-**Context-First Pattern**:
-```markdown
-<rule id="context_first">
-  ALWAYS call ContextScout BEFORE starting work. Load relevant standards first.
-</rule>
-```
-
-**Read-Only Pattern**:
-```markdown
-<rule id="read_only">
-  Read-only agent. NEVER use write, edit, or bash. Provide suggestions only.
-</rule>
-```
-
-**Security Pattern**:
-```markdown
-permissions:
-  edit:
-    "**/*.env*": "deny"
-    "**/*.key": "deny"
-    "**/*.secret": "deny"
-```
-
----
-
-## Examples
-
-**See existing subagents**:
-- `@.opencode/agent/subagents/code/tester.md` - Write-enabled with tests
-- `@.opencode/agent/subagents/code/reviewer.md` - Read-only reviewer
-- `@.opencode/agent/subagents/core/task-manager.md` - Restricted bash
-
----
-
-## Related
+## Related Files
 
 - **Frontmatter**: `standards/agent-frontmatter.md`
+- **Permissions**: `standards/permission-patterns.md`
 - **Metadata**: `core-concepts/agent-metadata.md`
-- **Adding Agents**: `guides/adding-agent.md`
-
----
-
-**Last Updated**: 2026-01-31 | **Version**: 1.0.0

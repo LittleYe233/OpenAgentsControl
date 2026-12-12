@@ -6,11 +6,11 @@ Plugins can add custom tools that OpenCode agents can call autonomously.
 
 ## Tool Definition
 
-Custom tools use Zod for schema definition and the `tool` helper from `@opencode-ai/plugin`.
+Custom tools are registered with `ctx.tool.transform` from `@opencode/plugin` and a JSON Schema input.
 
 ```typescript
 import { z } from 'zod';
-import { tool } from '@opencode-ai/plugin';
+import { Plugin } from '@opencode/plugin';
 
 export const MyCustomTool = tool(
   z.object({

@@ -102,18 +102,18 @@ When referencing files without the `@` symbol, help the agent discover them by:
 
 **1. Provide clear file paths**
 ```
-"Use the context from .opencode/command/commit.md if needed"
+"Use the context from .opencode/commands/commit.md if needed"
 ```
 
 **2. Describe what's there** (so agent knows when to fetch)
 ```
-"Check the commit command guidelines in .opencode/command/commit.md 
+"Check the commit command guidelines in .opencode/commands/commit.md
 when you need to understand our commit message format"
 ```
 
 **3. Mention directory conventions**
 ```
-"Command templates are in .opencode/command/ - reference them as needed"
+"Command templates are in .opencode/commands/ - reference them as needed"
 ```
 
 **4. Reference by purpose, not just path**
@@ -126,7 +126,7 @@ when making commits"
 
 **Without `@` symbol (lazy loading):**
 ```
-"Create a git commit. Our commit guidelines are in .opencode/command/commit.md - 
+"Create a git commit. Our commit guidelines are in .opencode/commands/commit.md -
 check them if you need to understand our prefix conventions and message format."
 ```
 
@@ -138,7 +138,7 @@ This approach:
 
 **With `@` symbol (immediate loading):**
 ```
-"Create a git commit following these guidelines: @.opencode/command/commit.md"
+"Create a git commit following these guidelines: @.opencode/commands/commit.md"
 ```
 
 This approach:
@@ -408,9 +408,9 @@ Real-world measurements from production agent systems:
 | What | Where | How |
 |------|-------|-----|
 | Global agent | `~/.config/opencode/agent/name.md` | Auto-loaded |
-| Local agent | `.opencode/agent/name.md` | Auto-loaded |
+| Local agent | `.opencode/agents/name.md` | Auto-loaded |
 | Global command | `~/.config/opencode/command/name.md` | Auto-loaded |
-| Local command | `.opencode/command/name.md` | Auto-loaded |
+| Local command | `.opencode/commands/name.md` | Auto-loaded |
 | Global instructions | `~/.config/opencode/AGENTS.md` | Auto-loaded |
 | Local instructions | `.opencode/AGENTS.md` or `AGENTS.md` | Auto-loaded |
 | Custom files | Anywhere | Use `instructions` config or `@` symbol |

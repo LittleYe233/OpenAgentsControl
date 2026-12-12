@@ -162,11 +162,11 @@ The converter maps OpenAgents Control frontmatter to Claude format:
 
 ### For Local Use
 
-Add to `.opencode/agent/{category}/{agent}.md`. The local adapter in `.claude/` will pick it up on restart.
+Add to `.opencode/agents/{category}/{agent}.md`. The local adapter in `.claude/` will pick it up on restart.
 
 ### For Distribution
 
-1. Add to `.opencode/agent/{category}/{agent}.md`
+1. Add to `.opencode/agents/{category}/{agent}.md`
 2. Run: `cd integrations/claude-code/converter && node src/convert-agents.js`
 3. The converted agent appears in `integrations/claude-code/generated/agents/`
 

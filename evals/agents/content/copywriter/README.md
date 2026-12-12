@@ -5,7 +5,7 @@
 Test suite for the copywriter agent.
 
 **Agent Path**: `content/copywriter`  
-**Agent File**: `.opencode/agent/content/copywriter.md`
+**Agent File**: `.opencode/agents/content/copywriter.md`
 
 ## Test Coverage
 

@@ -193,6 +193,10 @@ export class TestExecutor {
       this.logger.log('Creating session...');
       const session = await this.client.createSession({
         title: testCase.name,
+        // The test harness copies the target prompt into eval-runner.md before
+        // the server starts. Always select that primary harness agent.
+        agent: 'eval-runner',
+        model: modelToUse ? this.parseModel(modelToUse) : undefined,
       });
       sessionId = session.id;
       this.logger.log(`Session created: ${sessionId}`);
@@ -306,7 +310,6 @@ export class TestExecutor {
       
       const promptPromise = this.client.sendPrompt(sessionId, {
         text: msg.text,
-        agent: agentToUse,
         model: modelToUse ? this.parseModel(modelToUse) : undefined,
         directory: this.config.projectPath,
       });
@@ -340,7 +343,6 @@ export class TestExecutor {
     // Start the prompt (returns immediately with message info)
     const promptPromise = this.client.sendPrompt(sessionId, {
       text: testCase.prompt!,
-      agent: agentToUse,
       model: modelToUse ? this.parseModel(modelToUse) : undefined,
       directory: this.config.projectPath,
     });
@@ -416,7 +418,7 @@ export class TestExecutor {
    */
   private showEvalRunnerContent(): void {
     try {
-      const evalRunnerPath = join(this.config.projectPath, '.opencode/agent/eval-runner.md');
+      const evalRunnerPath = join(this.config.projectPath, '.opencode/agents/eval-runner.md');
       const content = readFileSync(evalRunnerPath, 'utf-8');
       const lines = content.split('\n');
       
@@ -676,7 +678,7 @@ export class TestExecutor {
    */
   private async sendPromptWithHybridDetection(
     sessionId: string,
-    promptPromise: Promise<{ info: any; parts: any[] }>,
+    promptPromise: Promise<unknown>,
     timeoutMs: number,
     modelId?: string
   ): Promise<void> {
@@ -685,13 +687,12 @@ export class TestExecutor {
     // Start completion polling in parallel
     const completionPromise = this.waitForCompletion(sessionId, model, timeoutMs);
     
-    // Race between:
-    // 1. SDK promise resolving (normal completion) - PREFERRED
-    // 2. Polling detecting completion (backup - now with proper tool detection)
-    // 3. Timeout
+    // V2's prompt promise resolves as soon as the user prompt is admitted.
+    // Completion must be detected by polling the session.
     try {
+      await promptPromise;
+
       const result = await Promise.race([
-        promptPromise.then(() => ({ source: 'sdk' })),
         completionPromise.then(status => {
           if (status.completed) {
             if (this.config.debug) {
@@ -705,7 +706,7 @@ export class TestExecutor {
           throw new Error('Prompt execution timed out');
         })
       ]);
-      
+
       if (this.config.debug) {
         this.logger.log(`✅ Completed via ${result.source}: ${(result as any).reason || 'success'}`);
       }

@@ -18,7 +18,7 @@ fi
 
 # Validate agent files
 echo "Checking agent files..."
-if [ -d ".opencode/agent" ]; then
+if [ -d ".opencode/agents" ]; then
     while IFS= read -r file; do
         rel_file="${file#./}"
         
@@ -51,12 +51,12 @@ if [ -d ".opencode/agent" ]; then
                 grep -v 'mailto' | head -2
             warnings=$((warnings + 1))
         fi
-    done < <(find .opencode/agent -type f -name "*.md" 2>/dev/null)
+    done < <(find .opencode/agents -type f -name "*.md" 2>/dev/null)
 fi
 
 # Validate command files
 echo "Checking command files..."
-if [ -d ".opencode/command" ]; then
+if [ -d ".opencode/commands" ]; then
     while IFS= read -r file; do
         rel_file="${file#./}"
         
@@ -79,7 +79,7 @@ if [ -d ".opencode/command" ]; then
             echo "⚠️  Non-standard reference in: $rel_file"
             warnings=$((warnings + 1))
         fi
-    done < <(find .opencode/command -type f -name "*.md" 2>/dev/null)
+    done < <(find .opencode/commands -type f -name "*.md" 2>/dev/null)
 fi
 
 # Validate context files (they can reference other context files)

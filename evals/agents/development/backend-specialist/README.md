@@ -5,7 +5,7 @@
 Test suite for the backend specialist agent.
 
 **Agent Path**: `development/backend-specialist`  
-**Agent File**: `.opencode/agent/development/backend-specialist.md`
+**Agent File**: `.opencode/agents/development/backend-specialist.md`
 
 ## Test Coverage
 

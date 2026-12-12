@@ -242,8 +242,8 @@ fi
 
 # Check for agent-specific markdown files
 AGENT_MD_DIRS=(
-    "$HOME/.config/opencode/agent"
-    "$WORKSPACE_ROOT/.opencode/agent"
+    "$HOME/.config/opencode/agents"
+    "$WORKSPACE_ROOT/.opencode/agents"
 )
 
 for agent_dir in "${AGENT_MD_DIRS[@]}"; do

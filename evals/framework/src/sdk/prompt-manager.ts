@@ -8,8 +8,8 @@
  * - Extract recommended models from metadata
  * 
  * Supports both old and new agent path formats:
- * - Old: "openagent" → ".opencode/agent/openagent.md"
- * - New: "core/openagent" → ".opencode/agent/core/openagent.md"
+ * - Old: "openagent" → ".opencode/agents/openagent.md"
+ * - New: "core/openagent" → ".opencode/agents/core/openagent.md"
  */
 
 import { readFileSync, writeFileSync, copyFileSync, existsSync, readdirSync, unlinkSync } from 'fs';
@@ -67,7 +67,7 @@ export class PromptManager {
    */
   constructor(projectRoot: string) {
     this.promptsDir = join(projectRoot, '.opencode', 'prompts');
-    this.agentDir = join(projectRoot, '.opencode', 'agent');
+    this.agentDir = join(projectRoot, '.opencode', 'agents');
   }
   
   /**
@@ -139,13 +139,13 @@ export class PromptManager {
    * 3. Returns metadata for the variant
    * 
    * Supports both old and new agent path formats:
-   * - Old: agent="openagent" → ".opencode/agent/openagent.md"
-   * - New: agent="core/openagent" → ".opencode/agent/core/openagent.md"
+   * - Old: agent="openagent" → ".opencode/agents/openagent.md"
+   * - New: agent="core/openagent" → ".opencode/agents/core/openagent.md"
    */
   switchToVariant(agent: string, variant: string): SwitchResult {
     const variantPath = join(this.promptsDir, agent, `${variant}.md`);
     // Use resolveAgentPath to support both flat and category-based structures
-    const agentPath = resolveAgentPath(agent, this.agentDir.replace('/.opencode/agent', ''));
+    const agentPath = resolveAgentPath(agent, this.agentDir.replace('/.opencode/agents', ''));
     
     // Check variant exists
     if (!existsSync(variantPath)) {
@@ -200,7 +200,7 @@ export class PromptManager {
   restoreDefault(agent: string): boolean {
     const defaultPath = join(this.promptsDir, agent, 'default.md');
     // Use resolveAgentPath to support both flat and category-based structures
-    const agentPath = resolveAgentPath(agent, this.agentDir.replace('/.opencode/agent', ''));
+    const agentPath = resolveAgentPath(agent, this.agentDir.replace('/.opencode/agents', ''));
     
     try {
       if (existsSync(defaultPath)) {

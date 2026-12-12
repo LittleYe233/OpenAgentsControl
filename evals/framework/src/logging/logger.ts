@@ -23,7 +23,7 @@ export class MultiAgentLogger {
   private enabled: boolean;
   private verbose: boolean;
   
-  constructor(enabled = true, verbose = false) {
+  constructor(enabled = true, verbose = true) {
     this.tracker = new SessionTracker();
     this.enabled = enabled;
     this.verbose = verbose;

@@ -57,11 +57,11 @@ test_essential_profile() {
     bash "$REPO_ROOT/install.sh" essential --install-dir="$install_dir" > "$TEST_DIR/essential.log" 2>&1
     
     local expected_files=(
-        "agent/core/openagent.md"
-        "agent/subagents/core/task-manager.md"
-        "agent/subagents/core/documentation.md"
-        "command/context.md"
-        "command/clean.md"
+        "agents/core/openagent.md"
+        "agents/subagents/core/task-manager.md"
+        "agents/subagents/core/documentation.md"
+        "commands/context.md"
+        "commands/clean.md"
         "context/core/essential-patterns.md"
         "context/project/project-context.md"
     )
@@ -89,14 +89,14 @@ test_developer_profile() {
     bash "$REPO_ROOT/install.sh" developer --install-dir="$install_dir" > "$TEST_DIR/developer.log" 2>&1
     
     local expected_files=(
-        "agent/core/openagent.md"
-        "agent/core/opencoder.md"
-        "agent/subagents/code/tester.md"
-        "agent/subagents/code/reviewer.md"
-        "agent/subagents/code/build-agent.md"
-        "command/commit.md"
-        "command/test.md"
-        "context/core/standards/code.md"
+        "agents/core/openagent.md"
+        "agents/core/opencoder.md"
+        "agents/subagents/code/tester.md"
+        "agents/subagents/code/reviewer.md"
+        "agents/subagents/code/build-agent.md"
+        "commands/commit.md"
+        "commands/test.md"
+        "context/core/standards/code-quality.md"
     )
     
     local found=0
@@ -126,7 +126,7 @@ test_custom_install_dir() {
         fail "Custom directory not created"
     fi
     
-    if [ -f "$custom_dir/agent/core/openagent.md" ]; then
+    if [ -f "$custom_dir/agents/core/openagent.md" ]; then
         pass "Files installed to custom location"
     else
         fail "Files not found in custom location"
@@ -137,14 +137,14 @@ test_skip_existing_files() {
     echo -e "\n${BOLD}Test: Skip Existing Files Strategy${NC}"
     
     local install_dir="$TEST_DIR/skip-test/.opencode"
-    mkdir -p "$install_dir/agent/core"
+    mkdir -p "$install_dir/agents/core"
     
-    echo "CUSTOM CONTENT - DO NOT OVERWRITE" > "$install_dir/agent/core/openagent.md"
+    echo "CUSTOM CONTENT - DO NOT OVERWRITE" > "$install_dir/agents/core/openagent.md"
     
     bash "$REPO_ROOT/install.sh" essential --install-dir="$install_dir" > "$TEST_DIR/skip.log" 2>&1
     
     local content
-    content=$(cat "$install_dir/agent/core/openagent.md")
+    content=$(cat "$install_dir/agents/core/openagent.md")
     
     if [[ "$content" == "CUSTOM CONTENT - DO NOT OVERWRITE" ]]; then
         pass "Existing file preserved (skip strategy working)"
@@ -160,7 +160,7 @@ test_file_content_validity() {
     
     bash "$REPO_ROOT/install.sh" essential --install-dir="$install_dir" > "$TEST_DIR/content.log" 2>&1
     
-    local agent_file="$install_dir/agent/core/openagent.md"
+    local agent_file="$install_dir/agents/core/openagent.md"
     
     if [ -f "$agent_file" ]; then
         if grep -q "OpenAgent\|openagent" "$agent_file"; then
@@ -189,10 +189,10 @@ test_directory_structure() {
     bash "$REPO_ROOT/install.sh" developer --install-dir="$install_dir" > "$TEST_DIR/structure.log" 2>&1
     
     local expected_dirs=(
-        "agent"
-        "agent/core"
+        "agents"
+        "agents/core"
         "agent/subagents"
-        "command"
+        "commands"
         "context"
         "context/core"
     )

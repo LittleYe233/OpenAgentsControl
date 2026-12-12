@@ -15,7 +15,7 @@
         "id": "system-builder",
         "name": "OpenSystemBuilder",
         "type": "agent",
-        "path": ".opencode/agent/meta/system-builder.md",
+        "path": ".opencode/agents/meta/system-builder.md",
         "description": "Generates complete context-aware AI systems from user requirements",
         "tags": [
           "system-generation",
@@ -36,7 +36,7 @@
         "id": "technical-writer",
         "name": "OpenTechnicalWriter",
         "type": "agent",
-        "path": ".opencode/agent/content/technical-writer.md",
+        "path": ".opencode/agents/content/technical-writer.md",
         "description": "Expert in documentation, API docs, and technical communication",
         "tags": [],
         "dependencies": [],
@@ -46,7 +46,7 @@
         "id": "copywriter",
         "name": "OpenCopywriter",
         "type": "agent",
-        "path": ".opencode/agent/content/copywriter.md",
+        "path": ".opencode/agents/content/copywriter.md",
         "description": "Expert in persuasive writing, marketing copy, and brand messaging",
         "tags": [],
         "dependencies": [],
@@ -56,7 +56,7 @@
         "id": "data-analyst",
         "name": "OpenDataAnalyst",
         "type": "agent",
-        "path": ".opencode/agent/data/data-analyst.md",
+        "path": ".opencode/agents/data/data-analyst.md",
         "description": "Expert in data analysis, visualization, and statistical insights",
         "tags": [],
         "dependencies": [],
@@ -66,7 +66,7 @@
         "id": "eval-runner",
         "name": "Eval Runner",
         "type": "agent",
-        "path": ".opencode/agent/eval-runner.md",
+        "path": ".opencode/agents/eval-runner.md",
         "description": "Test harness for evaluation framework - DO NOT USE DIRECTLY",
         "tags": [],
         "dependencies": [
@@ -78,7 +78,7 @@
         "id": "repo-manager",
         "name": "OpenRepoManager",
         "type": "agent",
-        "path": ".opencode/agent/meta/repo-manager.md",
+        "path": ".opencode/agents/meta/repo-manager.md",
         "description": "Meta agent for managing OpenAgents Control repository development with context-aware planning, task breakdown, and automatic documentation",
         "tags": [],
         "dependencies": [],
@@ -88,7 +88,7 @@
         "id": "opencoder",
         "name": "OpenCoder",
         "type": "agent",
-        "path": ".opencode/agent/core/opencoder.md",
+        "path": ".opencode/agents/core/opencoder.md",
         "description": "Orchestration agent for complex coding, architecture, and multi-file refactoring",
         "tags": [
           "development",
@@ -114,7 +114,7 @@
         "id": "openagent",
         "name": "OpenAgent",
         "type": "agent",
-        "path": ".opencode/agent/core/openagent.md",
+        "path": ".opencode/agents/core/openagent.md",
         "description": "Universal agent for answering queries, executing tasks, and coordinating workflows across any domain",
         "tags": [
           "universal",
@@ -141,7 +141,7 @@
         "id": "task-manager",
         "name": "TaskManager",
         "type": "subagent",
-        "path": ".opencode/agent/subagents/core/task-manager.md",
+        "path": ".opencode/agents/subagents/core/task-manager.md",
         "description": "Breaks down complex features into small, verifiable subtasks",
         "tags": [
           "planning",
@@ -155,7 +155,7 @@
         "id": "image-specialist",
         "name": "Image Specialist",
         "type": "subagent",
-        "path": ".opencode/agent/subagents/utils/image-specialist.md",
+        "path": ".opencode/agents/subagents/utils/image-specialist.md",
         "description": "Generates and edits images using Gemini AI",
         "tags": [
           "images",
@@ -163,7 +163,7 @@
           "generation"
         ],
         "dependencies": [
-          "tool:gemini"
+          "plugin:gemini"
         ],
         "category": "utils"
       },
@@ -171,7 +171,7 @@
         "id": "reviewer",
         "name": "CodeReviewer",
         "type": "subagent",
-        "path": ".opencode/agent/subagents/code/reviewer.md",
+        "path": ".opencode/agents/subagents/code/reviewer.md",
         "description": "Performs code review with security and quality checks",
         "tags": [
           "review",
@@ -185,7 +185,7 @@
         "id": "tester",
         "name": "TestEngineer",
         "type": "subagent",
-        "path": ".opencode/agent/subagents/code/test-engineer.md",
+        "path": ".opencode/agents/subagents/code/test-engineer.md",
         "description": "Writes unit and integration tests",
         "tags": [
           "testing",
@@ -199,7 +199,7 @@
         "id": "documentation",
         "name": "DocWriter",
         "type": "subagent",
-        "path": ".opencode/agent/subagents/core/documentation.md",
+        "path": ".opencode/agents/subagents/core/documentation.md",
         "description": "Creates and updates documentation",
         "tags": [
           "docs",
@@ -213,7 +213,7 @@
         "id": "coder-agent",
         "name": "CoderAgent",
         "type": "subagent",
-        "path": ".opencode/agent/subagents/code/coder-agent.md",
+        "path": ".opencode/agents/subagents/code/coder-agent.md",
         "description": "Executes coding subtasks in sequence",
         "tags": [
           "coding",
@@ -227,7 +227,7 @@
         "id": "build-agent",
         "name": "BuildAgent",
         "type": "subagent",
-        "path": ".opencode/agent/subagents/code/build-agent.md",
+        "path": ".opencode/agents/subagents/code/build-agent.md",
         "description": "Type checks and validates builds",
         "tags": [
           "build",
@@ -241,7 +241,7 @@
         "id": "frontend-specialist",
         "name": "OpenFrontendSpecialist",
         "type": "subagent",
-        "path": ".opencode/agent/subagents/development/frontend-specialist.md",
+        "path": ".opencode/agents/subagents/development/frontend-specialist.md",
         "description": "Expert in React, Vue, and modern CSS architecture",
         "tags": [],
         "dependencies": [],
@@ -251,7 +251,7 @@
         "id": "devops-specialist",
         "name": "OpenDevopsSpecialist",
         "type": "subagent",
-        "path": ".opencode/agent/subagents/development/devops-specialist.md",
+        "path": ".opencode/agents/subagents/development/devops-specialist.md",
         "description": "Expert in CI/CD, infrastructure as code, and deployment automation",
         "tags": [],
         "dependencies": [],
@@ -261,7 +261,7 @@
         "id": "domain-analyzer",
         "name": "DomainAnalyzer",
         "type": "subagent",
-        "path": ".opencode/agent/subagents/system-builder/domain-analyzer.md",
+        "path": ".opencode/agents/subagents/system-builder/domain-analyzer.md",
         "description": "Analyzes user domains and recommends agent architectures",
         "tags": [
           "analysis",
@@ -275,7 +275,7 @@
         "id": "agent-generator",
         "name": "AgentGenerator",
         "type": "subagent",
-        "path": ".opencode/agent/subagents/system-builder/agent-generator.md",
+        "path": ".opencode/agents/subagents/system-builder/agent-generator.md",
         "description": "Generates XML-optimized agent files following research-backed patterns",
         "tags": [
           "generation",
@@ -289,7 +289,7 @@
         "id": "context-organizer",
         "name": "ContextOrganizer",
         "type": "subagent",
-        "path": ".opencode/agent/subagents/system-builder/context-organizer.md",
+        "path": ".opencode/agents/subagents/system-builder/context-organizer.md",
         "description": "Organizes and generates modular context files",
         "tags": [
           "context",
@@ -305,7 +305,7 @@
         "id": "workflow-designer",
         "name": "WorkflowDesigner",
         "type": "subagent",
-        "path": ".opencode/agent/subagents/system-builder/workflow-designer.md",
+        "path": ".opencode/agents/subagents/system-builder/workflow-designer.md",
         "description": "Designs complete workflow definitions with context dependencies",
         "tags": [
           "workflows",
@@ -319,7 +319,7 @@
         "id": "command-creator",
         "name": "CommandCreator",
         "type": "subagent",
-        "path": ".opencode/agent/subagents/system-builder/command-creator.md",
+        "path": ".opencode/agents/subagents/system-builder/command-creator.md",
         "description": "Creates custom slash commands with clear syntax and examples",
         "tags": [
           "commands",
@@ -333,9 +333,9 @@
         "id": "contextscout",
         "name": "ContextScout",
         "type": "subagent",
-        "path": ".opencode/agent/subagents/core/contextscout.md",
+        "path": ".opencode/agents/subagents/core/contextscout.md",
         "version": "5.1.0",
-        "description": "Get accurate context FIRST before diving deep\u2014save time, energy, and avoid rework. ContextScout intelligently discovers and retrieves the exact context files you need with precise file paths and line ranges, so you start with the right information instead of guessing. Optimized for multi-model compatibility (Claude, Gemini, GPT-4) with 20% token reduction.",
+        "description": "Get accurate context FIRST before diving deep—save time, energy, and avoid rework. ContextScout intelligently discovers and retrieves the exact context files you need with precise file paths and line ranges, so you start with the right information instead of guessing. Optimized for multi-model compatibility (Claude, Gemini, GPT-4) with 20% token reduction.",
         "tags": [
           "context",
           "search",
@@ -361,7 +361,7 @@
         "id": "externalscout",
         "name": "ExternalScout",
         "type": "subagent",
-        "path": ".opencode/agent/subagents/core/externalscout.md",
+        "path": ".opencode/agents/subagents/core/externalscout.md",
         "version": "2.0.0",
         "description": "Fetches live, version-specific documentation for external libraries and frameworks using Context7 and other sources. Optimized with 42% token reduction and enhanced references to prompt engineering and context system docs.",
         "tags": [
@@ -380,7 +380,7 @@
         "id": "context-retriever",
         "name": "Context Retriever",
         "type": "subagent",
-        "path": ".opencode/agent/subagents/core/context-retriever.md",
+        "path": ".opencode/agents/subagents/core/context-retriever.md",
         "description": "Generic context search and retrieval specialist for finding relevant context files, standards, and guides in any repository",
         "tags": [
           "context",
@@ -395,7 +395,7 @@
         "id": "simple-responder",
         "name": "Simple Responder",
         "type": "subagent",
-        "path": ".opencode/agent/subagents/test/simple-responder.md",
+        "path": ".opencode/agents/subagents/test/simple-responder.md",
         "description": "Test agent that responds with 'AWESOME TESTING' - for eval framework testing",
         "tags": [],
         "dependencies": [],
@@ -405,7 +405,7 @@
         "id": "context-manager",
         "name": "ContextManager",
         "type": "subagent",
-        "path": ".opencode/agent/subagents/core/context-manager.md",
+        "path": ".opencode/agents/subagents/core/context-manager.md",
         "description": "Context organization and lifecycle management specialist - discovers, catalogs, validates, and maintains project context structure with dependency tracking",
         "tags": [
           "context",
@@ -416,6 +416,90 @@
         ],
         "dependencies": [],
         "category": "core"
+      },
+      {
+        "id": "batch-executor",
+        "name": "BatchExecutor",
+        "type": "subagent",
+        "path": ".opencode/agents/subagents/core/batch-executor.md",
+        "description": "Execute multiple tasks in parallel batches, managing simultaneous CoderAgent delegations and tracking batch completion",
+        "tags": [
+          "core"
+        ],
+        "dependencies": [],
+        "category": "core"
+      },
+      {
+        "id": "stage-orchestrator",
+        "name": "StageOrchestrator",
+        "type": "subagent",
+        "path": ".opencode/agents/subagents/core/stage-orchestrator.md",
+        "description": "Multi-stage workflow orchestrator managing stage transitions, gating rules, validation, and rollback for complex feature development",
+        "tags": [
+          "core"
+        ],
+        "dependencies": [],
+        "category": "core"
+      },
+      {
+        "id": "adr-manager",
+        "name": "ADRManager",
+        "type": "subagent",
+        "path": ".opencode/agents/subagents/planning/adr-manager.md",
+        "description": "Architecture Decision Record specialist capturing decisions, context, alternatives, and consequences in lightweight ADR format",
+        "tags": [
+          "planning"
+        ],
+        "dependencies": [],
+        "category": "planning"
+      },
+      {
+        "id": "architecture-analyzer",
+        "name": "ArchitectureAnalyzer",
+        "type": "subagent",
+        "path": ".opencode/agents/subagents/planning/architecture-analyzer.md",
+        "description": "DDD-driven architecture analyzer identifying bounded contexts, module boundaries, and domain relationships for multi-stage orchestration",
+        "tags": [
+          "planning"
+        ],
+        "dependencies": [],
+        "category": "planning"
+      },
+      {
+        "id": "contract-manager",
+        "name": "ContractManager",
+        "type": "subagent",
+        "path": ".opencode/agents/subagents/planning/contract-manager.md",
+        "description": "API contract management specialist enabling parallel development through contract-first design with OpenAPI/Swagger support",
+        "tags": [
+          "planning"
+        ],
+        "dependencies": [],
+        "category": "planning"
+      },
+      {
+        "id": "prioritization-engine",
+        "name": "PrioritizationEngine",
+        "type": "subagent",
+        "path": ".opencode/agents/subagents/planning/prioritization-engine.md",
+        "description": "Scores and prioritizes backlog items using RICE/WSJF frameworks with MVP/post-MVP release slicing",
+        "tags": [
+          "planning"
+        ],
+        "dependencies": [],
+        "category": "planning"
+      },
+      {
+        "id": "story-mapper",
+        "name": "StoryMapper",
+        "type": "subagent",
+        "path": ".opencode/agents/subagents/planning/story-mapper.md",
+        "description": "User journey mapping specialist transforming user needs into epics, stories, and vertical slices with bounded context alignment",
+        "tags": [
+          "planning"
+        ],
+        "dependencies": [],
+        "category": "planning"
       }
     ],
     "commands": [
@@ -423,7 +507,7 @@
         "id": "test",
         "name": "Test Pipeline",
         "type": "command",
-        "path": ".opencode/command/test.md",
+        "path": ".opencode/commands/test.md",
         "description": "Run the complete testing pipeline",
         "tags": [
           "testing",
@@ -437,7 +521,7 @@
         "id": "commit",
         "name": "Smart Commit",
         "type": "command",
-        "path": ".opencode/command/commit.md",
+        "path": ".opencode/commands/commit.md",
         "description": "Create intelligent git commits with context",
         "tags": [
           "git",
@@ -451,7 +535,7 @@
         "id": "context",
         "name": "Context Manager",
         "type": "command",
-        "path": ".opencode/command/context.md",
+        "path": ".opencode/commands/context.md",
         "description": "Context system manager - harvest summaries, extract knowledge, organize context",
         "tags": [
           "context",
@@ -468,7 +552,7 @@
         "id": "add-context",
         "name": "Add Context",
         "type": "command",
-        "path": ".opencode/command/add-context.md",
+        "path": ".opencode/commands/add-context.md",
         "description": "Interactive wizard to add project patterns using Project Intelligence standard",
         "tags": [
           "context",
@@ -488,7 +572,7 @@
         "id": "clean",
         "name": "Clean Project",
         "type": "command",
-        "path": ".opencode/command/clean.md",
+        "path": ".opencode/commands/clean.md",
         "description": "Clean build artifacts and temporary files",
         "tags": [
           "cleanup",
@@ -502,7 +586,7 @@
         "id": "optimize",
         "name": "Code Optimizer",
         "type": "command",
-        "path": ".opencode/command/optimize.md",
+        "path": ".opencode/commands/optimize.md",
         "description": "Optimize code performance and bundle size",
         "tags": [
           "optimization",
@@ -516,7 +600,7 @@
         "id": "prompt-enhancer",
         "name": "Prompt Enhancer",
         "type": "command",
-        "path": ".opencode/command/prompt-engineering/prompt-enhancer.md",
+        "path": ".opencode/commands/prompt-engineering/prompt-enhancer.md",
         "description": "Enhance and improve AI prompts",
         "tags": [
           "prompts",
@@ -530,7 +614,7 @@
         "id": "worktrees",
         "name": "Git Worktrees Manager",
         "type": "command",
-        "path": ".opencode/command/worktrees.md",
+        "path": ".opencode/commands/worktrees.md",
         "description": "Manage git worktrees for parallel development",
         "tags": [
           "git",
@@ -544,7 +628,7 @@
         "id": "build-context-system",
         "name": "Build Context System",
         "type": "command",
-        "path": ".opencode/command/build-context-system.md",
+        "path": ".opencode/commands/build-context-system.md",
         "description": "Interactive system builder for creating complete context-aware AI architectures",
         "tags": [
           "system-generation",
@@ -561,7 +645,7 @@
         "id": "validate-repo",
         "name": "Validate Repository",
         "type": "command",
-        "path": ".opencode/command/validate-repo.md",
+        "path": ".opencode/commands/validate-repo.md",
         "description": "Comprehensive validation of repository consistency between CLI, docs, registry, and components",
         "tags": [
           "validation",
@@ -576,7 +660,7 @@
         "id": "test-new-command",
         "name": "Test New Command",
         "type": "command",
-        "path": ".opencode/command/test-new-command.md",
+        "path": ".opencode/commands/test-new-command.md",
         "description": "Test command to verify auto-detection and registry updates work correctly\\\"",
         "tags": [],
         "dependencies": [],
@@ -586,7 +670,7 @@
         "id": "commit-openagents",
         "name": "Commit OpenAgents Control",
         "type": "command",
-        "path": ".opencode/command/commit-openagents.md",
+        "path": ".opencode/commands/commit-openagents.md",
         "description": "description: Smart commit command for opencode-agents repository with automatic validation and conventional commits",
         "tags": [],
         "dependencies": [],
@@ -596,7 +680,7 @@
         "id": "prompt-optimizer",
         "name": "Prompt Optimizer",
         "type": "command",
-        "path": ".opencode/command/prompt-engineering/prompt-optimizer.md",
+        "path": ".opencode/commands/prompt-engineering/prompt-optimizer.md",
         "description": "Advanced prompt optimizer: Research patterns + token efficiency + semantic preservation. Achieves 30-50% token reduction with 100% meaning preserved.\\\"",
         "tags": [],
         "dependencies": [],
@@ -606,7 +690,7 @@
         "id": "create-tests",
         "name": "Create Tests",
         "type": "command",
-        "path": ".opencode/command/openagents/new-agents/create-tests.md",
+        "path": ".opencode/commands/openagents/new-agents/create-tests.md",
         "description": "description: \\\"Generate comprehensive test suites for OpenCode agents with 8 essential test types\\\"",
         "tags": [],
         "dependencies": [],
@@ -616,7 +700,7 @@
         "id": "create-agent",
         "name": "Create Agent",
         "type": "command",
-        "path": ".opencode/command/openagents/new-agents/create-agent.md",
+        "path": ".opencode/commands/openagents/new-agents/create-agent.md",
         "description": "description: \\\"Create new OpenCode agents following research-backed best practices (Anthropic 2025)\\\"",
         "tags": [],
         "dependencies": [],
@@ -626,7 +710,7 @@
         "id": "check-context-deps",
         "name": "Check Context Deps",
         "type": "command",
-        "path": ".opencode/command/openagents/check-context-deps.md",
+        "path": ".opencode/commands/openagents/check-context-deps.md",
         "description": "Validate context file dependencies across agents and registry",
         "tags": [
           "registry",
@@ -641,7 +725,7 @@
         "id": "analyze-patterns",
         "name": "Analyze Patterns",
         "type": "command",
-        "path": ".opencode/command/analyze-patterns.md",
+        "path": ".opencode/commands/analyze-patterns.md",
         "description": "Analyze codebase for patterns and similar implementations",
         "tags": [
           "analysis",
@@ -654,7 +738,7 @@
         "id": "init-from-plan",
         "name": "Init From Plan",
         "type": "command",
-        "path": ".opencode/command/init-from-plan.md",
+        "path": ".opencode/commands/init-from-plan.md",
         "description": "Generate a development solution from an initial plan.",
         "tags": [
           "planning",
@@ -667,7 +751,7 @@
         "id": "resume-progress",
         "name": "Resume Progress",
         "type": "command",
-        "path": ".opencode/command/resume-progress.md",
+        "path": ".opencode/commands/resume-progress.md",
         "description": "Resume from previous development states via existing context files",
         "tags": [
           "resume",
@@ -680,7 +764,7 @@
         "id": "save-progress",
         "name": "Save Progress",
         "type": "command",
-        "path": ".opencode/command/save-progress.md",
+        "path": ".opencode/commands/save-progress.md",
         "description": "Save current development progress to local context folder",
         "tags": [
           "save",
@@ -690,44 +774,13 @@
         "category": "standard"
       }
     ],
-    "tools": [
-      {
-        "id": "gemini",
-        "name": "Gemini AI Tool",
-        "type": "tool",
-        "path": ".opencode/tool/gemini/index.ts",
-        "description": "Image generation, editing, and analysis using Gemini AI",
-        "tags": [
-          "ai",
-          "images",
-          "gemini"
-        ],
-        "dependencies": [
-          "tool:env"
-        ],
-        "category": "specialized"
-      },
-      {
-        "id": "env",
-        "name": "Environment Manager",
-        "type": "tool",
-        "path": ".opencode/tool/env/index.ts",
-        "description": "Load and manage environment variables securely",
-        "tags": [
-          "environment",
-          "config",
-          "security"
-        ],
-        "dependencies": [],
-        "category": "essential"
-      }
-    ],
+    "tools": [],
     "plugins": [
       {
         "id": "notify",
-        "name": "Generic Notifier",
+        "name": "Generic Notifier (disabled)",
         "type": "plugin",
-        "path": ".opencode/plugin/notify.ts",
+        "path": ".opencode/plugins/notify/index.ts",
         "description": "Generic notification system",
         "tags": [
           "notifications",
@@ -735,6 +788,54 @@
         ],
         "dependencies": [],
         "category": "specialized"
+      },
+      {
+        "id": "agent-validator",
+        "name": "Agent Validator",
+        "path": ".opencode/plugins/agent-validator/index.ts",
+        "description": "Validates agent sessions against prompt rules, approval gates, and context loading",
+        "tags": [
+          "validation",
+          "agents",
+          "quality"
+        ],
+        "dependencies": [],
+        "category": "specialized",
+        "type": "plugin"
+      },
+      {
+        "id": "coder-verification",
+        "name": "CoderAgent Verification",
+        "path": ".opencode/plugins/coder-verification/index.ts",
+        "description": "Monitors CoderAgent subagent calls and reports validation results",
+        "tags": [
+          "validation",
+          "coder",
+          "agents"
+        ],
+        "dependencies": [
+          "subagent:coder-agent"
+        ],
+        "category": "specialized",
+        "type": "plugin"
+      },
+      {
+        "id": "gemini",
+        "name": "Gemini AI Plugin",
+        "path": ".opencode/plugins/gemini/index.ts",
+        "description": "Image generation, editing, and analysis using Gemini AI",
+        "tags": [
+          "ai",
+          "images",
+          "gemini"
+        ],
+        "dependencies": [],
+        "category": "specialized",
+        "type": "plugin",
+        "files": [
+          ".opencode/plugins/gemini/index.ts",
+          ".opencode/plugins/gemini/env.ts"
+        ]
       }
     ],
     "skills": [
@@ -824,7 +925,7 @@
         "name": "Project Context",
         "type": "context",
         "path": ".opencode/context/project/project-context.md",
-        "description": "\u26d4 DEPRECATED: Replaced by project-intelligence/technical-domain.md",
+        "description": "⛔ DEPRECATED: Replaced by project-intelligence/technical-domain.md",
         "tags": [
           "deprecated",
           "context",
@@ -2684,7 +2785,7 @@
         "name": "Agent Metadata",
         "type": "context",
         "path": ".opencode/context/openagents-repo/core-concepts/agent-metadata.md",
-        "description": "...\\\"               # \u2705 Valid OpenCode field",
+        "description": "...\\\"               # ✅ Valid OpenCode field",
         "tags": [
           "development",
           "coding"
@@ -3150,7 +3251,6 @@
         "command:context",
         "command:add-context",
         "command:clean",
-        "tool:env",
         "context:essential-patterns",
         "context:project-context",
         "context:quick-start",
@@ -3196,7 +3296,6 @@
         "command:init-from-plan",
         "command:resume-progress",
         "command:save-progress",
-        "tool:env",
         "context:essential-patterns",
         "context:project-context",
         "context:quick-start",
@@ -3252,7 +3351,6 @@
         "command:resume-progress",
         "command:save-progress",
         "command:build-context-system",
-        "tool:env",
         "context:essential-patterns",
         "context:project-context",
         "context:quick-start",
@@ -3294,8 +3392,7 @@
         "command:add-context",
         "command:clean",
         "command:prompt-enhancer",
-        "tool:env",
-        "tool:gemini",
+        "plugin:gemini",
         "plugin:notify",
         "context:essential-patterns",
         "context:project-context",
@@ -3341,8 +3438,7 @@
         "command:init-from-plan",
         "command:resume-progress",
         "command:save-progress",
-        "tool:env",
-        "tool:gemini",
+        "plugin:gemini",
         "plugin:notify",
         "context:essential-patterns",
         "context:project-context",
@@ -3408,8 +3504,7 @@
         "command:init-from-plan",
         "command:resume-progress",
         "command:save-progress",
-        "tool:env",
-        "tool:gemini",
+        "plugin:gemini",
         "plugin:notify",
         "context:essential-patterns",
         "context:project-context",
@@ -3459,7 +3554,7 @@
         "category": "test",
         "type": "utility",
         "version": "1.0.0",
-        "path": ".opencode/agent/subagents/test/simple-responder.md",
+        "path": ".opencode/agents/subagents/test/simple-responder.md",
         "mode": "subagent",
         "status": "stable"
       }

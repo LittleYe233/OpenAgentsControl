@@ -83,19 +83,19 @@ task(
 I'll convert these 5 subagent files in parallel:
 
 task(subagent_type="CoderAgent", description="Convert auth-agent",
-     prompt="Convert .opencode/agent/subagents/auth-agent.md to new format...")
+     prompt="Convert .opencode/agents/subagents/auth-agent.md to new format...")
 
 task(subagent_type="CoderAgent", description="Convert user-agent",
-     prompt="Convert .opencode/agent/subagents/user-agent.md to new format...")
+     prompt="Convert .opencode/agents/subagents/user-agent.md to new format...")
 
 task(subagent_type="CoderAgent", description="Convert payment-agent",
-     prompt="Convert .opencode/agent/subagents/payment-agent.md to new format...")
+     prompt="Convert .opencode/agents/subagents/payment-agent.md to new format...")
 
 task(subagent_type="CoderAgent", description="Convert notification-agent",
-     prompt="Convert .opencode/agent/subagents/notification-agent.md to new format...")
+     prompt="Convert .opencode/agents/subagents/notification-agent.md to new format...")
 
 task(subagent_type="CoderAgent", description="Convert analytics-agent",
-     prompt="Convert .opencode/agent/subagents/analytics-agent.md to new format...")
+     prompt="Convert .opencode/agents/subagents/analytics-agent.md to new format...")
 ```
 
 **Time savings**: 5 tasks × 10 min = 50 min sequential → ~10 min parallel (80% faster)

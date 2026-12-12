@@ -182,7 +182,7 @@ $ npm run eval:sdk -- --agent=openagent --subagent=coder-agent --delegate
 ```bash
 $ npm run eval:sdk -- --subagent=missing-agent
 
-❌ Error: Agent file not found: .opencode/agent/subagents/code/missing-agent.md
+❌ Error: Agent file not found: .opencode/agents/subagents/code/missing-agent.md
 Available agents: openagent, opencoder, coder-agent, tester, ...
 ```
 

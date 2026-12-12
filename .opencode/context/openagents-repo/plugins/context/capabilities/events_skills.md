@@ -4,13 +4,13 @@
 
 ## Overview
 
-This document explains how the OpenCode Skills Plugin uses event hooks (`tool.execute.before` and `tool.execute.after`) to implement skill delivery and output enhancement. This is a practical example of the event system described in `events.md`.
+This document explains how the OpenCode Skills Plugin uses event hooks (`execute.before tool hook` and `execute.after tool hook`) to implement skill delivery and output enhancement. This is a practical example of the event system described in `events.md`.
 
 ---
 
 ## Event Hooks Used
 
-### tool.execute.before
+### execute.before tool hook
 
 **Event Type:** Tool Execution Interception
 
@@ -70,7 +70,7 @@ const beforeHook = async (input: any, output: any) => {
 
 ---
 
-### tool.execute.after
+### execute.after tool hook
 
 **Event Type:** Tool Execution Interception
 
@@ -127,7 +127,7 @@ const afterHook = async (input: any, output: any) => {
 └─────────────────────────────────────────────────────────────────┘
                               ↓
 ┌─────────────────────────────────────────────────────────────────┐
-│              EVENT: tool.execute.before fires                   │
+│              EVENT: execute.before tool hook fires                   │
 │                                                                 │
 │  Hook Function: beforeHook(input, output)                      │
 │  ┌─────────────────────────────────────────────────────────┐   │
@@ -159,7 +159,7 @@ const afterHook = async (input: any, output: any) => {
 └─────────────────────────────────────────────────────────────────┘
                               ↓
 ┌─────────────────────────────────────────────────────────────────┐
-│              EVENT: tool.execute.after fires                    │
+│              EVENT: execute.after tool hook fires                    │
 │                                                                 │
 │  Hook Function: afterHook(input, output)                       │
 │  ┌─────────────────────────────────────────────────────────┐   │
@@ -191,7 +191,7 @@ const afterHook = async (input: any, output: any) => {
 ### Problem: Embedded Delivery (Anti-Pattern)
 
 ```typescript
-// ❌ OLD: Skill delivery inside tool.execute()
+// ❌ OLD: Skill delivery inside a monolithic tool.execute()
 async execute(args, toolCtx) {
   const sendSilentPrompt = (text: string) =>
     ctx.client.session.prompt({...})
@@ -283,8 +283,8 @@ const beforeHook = async (input, output) => {
 
 | OpenCode Event | Skills Plugin Hook | Purpose |
 |---|---|---|
-| `tool.execute.before` | `beforeHook` | Skill content injection |
-| `tool.execute.after` | `afterHook` | Output enhancement |
+| `execute.before tool hook` | `beforeHook` | Skill content injection |
+| `execute.after tool hook` | `afterHook` | Output enhancement |
 
 ### Plugin Return Object
 
@@ -294,10 +294,10 @@ return {
   tool: tools,
 
   // Hook: Runs before tool execution
-  "tool.execute.before": beforeHook,
+  "execute.before tool hook": beforeHook,
 
   // Hook: Runs after tool execution
-  "tool.execute.after": afterHook,
+  "execute.after tool hook": afterHook,
 }
 ```
 
@@ -315,8 +315,8 @@ return {
 
 | Hook | When | Use Case |
 |------|------|----------|
-| `tool.execute.before` | Before tool runs | Input validation, context injection, preprocessing |
-| `tool.execute.after` | After tool completes | Output formatting, logging, analytics |
+| `execute.before tool hook` | Before tool runs | Input validation, context injection, preprocessing |
+| `execute.after tool hook` | After tool completes | Output formatting, logging, analytics |
 
 ### Other Event Hooks (Not Used in Skills Plugin)
 

@@ -1,3 +1,5 @@
+> **V1 documentation (deprecated).** This file describes the OpenCode 1.x plugin or subagent API. For OpenCode V2, use `@opencode/plugin` with `Plugin.define({ id, setup })` and see https://opencode.ai/v2/docs/build/plugins. V2 tool actions are `shell`, `edit`, `subagent`, and custom tools are registered with `ctx.tool.transform`.
+
 # Building OpenCode Plugins
 
 ## Introduction

@@ -5,7 +5,7 @@ Thank you for your interest in contributing! This guide will help you add new co
 ## 📚 Documentation
 
 - **[Development Guide](DEVELOPMENT.md)** - Complete guide for developing on this repo (agents, commands, tools, testing)
-- **[Agent Creation System](../../.opencode/command/openagents/new-agents/README.md)** - ⭐ NEW: Research-backed agent creation with templates
+- **[Agent Creation System](../../.opencode/docs/commands/new-agents.md)** - ⭐ NEW: Research-backed agent creation with templates
 - **[Code of Conduct](CODE_OF_CONDUCT.md)** - Community guidelines
 - **[Adding Evaluators](ADDING_EVALUATOR.md)** - How to add new test evaluators
 
@@ -59,11 +59,11 @@ opencode-agents/
 
 ### Key Directories
 
-- **`.opencode/agent/core/`** - Core system agents (openagent.md, opencoder.md)
-- **`.opencode/agent/meta/`** - Meta-level agents (system-builder.md)
-- **`.opencode/agent/development/`** - Development specialist agents
-- **`.opencode/agent/content/`** - Content creation agents
-- **`.opencode/agent/subagents/`** - Specialized subagents
+- **`.opencode/agents/core/`** - Core system agents (openagent.md, opencoder.md)
+- **`.opencode/agents/meta/`** - Meta-level agents (system-builder.md)
+- **`.opencode/agents/development/`** - Development specialist agents
+- **`.opencode/agents/content/`** - Content creation agents
+- **`.opencode/agents/subagents/`** - Specialized subagents
 - **`.opencode/prompts/`** - Library of prompt variants for different models (category-based)
 - **`evals/`** - Testing framework and test suites
 - **`scripts/`** - Automation and utility scripts
@@ -81,11 +81,11 @@ opencode-agents/
 
 ### Component Types
 
-- **Agents** (`.opencode/agent/*.md`) - Main AI agents
-- **Subagents** (`.opencode/agent/subagents/*.md`) - Specialized helpers
-- **Commands** (`.opencode/command/*.md`) - Slash commands
-- **Tools** (`.opencode/tool/*/index.ts`) - Utility tools
-- **Plugins** (`.opencode/plugin/*.ts`) - Integrations
+- **Agents** (`.opencode/agents/*.md`) - Main AI agents
+- **Subagents** (`.opencode/agents/subagents/*.md`) - Specialized helpers
+- **Commands** (`.opencode/commands/*.md`) - Slash commands
+- **Tools** (`.opencode/plugins/*/index.ts`) - Utility tools
+- **Plugins** (`.opencode/plugins/*.ts`) - Integrations
 - **Contexts** (`.opencode/context/**/*.md`) - Context files
 
 ### Component Structure
@@ -96,22 +96,13 @@ All markdown files should include YAML frontmatter:
 
 ```markdown
 ---
-id: devops-specialist
 name: DevOps Specialist
 description: "Brief description of what this does"
-category: development
-type: standard
-version: 1.0.0
-author: community
-mode: primary  # For agents only
-temperature: 0.1  # Optional - for agents only
-tools:  # For agents only
-  read: true
-  edit: true
-  write: true
-permissions:  # Optional
-  bash:
-    "*": "deny"
+mode: primary
+permissions:
+  - action: shell
+    resource: "*"
+    effect: deny
 ---
 
 # Component Name
@@ -123,11 +114,12 @@ Your component content here...
 - `description` - Brief description (all components)
 
 **Agent-specific fields:**
-- `mode` - Agent mode (primary, secondary, etc.)
-- `model` - AI model to use
-- `temperature` - Temperature setting
-- `tools` - Available tools
-- `permissions` - Security permissions
+- `name` - Optional agent ID override (otherwise derived from the file path)
+- `description` - Short purpose shown to the model
+- `mode` - `primary`, `subagent`, or `all`
+- `model` - Optional `provider/model` override
+- `permissions` - Ordered allow/ask/deny rules
+- `steps` - Optional maximum model steps
 
 #### For TypeScript Files (Tools, Plugins)
 
@@ -156,7 +148,7 @@ export function myTool() {
 1. **Create the component file** in the appropriate directory:
    ```bash
    # Example: Adding a new agent
-   touch .opencode/agent/my-new-agent.md
+   touch .opencode/agents/my-new-agent.md
    ```
 
 2. **Add frontmatter and content** following the structure above
@@ -237,7 +229,7 @@ OpenCode uses a model-specific prompt library to support different AI models whi
         └── ...
 
 **Architecture:**
-- Agent files (`.opencode/agent/*.md`) = Canonical defaults
+- Agent files (`.opencode/agents/*.md`) = Canonical defaults
 - Prompt variants (`.opencode/prompts/<agent>/<model>.md`) = Model-specific optimizations
 ```
 
@@ -279,7 +271,7 @@ cat .opencode/prompts/core/openagent/results/sonnet-4-results.json
    - Include your variant file (e.g., `my-variant.md`)
    - Include updated README with results
    - **Do NOT change the default prompt**
-   - **Do NOT change `.opencode/agent/core/openagent.md`**
+   - **Do NOT change `.opencode/agents/core/openagent.md`**
 
 #### PR Requirements for Prompts
 
@@ -315,14 +307,14 @@ When a variant proves superior:
 
 2. **Update agent file (canonical default):**
    ```bash
-   cp .opencode/prompts/core/openagent/variant.md .opencode/agent/core/openagent.md
+   cp .opencode/prompts/core/openagent/variant.md .opencode/agents/core/openagent.md
    ```
 
 3. **Update capabilities table** in README
 
 4. **Commit with clear message:**
    ```bash
-   git add .opencode/agent/core/openagent.md
+   git add .opencode/agents/core/openagent.md
    git commit -m "feat(openagent): promote variant to default - improved X by Y%"
    ```
 

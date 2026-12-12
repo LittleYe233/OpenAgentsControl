@@ -4,7 +4,7 @@
 
 **Purpose**: Ensure all operations are compatible across Windows, WSL, and Linux environments.
 
-This standard must be loaded **before any bash/write/edit/task execution** on non-Linux platforms.
+This standard must be loaded **before any shell/edit/subagent execution** on non-Linux platforms.
 It detects the runtime platform and applies appropriate path and command transformations.
 
 ---
@@ -198,8 +198,8 @@ This standard integrates into the execution workflow as follows:
 **Scenario**: Delegating a task to a subagent on Windows
 
 ```javascript
-task(
-  subagent_type="CoderAgent",
+subagent(
+  agent="CoderAgent",
   description="Write module on Windows",
   prompt="CRITICAL: Load @.opencode/context/core/standards/platform-compatibility.md FIRST.
 

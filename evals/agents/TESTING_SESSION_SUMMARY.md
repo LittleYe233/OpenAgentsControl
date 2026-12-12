@@ -96,7 +96,7 @@
 4. `TESTING_SESSION_SUMMARY.md` - This file
 
 **Updated Files**:
-1. `.opencode/agent/ContextScout.md` - Added testing instructions
+1. `.opencode/agents/ContextScout.md` - Added testing instructions
 2. `.opencode/context/openagents-repo/guides/testing-subagents.md` - Added critical framework info
 3. `evals/agents/ContextScout/config/config.yaml` - Added test suites
 
@@ -230,7 +230,7 @@
 ### Updated Files (5)
 - `evals/framework/src/sdk/run-sdk-tests.ts` - Added contextscout to maps
 - `evals/framework/src/sdk/test-runner.ts` - Added contextscout to agentMap
-- `.opencode/agent/ContextScout.md` - Added testing instructions
+- `.opencode/agents/ContextScout.md` - Added testing instructions
 - `.opencode/context/openagents-repo/guides/testing-subagents.md` - Added framework info
 - `evals/agents/ContextScout/config/config.yaml` - Added test suites
 

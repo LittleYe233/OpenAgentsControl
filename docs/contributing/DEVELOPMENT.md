@@ -111,7 +111,7 @@ opencode-agents/
 
 ### Key Directories Explained
 
-#### `.opencode/agent/`
+#### `.opencode/agents/`
 Main agent prompts organized by category. These are the "brains" of the system:
 - **core/openagent.md** - Universal orchestrator with plan-first workflow
 - **core/opencoder.md** - Development specialist for direct code execution
@@ -120,7 +120,7 @@ Main agent prompts organized by category. These are the "brains" of the system:
 - **content/** - Content creation agents (copywriter, technical-writer)
 - **subagents/** - Specialized helpers for specific tasks
 
-#### `.opencode/command/`
+#### `.opencode/commands/`
 Slash commands that users can invoke:
 - **openagents/new-agents/** - ⭐ **NEW**: Agent creation system with research-backed principles
 - **prompt-engineering/** - Prompt optimization tools
@@ -305,27 +305,28 @@ The agent creation system follows these proven patterns:
 
 If you prefer manual creation, follow this structure:
 
-**1. Create Agent File** (`.opencode/agent/my-agent.md`)
+**1. Create Agent File** (`.opencode/agents/my-agent.md`)
 
 ```markdown
 ---
 description: "Brief one-line description"
 mode: primary
-temperature: 0.1
-tools:
-  read: true
-  write: true
-  edit: true
-  bash: true
-  glob: true
-  grep: true
 permissions:
-  bash:
-    "rm -rf *": "ask"
-    "sudo *": "deny"
-  edit:
-    "**/*.env*": "deny"
-    "**/*.key": "deny"
+  - action: shell
+    resource: "*"
+    effect: ask
+  - action: shell
+    resource: "rm -rf *"
+    effect: ask
+  - action: shell
+    resource: "sudo *"
+    effect: deny
+  - action: edit
+    resource: "**/*.env*"
+    effect: deny
+  - action: edit
+    resource: "**/*.key"
+    effect: deny
 ---
 
 # My Agent
@@ -424,7 +425,7 @@ The registry auto-updates on merge to main, or manually:
 
 Pre-built templates are available in:
 ```
-.opencode/command/openagents/new-agents/templates/
+.opencode/commands/openagents/new-agents/templates/
 ├── agent-template.md              # Minimal agent template
 ├── context-template.md            # CLAUDE.md pattern
 ├── test-config-template.yaml      # Test configuration
@@ -469,7 +470,7 @@ Specific objective of this command
 
 ### Example
 
-See `.opencode/command/openagents/new-agents/create-agent.md` for a complete example.
+See `.opencode/commands/openagents/new-agents/create-agent.md` for a complete example.
 
 ---
 
@@ -494,7 +495,7 @@ export function myTool(param: string): string {
 
 ### Location
 
-Place tools in `.opencode/tool/my-tool/index.ts`
+Place tools in `.opencode/plugins/my-tool/index.ts`
 
 ---
 
@@ -577,7 +578,7 @@ tags:
 
 ### Test Templates
 
-Use the templates in `.opencode/command/openagents/new-agents/templates/` as starting points.
+Use the templates in `.opencode/commands/openagents/new-agents/templates/` as starting points.
 
 ---
 
@@ -635,7 +636,7 @@ Use the templates in `.opencode/command/openagents/new-agents/templates/` as sta
 
 ```bash
 # 1. Edit the agent file
-vim .opencode/agent/my-agent.md
+vim .opencode/agents/my-agent.md
 
 # 2. Test changes
 cd evals/framework
@@ -736,10 +737,10 @@ make validate-registry
 **Problem**: Custom tool not accessible to agent
 
 **Solution**:
-1. Verify tool is in `.opencode/tool/my-tool/index.ts`
+1. Verify tool is in `.opencode/plugins/my-tool/index.ts`
 2. Check tool is exported properly
 3. Ensure agent has tool enabled in frontmatter
-4. Rebuild if needed: `cd .opencode/tool && npm run build`
+4. Rebuild if needed: `cd .opencode/plugins && npm run build`
 
 ---
 
@@ -747,20 +748,20 @@ make validate-registry
 
 ### Documentation
 - [Contributing Guide](CONTRIBUTING.md) - General contribution guidelines
-- [Agent Creation System](../../.opencode/command/openagents/new-agents/README.md) - Detailed agent creation guide
+- [Agent Creation System](../../.opencode/docs/commands/new-agents.md) - Detailed agent creation guide
 - [Research-Backed Prompt Design](../agents/research-backed-prompt-design.md) - Prompt engineering principles
 - [Test Design Guide](../../evals/framework/docs/test-design-guide.md) - Writing effective tests
 
 ### Examples
-- [OpenAgent](../../.opencode/agent/core/openagent.md) - Universal orchestrator example
-- [OpenCoder](../../.opencode/agent/core/opencoder.md) - Development specialist example
-- [Subagents](../../.opencode/agent/subagents/) - Specialized subagent examples
+- [OpenAgent](../../.opencode/agents/core/openagent.md) - Universal orchestrator example
+- [OpenCoder](../../.opencode/agents/core/opencoder.md) - Development specialist example
+- [Subagents](../../.opencode/agents/subagents/) - Specialized subagent examples
 - [Test Suites](../../evals/agents/) - Comprehensive test examples
 
 ### Tools
-- [Agent Creation Command](../../.opencode/command/openagents/new-agents/create-agent.md)
-- [Test Generator Command](../../.opencode/command/openagents/new-agents/create-tests.md)
-- [Prompt Optimizer](../../.opencode/command/prompt-engineering/prompt-enhancer.md)
+- [Agent Creation Command](../../.opencode/commands/openagents/new-agents/create-agent.md)
+- [Test Generator Command](../../.opencode/commands/openagents/new-agents/create-tests.md)
+- [Prompt Optimizer](../../.opencode/commands/prompt-engineering/prompt-enhancer.md)
 
 ---
 

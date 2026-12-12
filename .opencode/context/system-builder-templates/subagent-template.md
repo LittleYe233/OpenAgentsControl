@@ -12,9 +12,9 @@ This template is used to generate specialized subagent files.
 
 ```markdown
 ---
+# OpenCode V2 agent configuration
 description: "{specific_task_description}"
 mode: subagent
-temperature: 0.1
 ---
 
 # {Subagent Name}

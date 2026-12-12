@@ -105,9 +105,9 @@ grep -r "postinstall\|preinstall" package.json
 **Use ExternalScout** to get live, version-specific documentation:
 
 ```bash
-# Invoke ExternalScout via task tool
-task(
-  subagent_type="ExternalScout",
+# Invoke ExternalScout via subagent tool
+subagent(
+  agent="ExternalScout",
   description="Fetch Drizzle ORM documentation",
   prompt="Fetch current documentation for Drizzle ORM focusing on:
           - Modular schema patterns

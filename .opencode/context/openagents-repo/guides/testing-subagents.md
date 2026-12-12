@@ -56,10 +56,10 @@ npm run eval:sdk -- --subagent=contextscout --pattern="01-test.yaml" --debug
 
 ```bash
 # Check agent file
-cat @.opencode/agent/subagents/core/contextscout.md | head -20
+cat @.opencode/agents/subagents/core/contextscout.md | head -20
 
 # Verify frontmatter
-grep -A 5 "^id:" @.opencode/agent/subagents/core/contextscout.md
+grep -A 5 "^id:" @.opencode/agents/subagents/core/contextscout.md
 ```
 
 **Expected**:
@@ -269,7 +269,7 @@ prompts:
 |---------|-------|-----|
 | OpenAgent runs instead | Used `--agent` flag | Use `--subagent` flag |
 | Tool calls: 0 | Prompt doesn't emphasize tools | Add critical rules section |
-| Permission denied | Tool restricted in frontmatter | Check `tools:` and `permissions:` |
+| Permission denied | Tool restricted in frontmatter | Check `permissions:` rules |
 | Test timeout | Agent stuck/looping | Check prompt logic, add timeout |
 
 ---

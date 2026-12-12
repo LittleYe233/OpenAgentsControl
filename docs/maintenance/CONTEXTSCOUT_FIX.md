@@ -147,6 +147,6 @@ bun run scripts/registry/validate-registry.ts
 
 ## Related Documentation
 
-- See `.opencode/agent/subagents/core/contextscout.md` for ContextScout requirements
+- See `.opencode/agents/subagents/core/contextscout.md` for ContextScout requirements
 - See `.opencode/context/core/config/paths.json` for context path configuration
 - See `.opencode/context/navigation.md` for root navigation structure

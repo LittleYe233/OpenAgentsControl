@@ -10,8 +10,8 @@ literal:category/
 literal:/your-
 literal:/my-
 literal:/existing-
-literal:.opencode/command/build-context-system.md
-literal:.opencode/command/validate-repo.md
+literal:.opencode/commands/build-context-system.md
+literal:.opencode/commands/validate-repo.md
 
 # Ignore example placeholder paths (intentional non-existent files for documentation)
 literal:.opencode/context/file.md
@@ -30,6 +30,6 @@ literal:.opencode/context/development/backend/auth/jwt-patterns.md
 
 # Temporary legacy exclusions (to keep CI green while docs are migrated).
 ^\.opencode/context/openagents-repo/.+?\.md$
-^\.opencode/command/prompt-engineering/.+?\.md$
-^\.opencode/agent/meta/.+?\.md$
-^\.opencode/command/openagents/.+?\.md$
+^\.opencode/commands/prompt-engineering/.+?\.md$
+^\.opencode/agents/meta/.+?\.md$
+^\.opencode/commands/openagents/.+?\.md$

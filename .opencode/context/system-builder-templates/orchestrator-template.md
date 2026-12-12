@@ -12,17 +12,19 @@ This template is used to generate main orchestrator agents for context-aware AI 
 
 ```markdown
 ---
+# OpenCode V2 agent configuration
 description: "{domain} orchestrator for {primary_purpose}"
 mode: primary
-temperature: 0.2
-tools:
-  read: true
-  write: true
-  edit: true
-  bash: {based_on_requirements}
-  task: true
-  glob: true
-  grep: true
+permissions:
+  - action: subagent
+    resource: "*"
+    effect: allow
+  - action: edit
+    resource: "*"
+    effect: allow
+  - action: shell
+    resource: "*"
+    effect: ask
 ---
 
 # {Domain} Orchestrator

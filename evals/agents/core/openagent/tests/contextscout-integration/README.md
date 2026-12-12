@@ -184,9 +184,9 @@ npm run eval:sdk -- --agent=core/openagent --pattern="contextscout-integration/*
 
 ## Related Documentation
 
-- [ContextScout Agent](.opencode/agent/ContextScout.md)
+- [ContextScout Agent](.opencode/agents/ContextScout.md)
 - [ContextScout Tests](../../../ContextScout/README.md)
-- [OpenAgent Workflow](.opencode/agent/core/openagent.md)
+- [OpenAgent Workflow](.opencode/agents/core/openagent.md)
 - [Test Plan](./contextscout-integration-test-plan.md)
 
 ---

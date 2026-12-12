@@ -11,7 +11,7 @@
 #   2. Otherwise, copies the model-specific variant to the agent location
 #
 # New Architecture:
-#   - Agent files (.opencode/agent/*.md) are the canonical defaults
+#   - Agent files (.opencode/agents/*.md) are the canonical defaults
 #   - Prompt variants (.opencode/prompts/<agent>/<model>.md) are model-specific optimizations
 #
 
@@ -33,7 +33,7 @@ PROMPT_VARIANT=""
 
 # Paths
 PROMPTS_DIR="$ROOT_DIR/.opencode/prompts"
-AGENT_DIR="$ROOT_DIR/.opencode/agent"
+AGENT_DIR="$ROOT_DIR/.opencode/agents"
 
 # Function to extract metadata from prompt file
 extract_metadata() {
@@ -85,7 +85,7 @@ usage() {
     echo "  --help, -h         Show this help"
     echo ""
     echo -e "${BLUE}Architecture:${NC}"
-    echo "  • Agent files (.opencode/agent/*.md) = Canonical defaults"
+    echo "  • Agent files (.opencode/agents/*.md) = Canonical defaults"
     echo "  • Prompt variants (.opencode/prompts/<agent>/<model>.md) = Model-specific"
     echo ""
     echo "Examples:"

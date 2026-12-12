@@ -24,16 +24,24 @@ Create tools for **frequent, verbose operations** that need output filtering or 
 
 ### Structure
 ```typescript
-// .opencode/tool/[operation].ts
-export default tool({
-  description: "One-line: what it does, when to use",
-  args: { /* minimal params */ },
-  async execute(args, ctx) {
-    // Run operation
-    // Parse output
-    // Return only what matters
-    return conciseResult
-  }
+// .opencode/plugins/[operation]/index.ts
+import { Plugin } from "@opencode/plugin"
+
+export default Plugin.define({
+  id: "local.[operation]",
+  async setup(ctx) {
+    await ctx.tool.transform((editor) => {
+      editor.add({
+        name: "operation",
+        description: "One-line: what it does, when to use",
+        input: { type: "object", properties: {}, additionalProperties: false },
+        async execute(input) {
+          // Run operation, parse output, return only what matters
+          return { content: conciseResult }
+        },
+      })
+    })
+  },
 })
 ```
 
@@ -50,21 +58,40 @@ export default tool({
 ### Quick Start: Your First Tool
 ```bash
 # Create your first efficient tool
-mkdir -p .opencode/tool
-cat > .opencode/tool/test.ts << 'EOF'
-import { tool } from "@opencode-ai/plugin"
-import { z } from "zod"
+mkdir -p .opencode/plugins
+cat > .opencode/plugins/test.ts << 'EOF'
+import { Plugin } from "@opencode/plugin"
+import { execFile } from "node:child_process"
+import { promisify } from "node:util"
 
-export default tool({
-  description: "Run tests, return summary or failures only",
-  args: { path: z.string() },
-  async execute(args, ctx) {
-    const result = await ctx.$`npm test -- ${args.path}`.nothrow()
-    const output = await new Response(result.stdout).text()
-    return result.exitCode === 0 
-      ? `✅ Tests passed`
-      : `❌ Failed:\n${output.split('\n').filter(l => l.includes('FAIL') || l.includes('●')).slice(0, 20).join('\n')}`
-  }
+const execFileAsync = promisify(execFile)
+
+export default Plugin.define({
+  id: "local.test-runner",
+  async setup(ctx) {
+    await ctx.tool.transform((editor) => {
+      editor.add({
+        name: "test_runner",
+        description: "Run tests, return summary or failures only",
+        input: {
+          type: "object",
+          properties: { path: { type: "string" } },
+          required: ["path"],
+          additionalProperties: false,
+        },
+        async execute(input) {
+          const { path } = input as { path: string }
+          try {
+            await execFileAsync("npm", ["test", "--", path], { cwd: ctx.location.directory })
+            return { content: "✅ Tests passed" }
+          } catch (error) {
+            const output = error instanceof Error ? error.message : String(error)
+            return { content: `❌ Failed:\n${output.split('\n').slice(0, 20).join('\n')}` }
+          }
+        },
+      })
+    })
+  },
 })
 EOF
 
@@ -82,13 +109,14 @@ Create subagents for **complex, reusable workflows** that require domain experti
 
 ### Structure
 ```markdown
-# .opencode/agent/[domain]/[specialist].md
+# .opencode/agents/[domain]/[specialist].md
 ---
 mode: "subagent"
 description: "Use WHEN/AFTER [trigger condition]"
-tools:
-  [essential-tool]: true
-  task: false  # Prevent recursion
+permissions:
+  - action: subagent
+    resource: "*"
+    effect: deny
 ---
 
 You are [role]. You specialize in:
@@ -106,7 +134,7 @@ Always [output format/requirement].
 
 ### Recommended Folder Structure
 ```
-.opencode/agent/
+.opencode/agents/
 ├── security/
 │   ├── code-scanner.md      # Vulnerability detection
 │   ├── dependency-audit.md  # Supply chain check
@@ -123,14 +151,17 @@ Always [output format/requirement].
 
 ### Example: Security Scanner Subagent
 ```markdown
-# .opencode/agent/security/code-scanner.md
+# .opencode/agents/security/code-scanner.md
 ---
 mode: "subagent"
 description: "Use AFTER writing auth code to scan for vulnerabilities"
-tools:
-  lint-check: true
-  test-runner: true
-  task: false
+permissions:
+  - action: shell
+    resource: "*"
+    effect: ask
+  - action: subagent
+    resource: "*"
+    effect: deny
 ---
 
 You are a Security Specialist. You scan code for:
@@ -151,7 +182,7 @@ Create commands for **common user workflows** that benefit from templates and co
 
 ### Structure
 ```markdown
-# .opencode/command/[workflow]/[action].md
+# .opencode/commands/[workflow]/[action].md
 ---
 description: "What this does"
 agent: "[subagent-name]"  # Routes to subagent
@@ -183,7 +214,7 @@ Command = Subagent + Context Files + Template
 
 ### Example: Security Audit Command
 ```markdown
-# .opencode/command/security/audit.md
+# .opencode/commands/security/audit.md
 ---
 description: "Run comprehensive security audit on file"
 agent: "security/auditor"
@@ -209,18 +240,19 @@ Reference project standards: @AGENTS.md
 
 ### Structure
 ```markdown
-# .opencode/agent/build.md  (override built-in)
+# .opencode/agents/build.md  (override built-in)
 ---
 mode: "primary"
-tools:
-  test-runner: true
-  lint-check: true
+permissions:
+  - action: shell
+    resource: "*"
+    effect: ask
 ---
 
 ## Testing Protocol
 After code changes: use test-runner
 On failure: analyze and fix
-On complex failure: use Task(subagent_type="testing/test-fixer")
+On complex failure: use subagent(agent="testing/test-fixer")
 
 ## Quality Checks
 Before completing: lint-check
@@ -269,7 +301,7 @@ Returns focused report
 
 ### Tools (Efficiency)
 ```
-.opencode/tool/
+.opencode/plugins/
 ├── test.ts          # Smart test runner
 ├── lint.ts          # Filtered linter
 └── deps.ts          # Dependency checker
@@ -277,7 +309,7 @@ Returns focused report
 
 ### Subagents (Specialization)
 ```
-.opencode/agent/
+.opencode/agents/
 ├── security/
 │   └── auditor.md           # Comprehensive security
 ├── testing/
@@ -289,7 +321,7 @@ Returns focused report
 
 ### Commands (Convenience)
 ```
-.opencode/command/
+.opencode/commands/
 ├── check.md                 # Quick health check
 ├── security/
 │   └── audit.md            # Full security audit
@@ -300,7 +332,7 @@ Returns focused report
 
 ### Main Agent (Orchestration)
 ```
-.opencode/agent/
+.opencode/agents/
 └── build.md                # Customized build agent
 ```
 
@@ -458,21 +490,40 @@ Main agent sees this in Task tool and knows when to call it.
 
 ### Step 1: Create Your First Tool
 ```bash
-mkdir -p .opencode/tool
-cat > .opencode/tool/test.ts << 'EOF'
-import { tool } from "@opencode-ai/plugin"
-import { z } from "zod"
+mkdir -p .opencode/plugins
+cat > .opencode/plugins/test.ts << 'EOF'
+import { Plugin } from "@opencode/plugin"
+import { execFile } from "node:child_process"
+import { promisify } from "node:util"
 
-export default tool({
-  description: "Run tests, return summary or failures only",
-  args: { path: z.string() },
-  async execute(args, ctx) {
-    const result = await ctx.$`npm test -- ${args.path}`.nothrow()
-    const output = await new Response(result.stdout).text()
-    return result.exitCode === 0 
-      ? `✅ Tests passed`
-      : `❌ Failed:\n${output.split('\n').filter(l => l.includes('FAIL') || l.includes('●')).slice(0, 20).join('\n')}`
-  }
+const execFileAsync = promisify(execFile)
+
+export default Plugin.define({
+  id: "local.test-runner",
+  async setup(ctx) {
+    await ctx.tool.transform((editor) => {
+      editor.add({
+        name: "test_runner",
+        description: "Run tests, return summary or failures only",
+        input: {
+          type: "object",
+          properties: { path: { type: "string" } },
+          required: ["path"],
+          additionalProperties: false,
+        },
+        async execute(input) {
+          const { path } = input as { path: string }
+          try {
+            await execFileAsync("npm", ["test", "--", path], { cwd: ctx.location.directory })
+            return { content: "✅ Tests passed" }
+          } catch (error) {
+            const output = error instanceof Error ? error.message : String(error)
+            return { content: `❌ Failed:\n${output.split('\n').slice(0, 20).join('\n')}` }
+          }
+        },
+      })
+    })
+  },
 })
 EOF
 ```

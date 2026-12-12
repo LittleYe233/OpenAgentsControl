@@ -293,6 +293,15 @@ export const TestCaseSchema = z.object({
   expected: ExpectedResultsSchema.optional(),
 
   /**
+   * Legacy outcome expectations used by older integration tests.
+   */
+  expectedOutcome: z.object({
+    type: z.enum(['text-response', 'tool-execution', 'approval-denied']),
+    contains: z.array(z.string()).optional(),
+    tools: z.array(z.string()).optional(),
+  }).optional(),
+
+  /**
    * Timeout in milliseconds (default: 60000)
    */
   timeout: z.number().optional(),
@@ -315,7 +324,12 @@ export const TestCaseSchema = z.object({
   }
 );
 
-export type TestCase = z.infer<typeof TestCaseSchema>;
+export type TestCase = Omit<z.infer<typeof TestCaseSchema>, 'category'> & {
+  /**
+   * Optional on programmatically constructed tests; required for YAML suites.
+   */
+  category?: 'developer' | 'business' | 'creative' | 'edge-case';
+};
 
 /**
  * Test suite schema (collection of test cases)

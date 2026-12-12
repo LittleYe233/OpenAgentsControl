@@ -13,6 +13,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as os from 'os';
 import { SessionInfo, Message, Part, MessageWithParts } from '../types/index.js';
+import { toFrameworkMessage, toFrameworkMessages } from '../sdk/v2-adapter.js';
 
 // SDK client type (optional dependency)
 type OpencodeClient = any;
@@ -97,9 +98,9 @@ export class SessionReader {
       // Method 1: Use SDK client (preferred - always up to date)
       if (this.sdkClient) {
         try {
-          const response = await this.sdkClient.session.get({ path: { id: sessionId } });
-          if (response.data) {
-            return response.data as SessionInfo;
+          const session = await this.sdkClient.session.get({ sessionID: sessionId });
+          if (session) {
+            return session as unknown as SessionInfo;
           }
         } catch (error) {
           // SDK failed, fall through to disk scan
@@ -138,9 +139,9 @@ export class SessionReader {
         try {
           const response = await this.sdkClient.session.list();
           if (response.data) {
-            return response.data.sort((a: SessionInfo, b: SessionInfo) => 
-              b.time.created - a.time.created
-            );
+            return response.data
+              .map((session: any) => session as SessionInfo)
+              .sort((a: SessionInfo, b: SessionInfo) => b.time.created - a.time.created);
           }
         } catch (error) {
           console.warn('SDK session.list() failed, falling back to disk scan');
@@ -213,13 +214,9 @@ export class SessionReader {
       // Method 1: Use SDK client (preferred)
       if (this.sdkClient) {
         try {
-          const response = await this.sdkClient.session.messages({ path: { id: sessionId } });
-          if (response.data) {
-            // SDK returns { info: Message, parts: Part[] } for each message
-            return response.data.map((m: any) => ({
-              info: m.info,
-              parts: m.parts || [],
-            }));
+          const messages = await this.sdkClient.session.context({ sessionID: sessionId });
+          if (messages) {
+            return toFrameworkMessages(messages, sessionId);
           }
         } catch (error) {
           console.warn(`SDK session.messages() failed for ${sessionId}, falling back to disk scan`);
@@ -249,11 +246,12 @@ export class SessionReader {
       // Method 1: Use SDK client (preferred)
       if (this.sdkClient) {
         try {
-          const response = await this.sdkClient.session.message({ 
-            path: { id: sessionId, messageID: messageId } 
+          const message = await this.sdkClient.session.message.get({
+            sessionID: sessionId,
+            messageID: messageId,
           });
-          if (response.data) {
-            return response.data.info;
+          if (message) {
+            return toFrameworkMessage(message, sessionId)?.info ?? null;
           }
         } catch (error) {
           console.warn(`SDK session.message() failed for ${messageId}`);
@@ -282,11 +280,12 @@ export class SessionReader {
       // Method 1: Use SDK client (preferred)
       if (this.sdkClient) {
         try {
-          const response = await this.sdkClient.session.message({ 
-            path: { id: sessionId, messageID: messageId } 
+          const message = await this.sdkClient.session.message.get({
+            sessionID: sessionId,
+            messageID: messageId,
           });
-          if (response.data && response.data.parts) {
-            return response.data.parts;
+          if (message) {
+            return toFrameworkMessage(message, sessionId)?.parts ?? [];
           }
         } catch (error) {
           console.warn(`SDK session.message() failed for parts of ${messageId}`);

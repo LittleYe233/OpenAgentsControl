@@ -22,7 +22,7 @@ describe('YAML Test File Loading', () => {
       expect(testCase.id).toBe('smoke-test-001');
       expect(testCase.name).toBe('Smoke Test - Simple File Creation');
       expect(testCase.category).toBe('developer');
-      expect(testCase.agent).toBe('core/openagent');
+      expect(testCase.agent).toBe('openagent');
       expect(testCase.behavior).toBeDefined();
     });
   });

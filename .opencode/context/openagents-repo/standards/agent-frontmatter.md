@@ -1,196 +1,113 @@
-<!-- Context: openagents-repo/standards/agent-frontmatter | Priority: critical | Version: 1.0 | Updated: 2026-01-31 -->
-# Standard: Agent YAML Frontmatter
+<!-- Context: openagents-repo/standards/agent-frontmatter | Priority: critical | Version: 2.0 | Updated: 2026-12-11 -->
+# Standard: Agent YAML Frontmatter (OpenCode V2)
 
-**Purpose**: Valid OpenCode agent frontmatter structure and common mistakes to avoid  
-**Priority**: CRITICAL - Load this before creating or modifying agent files
+**Purpose**: Valid V2 agent frontmatter and common migration mistakes
+**Priority**: CRITICAL - Load before creating or editing agent files
 
 ---
 
 ## Core Principle
 
-Agent frontmatter must contain ONLY valid OpenCode fields. All other metadata (id, name, category, tags, dependencies) belongs in `.opencode/config/agent-metadata.json`.
+V2 agent frontmatter accepts only V2 agent fields. V1 fields such as `permission`,
+`temperature`, `tools`, `prompt`, `maxSteps`, `disable`, `top_p`, `category`, `type`,
+and `version` are deprecated.
 
-**Why**: OpenCode validates frontmatter strictly. Extra fields cause validation errors.
-
----
-
-## Valid OpenCode Fields
-
-### Required
-```yaml
----
-name: AgentName                      # Display name
-description: "What this agent does"  # When to use
-mode: subagent                       # primary, subagent, or all
----
-```
-
-### Optional
-```yaml
-temperature: 0.1                     # Response randomness (0.0-1.0)
-model: anthropic/claude-sonnet-4     # Model override
-maxSteps: 50                         # Max iterations
-disable: false                       # Disable agent
-hidden: false                        # Hide from autocomplete
-prompt: "{file:./prompts/custom.txt}" # Custom prompt
-
-tools:                               # Tool access
-  read: true
-  write: false
-  edit: false
-  bash: false
-  task: false
-
-permission:                          # Permission rules (v1.1.1+)
-  "*": "ask"                         # Catch-all (last-match-wins)
-  read: "allow"                      # Specific override
-  bash:
-    "*": "deny"
-    "git status*": "allow"
-  edit:
-    "**/*.env*": "deny"
-  task:
-    contextscout: "allow"
-    "*": "deny"
-
-skills:                              # Skills to load
-  - task-management
-```
+Repo-only metadata such as tags and dependencies belongs in
+`.opencode/config/agent-metadata.json`.
 
 ---
 
-## Complete Example
+## Valid Fields
 
 ```yaml
 ---
-name: TestEngineer
-description: Test authoring and TDD agent
-mode: subagent
-temperature: 0.1
-tools:
-  read: true
-  grep: true
-  edit: true
-  write: true
-  bash: true
-  task: true
-permission:
-  bash:
-    "npx vitest *": "allow"
-    "pytest *": "allow"
-    "sudo *": "deny"
-    "*": "deny"
-  edit:
-    "**/*.env*": "deny"
-  task:
-    contextscout: "allow"
-    "*": "deny"
+# OpenCode V2 agent configuration
+name: TestEngineer                 # optional ID override; otherwise path-derived
+description: Test authoring agent  # shown to the model for subagents
+mode: subagent                     # primary | subagent | all
+model: anthropic/claude-sonnet-5-5#high
+steps: 50
+hidden: false
+color: "#ff6b6b"
+disabled: false
+permissions:
+  - action: edit
+    resource: "*"
+    effect: allow
+  - action: shell
+    resource: "npx vitest *"
+    effect: allow
+  - action: shell
+    resource: "*"
+    effect: ask
+  - action: edit
+    resource: "**/*.env*"
+    effect: deny
 ---
 ```
 
----
+## Required Fields
 
-## Common Mistakes (Fixed in 18 Agents)
+- `description` is strongly recommended; V2 shows it to the model when choosing subagents.
+- `mode` defaults to `primary` for new custom agents. Set `subagent` for delegated agents.
 
-### 1. Duplicate Keys ❌
+## Name and IDs
+
+- Without `name`, `.opencode/agents/subagents/code/test-engineer.md` becomes
+  `subagents/code/test-engineer`.
+- With `name: TestEngineer`, the ID is `TestEngineer`.
+- Keep `name` stable; sessions, permissions, and subagent calls use the ID.
+
+## Permissions
+
+Use an ordered `permissions` array. Each rule needs `action`, `resource`, and `effect`.
+Later matching rules win, so put broad rules first and exceptions after them.
+
 ```yaml
-tools:
-  read: true
-  read: {"**/*": "allow"}  # ❌ Duplicate key
-```
-**Fix**: Use only one declaration per key
-
-### 2. Orphaned List Items ❌
-```yaml
-tools:
-  read: true
-  - write: false  # ❌ No parent key
-```
-**Fix**: Proper YAML structure (no orphaned items)
-
-### 3. Wrong Field Names ❌
-```yaml
-permissions:  # ❌ Deprecated - use 'permission' (singular)
-  bash:
-    "*": "deny"
-```
-**Fix**: Use correct field name `permission:` (singular, v1.1.1+)
-
-### 4. Extra Delimiter Blocks ❌
-```yaml
----
-name: MyAgent
----
-# Content
----  # ❌ Extra delimiter
-More content
-```
-**Fix**: Only one `---` block at top
-
-### 5. Invalid OpenCode Fields ❌
-```yaml
----
-id: my-agent          # ❌ Not valid
-category: development # ❌ Not valid
-type: agent           # ❌ Not valid
-version: 1.0.0        # ❌ Not valid
-tags: [coding]        # ❌ Not valid
-dependencies: []      # ❌ Not valid
-```
-**Fix**: Move to `.opencode/config/agent-metadata.json`:
-```json
-{
-  "agents": {
-    "my-agent": {
-      "id": "my-agent",
-      "category": "development",
-      "type": "agent",
-      "version": "1.0.0",
-      "tags": ["coding"],
-      "dependencies": []
-    }
-  }
-}
+permissions:
+  - action: shell
+    resource: "*"
+    effect: ask
+  - action: shell
+    resource: "git status *"
+    effect: allow
+  - action: subagent
+    resource: "*"
+    effect: deny
+  - action: subagent
+    resource: ContextScout
+    effect: allow
 ```
 
----
+## Invalid V1 Fields
 
-## Validation Checklist
+| V1 field | V2 replacement |
+|----------|----------------|
+| `permission` | `permissions` |
+| `bash` | action `shell` |
+| `task` | action `subagent` |
+| `write` / `patch` | action `edit` |
+| `tools` | permissions (tools are always available unless denied) |
+| `temperature` | model variant or provider/model settings |
+| `maxSteps` | `steps` |
+| `disable` | `disabled` |
+| `prompt` | Markdown body |
+| `category`, `type`, `version`, `author` | not agent fields; use metadata file |
 
-- [ ] Only valid OpenCode fields?
-- [ ] No duplicate keys?
-- [ ] No orphaned list items?
-- [ ] Correct field names (`permission` not `permissions`)?
-- [ ] Only one `---` delimiter at top?
-- [ ] Metadata moved to agent-metadata.json?
-- [ ] Valid YAML syntax?
-
----
-
-## Validation Commands
+## Validation
 
 ```bash
-# Check YAML syntax
-yq eval '@.opencode/agent/category/agent.md' > /dev/null
+# Reject V1 fields
+rg -n 'permission:|temperature:|maxSteps:|^tools:' .opencode/agents
 
-# Find duplicate keys
-grep -A 50 "^---$" agent.md | grep -E "^[a-z_]+:" | sort | uniq -d
-
-# List all frontmatter keys
-grep -A 50 "^---$" agent.md | grep -E "^[a-z_]+:" | cut -d: -f1
+# List agent IDs
+rg -n '^name:|^mode:' .opencode/agents --glob '*.md'
 ```
 
-**Valid keys**: `name`, `description`, `mode`, `temperature`, `model`, `maxSteps`, `disable`, `hidden`, `prompt`, `tools`, `permission`, `skills`
-
 ---
 
-## Related
+## Related Files
 
-- **Agent Metadata**: `core-concepts/agent-metadata.md`
-- **Subagent Structure**: `standards/subagent-structure.md`
-- **Adding Agents**: `guides/adding-agent.md`
-- **OpenCode Docs**: https://opencode.ai/docs/agents/
-
----
-
-**Last Updated**: 2026-01-31 | **Version**: 1.0.0
+- **Metadata**: `core-concepts/agent-metadata.md`
+- **Subagent structure**: `standards/subagent-structure.md`
+- **Permissions**: `standards/permission-patterns.md`

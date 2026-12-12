@@ -145,9 +145,9 @@ oac install opencode
 📦 Installing OpenCode Developer Profile
   
   Will create/modify:
-  ✓ .opencode/agent/core/openagent.md
-  ✓ .opencode/agent/core/opencoder.md
-  ⚠ .opencode/agent/TestEngineer.md (exists - will overwrite)
+  ✓ .opencode/agents/core/openagent.md
+  ✓ .opencode/agents/core/opencoder.md
+  ⚠ .opencode/agents/TestEngineer.md (exists - will overwrite)
   ✓ .opencode/context/core/standards/code-quality.md
   ✓ .opencode/config.json
   
@@ -156,7 +156,7 @@ oac install opencode
 ? Proceed with installation? (Y/n)
 
 # If conflicts exist:
-⚠ File exists: .opencode/agent/TestEngineer.md
+⚠ File exists: .opencode/agents/TestEngineer.md
   
   Current: 245 lines, modified 2 days ago
   New:     312 lines, version 0.8.0
@@ -185,9 +185,9 @@ oac configure set preferences.yoloMode true
 📦 Installing OpenCode Developer Profile (YOLO MODE)
   
   ⚡ Auto-confirming all operations...
-  ✓ Created .opencode/agent/core/openagent.md
-  ✓ Created .opencode/agent/core/opencoder.md
-  ⚠ Overwrote .opencode/agent/TestEngineer.md (backed up to .bak)
+  ✓ Created .opencode/agents/core/openagent.md
+  ✓ Created .opencode/agents/core/opencoder.md
+  ⚠ Overwrote .opencode/agents/TestEngineer.md (backed up to .bak)
   ✓ Created .opencode/context/core/standards/code-quality.md
   ✓ Created .opencode/config.json
   
@@ -296,7 +296,7 @@ oac install opencode
 # Step 4: Conflict Resolution (if any)
 ⚠ 3 files already exist:
   
-  1. .opencode/agent/TestEngineer.md
+  1. .opencode/agents/TestEngineer.md
      Current: 245 lines, modified 2 days ago
      New:     312 lines, version 0.8.0
      
@@ -307,10 +307,10 @@ oac install opencode
     
 # Step 5: Installation
 ⚡ Installing...
-  ✓ Created .opencode/agent/core/openagent.md
-  ✓ Created .opencode/agent/core/opencoder.md
-  ⚠ Backed up .opencode/agent/TestEngineer.md → .backups/TestEngineer.md.2026-02-14
-  ✓ Overwrote .opencode/agent/TestEngineer.md
+  ✓ Created .opencode/agents/core/openagent.md
+  ✓ Created .opencode/agents/core/opencoder.md
+  ⚠ Backed up .opencode/agents/TestEngineer.md → .backups/TestEngineer.md.2026-02-14
+  ✓ Overwrote .opencode/agents/TestEngineer.md
   ...
   
 # Step 6: Summary
@@ -1129,7 +1129,7 @@ oac edit agent:openagent --in-place
 # Force in-place edit (advanced users)
 oac edit agent:openagent --in-place --force
 
-⚠️  Editing: .opencode/agent/core/openagent.md
+⚠️  Editing: .opencode/agents/core/openagent.md
 ⚠️  Changes will be overwritten on update
 ⚠️  Creating backup: .opencode/.backups/openagent.md.2026-02-14
 
@@ -1887,7 +1887,7 @@ oac create
   ? Description: Expert in Rust programming
   ? Category: development
   
-  ✓ Created .opencode/agent/development/rust-specialist.md
+  ✓ Created .opencode/agents/development/rust-specialist.md
   ✓ Created tests/smoke-test.yaml
   ✓ Added to registry
   

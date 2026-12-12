@@ -229,9 +229,9 @@ export const getLegacySessionPartPath = (
  * Resolve agent path to support both old and new formats
  * 
  * Supports:
- * - Old format: "openagent" → ".opencode/agent/openagent.md"
- * - New format: "core/openagent" → ".opencode/agent/core/openagent.md"
- * - Subagents: "subagents/code/tester" → ".opencode/agent/subagents/code/tester.md"
+ * - Old format: "openagent" → ".opencode/agents/openagent.md"
+ * - New format: "core/openagent" → ".opencode/agents/core/openagent.md"
+ * - Subagents: "subagents/code/tester" → ".opencode/agents/subagents/code/tester.md"
  * 
  * @param agent - Agent identifier (e.g., "openagent" or "core/openagent")
  * @param projectPath - Project root path (defaults to git root)
@@ -239,7 +239,7 @@ export const getLegacySessionPartPath = (
  */
 export const resolveAgentPath = (agent: string, projectPath?: string): string => {
   const root = projectPath || findGitRoot(process.cwd());
-  const agentDir = path.join(root, '.opencode', 'agent');
+  const agentDir = path.join(root, '.opencode', 'agents');
   
   // If agent contains a slash, it's a category-based path
   if (agent.includes('/')) {

@@ -118,25 +118,25 @@ show_agent_system() {
   
   print_section "Main Agents"
   
-  if [ -f ".opencode/agent/core/openagent.md" ]; then
+  if [ -f ".opencode/agents/core/openagent.md" ]; then
     print_success "core/openagent.md - Universal orchestrator agent"
     echo "   Handles planning, delegation, and workflow management"
   fi
   
-  if [ -f ".opencode/agent/core/opencoder.md" ]; then
+  if [ -f ".opencode/agents/core/opencoder.md" ]; then
     print_success "core/opencoder.md - Development specialist"
     echo "   Focused on writing clean, maintainable code"
   fi
   
   print_section "Subagents"
   
-  if [ -d ".opencode/agent/subagents" ]; then
-    subagent_count=$(find .opencode/agent/subagents -name "*.md" -type f | wc -l | tr -d ' ')
+  if [ -d ".opencode/agents/subagents" ]; then
+    subagent_count=$(find .opencode/agents/subagents -name "*.md" -type f | wc -l | tr -d ' ')
     echo "Found $subagent_count specialized subagents:"
     echo ""
     
     # Show subagent categories
-    for category in .opencode/agent/subagents/*/; do
+    for category in .opencode/agents/subagents/*/; do
       if [ -d "$category" ]; then
         category_name=$(basename "$category")
         agent_count=$(find "$category" -name "*.md" -type f | wc -l | tr -d ' ')
@@ -156,7 +156,7 @@ show_prompt_library() {
   cat << EOF
 The prompt library allows different AI models to use optimized prompts:
 
-${GREEN}.opencode/agent/core/${NC}
+${GREEN}.opencode/agents/core/${NC}
 └── openagent.md        ${YELLOW}# Canonical default (Claude-optimized)${NC}
 
 ${GREEN}.opencode/prompts/core/openagent/${NC}
@@ -342,7 +342,7 @@ quick_tour() {
   cat << EOF
 ${GREEN}Next Steps:${NC}
   • Read the docs: ${BLUE}docs/README.md${NC}
-  • Try the agents: ${BLUE}.opencode/agent/${NC}
+  • Try the agents: ${BLUE}.opencode/agents/${NC}
   • Run tests: ${BLUE}./scripts/prompts/test-prompt.sh${NC}
   • Contribute: ${BLUE}docs/contributing/CONTRIBUTING.md${NC}
 

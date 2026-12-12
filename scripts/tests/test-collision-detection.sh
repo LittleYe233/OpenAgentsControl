@@ -55,7 +55,7 @@ test_no_collisions() {
     cd "$test_dir"
     
     # Simulate checking for files that don't exist
-    local files=(".opencode/agent/test.md" ".opencode/command/test.md")
+    local files=(".opencode/agents/test.md" ".opencode/commands/test.md")
     local collisions=0
     
     for file in "${files[@]}"; do
@@ -80,20 +80,20 @@ test_partial_collisions() {
     print_step "Test 2: Partial Collisions"
     
     local test_dir="/tmp/opencode-test-$$"
-    mkdir -p "$test_dir/.opencode/agent"
-    mkdir -p "$test_dir/.opencode/command"
+    mkdir -p "$test_dir/.opencode/agents"
+    mkdir -p "$test_dir/.opencode/commands"
     cd "$test_dir"
     
     # Create some existing files
-    echo "existing" > .opencode/agent/existing.md
-    echo "existing" > .opencode/command/existing.md
+    echo "existing" > .opencode/agents/existing.md
+    echo "existing" > .opencode/commands/existing.md
     
     # Simulate checking for files
     local files=(
-        ".opencode/agent/existing.md"
-        ".opencode/agent/new.md"
-        ".opencode/command/existing.md"
-        ".opencode/command/new.md"
+        ".opencode/agents/existing.md"
+        ".opencode/agents/new.md"
+        ".opencode/commands/existing.md"
+        ".opencode/commands/new.md"
     )
     
     local collisions=()
@@ -123,19 +123,19 @@ test_all_collisions() {
     print_step "Test 3: All Files Exist"
     
     local test_dir="/tmp/opencode-test-$$"
-    mkdir -p "$test_dir/.opencode/agent"
-    mkdir -p "$test_dir/.opencode/command"
+    mkdir -p "$test_dir/.opencode/agents"
+    mkdir -p "$test_dir/.opencode/commands"
     cd "$test_dir"
     
     # Create all files
-    echo "existing" > .opencode/agent/file1.md
-    echo "existing" > .opencode/agent/file2.md
-    echo "existing" > .opencode/command/file1.md
+    echo "existing" > .opencode/agents/file1.md
+    echo "existing" > .opencode/agents/file2.md
+    echo "existing" > .opencode/commands/file1.md
     
     local files=(
-        ".opencode/agent/file1.md"
-        ".opencode/agent/file2.md"
-        ".opencode/command/file1.md"
+        ".opencode/agents/file1.md"
+        ".opencode/agents/file2.md"
+        ".opencode/commands/file1.md"
     )
     
     local collisions=()
@@ -164,23 +164,23 @@ test_collision_grouping() {
     print_step "Test 4: Collision Grouping by Type"
     
     local test_dir="/tmp/opencode-test-$$"
-    mkdir -p "$test_dir/.opencode/agent/subagents"
-    mkdir -p "$test_dir/.opencode/command"
+    mkdir -p "$test_dir/.opencode/agents/subagents"
+    mkdir -p "$test_dir/.opencode/commands"
     mkdir -p "$test_dir/.opencode/context/core"
     cd "$test_dir"
     
     # Create files of different types
-    echo "existing" > .opencode/agent/main.md
-    echo "existing" > .opencode/agent/subagents/sub1.md
-    echo "existing" > .opencode/agent/subagents/sub2.md
-    echo "existing" > .opencode/command/cmd1.md
+    echo "existing" > .opencode/agents/main.md
+    echo "existing" > .opencode/agents/subagents/sub1.md
+    echo "existing" > .opencode/agents/subagents/sub2.md
+    echo "existing" > .opencode/commands/cmd1.md
     echo "existing" > .opencode/context/core/ctx1.md
     
     local collisions=(
-        ".opencode/agent/main.md"
-        ".opencode/agent/subagents/sub1.md"
-        ".opencode/agent/subagents/sub2.md"
-        ".opencode/command/cmd1.md"
+        ".opencode/agents/main.md"
+        ".opencode/agents/subagents/sub1.md"
+        ".opencode/agents/subagents/sub2.md"
+        ".opencode/commands/cmd1.md"
         ".opencode/context/core/ctx1.md"
     )
     
@@ -191,11 +191,11 @@ test_collision_grouping() {
     local contexts=()
     
     for file in "${collisions[@]}"; do
-        if [[ $file == *"/agent/subagents/"* ]]; then
+        if [[ $file == *"/agents/subagents/"* ]]; then
             subagents+=("$file")
-        elif [[ $file == *"/agent/"* ]]; then
+        elif [[ $file == *"/agents/"* ]]; then
             agents+=("$file")
-        elif [[ $file == *"/command/"* ]]; then
+        elif [[ $file == *"/commands/"* ]]; then
             commands+=("$file")
         elif [[ $file == *"/context/"* ]]; then
             contexts+=("$file")
@@ -221,16 +221,16 @@ test_backup_strategy() {
     print_step "Test 5: Backup Strategy Simulation"
     
     local test_dir="/tmp/opencode-test-$$"
-    mkdir -p "$test_dir/.opencode/agent"
+    mkdir -p "$test_dir/.opencode/agents"
     cd "$test_dir"
     
     # Create existing file with content
-    echo "original content" > .opencode/agent/test.md
+    echo "original content" > .opencode/agents/test.md
     
     # Simulate backup
     local backup_dir
     backup_dir=".opencode.backup.$(date +%Y%m%d-%H%M%S)"
-    local file=".opencode/agent/test.md"
+    local file=".opencode/agents/test.md"
     local backup_file="${backup_dir}/${file}"
     
     mkdir -p "$(dirname "$backup_file")"

@@ -91,7 +91,7 @@ We created comprehensive tests for ContextScout integration and ran initial test
 
 ### Why OpenAgent Doesn't Use ContextScout
 
-Looking at OpenAgent's prompt (`.opencode/agent/core/openagent.md`):
+Looking at OpenAgent's prompt (`.opencode/agents/core/openagent.md`):
 
 **Stage 3.0: DiscoverContext** is marked as `optional="true"`
 

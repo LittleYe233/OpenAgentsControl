@@ -208,7 +208,7 @@ prompts/
 - [Subagent Testing Guide](../../SUBAGENT_TESTING.md) - Comprehensive testing guide
 - [Eval Framework Guide](../../README.md) - Main evaluation framework documentation
 - [Creating Tests](../../CREATING_TESTS.md) - Test authoring guide
-- [Agent Source Files](.opencode/agent/subagents/) - Original subagent definitions
+- [Agent Source Files](.opencode/agents/subagents/) - Original subagent definitions
 
 ## Next Steps
 

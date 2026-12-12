@@ -149,7 +149,7 @@ validate_component_paths() {
         # Check if file exists
         if [ -f "$REPO_ROOT/$path" ]; then
             VALID_PATHS=$((VALID_PATHS + 1))
-            [ "$VERBOSE" = true ] && print_success "${category_display}: ${name} (${id})"
+            if [ "$VERBOSE" = true ]; then print_success "${category_display}: ${name} (${id})"; fi
         else
             MISSING_PATHS=$((MISSING_PATHS + 1))
             MISSING_FILES+=("${category}:${id}|${name}|${path}")
@@ -161,6 +161,7 @@ validate_component_paths() {
             fi
         fi
     done <<< "$components"
+    true
 }
 
 suggest_fix() {
@@ -171,7 +172,7 @@ suggest_fix() {
     local dir
     local base_dir
     dir=$(dirname "$missing_path")
-    base_dir=$(echo "$dir" | cut -d'/' -f1-3)  # e.g., .opencode/command
+    base_dir=$(echo "$dir" | cut -d'/' -f1-3)  # e.g., .opencode/commands
     
     # Look for similar files in the expected directory and subdirectories
     local similar_files
@@ -194,7 +195,7 @@ scan_for_orphaned_files() {
     registry_paths=$(jq -r '.components | to_entries[] | .value[] | .path' "$REGISTRY_FILE" 2>/dev/null | sort -u)
     
     # Scan .opencode directory for markdown files
-    local categories=("agent" "command" "tool" "plugin" "context")
+    local categories=("agents" "commands" "plugins" "context" "skills")
     
     for category in "${categories[@]}"; do
         local category_dir="$REPO_ROOT/.opencode/$category"

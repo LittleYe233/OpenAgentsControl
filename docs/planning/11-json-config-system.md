@@ -367,7 +367,7 @@ You coordinate complex tasks by:
 ## Key Principles
 
 - Always use ContextScout before execution
-- Request approval before bash/write/edit/task
+- Request approval before shell/edit/subagent
 - Stop on test failures
 - Maintain clear communication
 

@@ -6,8 +6,8 @@ on:
       - main
     paths:
       - 'registry.json'
-      - '.opencode/agent/**'
-      - '.opencode/command/**'
+      - '.opencode/agents/**'
+      - '.opencode/commands/**'
       - '.opencode/context/**'
   workflow_dispatch:
     inputs:

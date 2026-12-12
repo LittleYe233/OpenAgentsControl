@@ -13,12 +13,12 @@
 ### What Works
 1. **Initial Context**: Use `session.created` to inject a starting message using `client.session.prompt()`.
 2. **Prompt Decoration**: Use `client.tui.appendPrompt()` to add text to the user's input box before they hit enter.
-3. **Tool Interception**: Use `tool.execute.before` to modify arguments *before* the tool runs.
+3. **Tool Interception**: Use `execute.before tool hook` to modify arguments *before* the tool runs.
 4. **On-Demand Context**: Provide custom tools that the AI can call when it needs more information.
 
 ## Security
 
-- Always validate tool inputs in `tool.execute.before`.
+- Always validate tool inputs in `execute.before tool hook`.
 - Use environment variables for sensitive data; do not hardcode API keys.
 - Be careful with the `$` shell API to prevent command injection.
 

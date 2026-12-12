@@ -1,3 +1,5 @@
+> **V1 documentation (deprecated).** This file describes the OpenCode 1.x plugin or subagent API. For OpenCode V2, use `@opencode/plugin` with `Plugin.define({ id, setup })` and see https://opencode.ai/v2/docs/build/plugins. V2 tool actions are `shell`, `edit`, `subagent`, and custom tools are registered with `ctx.tool.transform`.
+
 OpenCode Plugin Architecture & oh-my-opencode Deep Dive
 > A comprehensive guide to understanding OpenCode's plugin system and how oh-my-opencode transforms a single-agent assistant into a multi-model orchestration powerhouse.
 ---
@@ -24,7 +26,7 @@ Plugins are JavaScript/TypeScript modules that:
 1. Receive a context object with SDK client, project info, and utilities
 2. Return a hooks object to extend OpenCode's behavior
 Plugin locations:
-- .opencode/plugin/ (project-level)
+- .opencode/plugins/ (project-level)
 - ~/.config/opencode/plugin/ (global)
 - npm packages via opencode.json
 The Plugin Interface

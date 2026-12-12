@@ -29,7 +29,7 @@ oac-compat convert .claude/config.json -f oac -o agent.md
 For subagents:
 
 ```bash
-oac-compat convert .claude/agents/code-reviewer.md -f oac -o .opencode/agent/code-reviewer.md
+oac-compat convert .claude/agents/code-reviewer.md -f oac -o .opencode/agents/code-reviewer.md
 ```
 
 **Verify the result:**
@@ -140,7 +140,7 @@ You are a senior developer.
 
 | Aspect | Claude Code | OAC |
 |--------|-------------|-----|
-| **Config location** | `.claude/` directory | `.opencode/agent/` directory |
+| **Config location** | `.claude/` directory | `.opencode/agents/` directory |
 | **Primary config** | `config.json` (JSON) | `agent.md` (YAML frontmatter) |
 | **Subagent format** | Markdown with YAML | Markdown with YAML |
 | **Model IDs** | `claude-sonnet-4-20250514` | `claude-sonnet-4` |
@@ -431,7 +431,7 @@ Features that don't fully translate between formats:
 | Granular permissions | Binary modes | Per-path rules | Expand after migration |
 | Permission mode `acceptEdits` | Supported | No direct equivalent | Use `permission: { edit: "allow" }` |
 | Skill directory structure | `.claude/skills/` | `.opencode/skills/` | Move and rename |
-| Agent directory | `.claude/agents/` | `.opencode/agent/` | Move and rename |
+| Agent directory | `.claude/agents/` | `.opencode/agents/` | Move and rename |
 
 ### 7. Validation
 

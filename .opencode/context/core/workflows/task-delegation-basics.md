@@ -94,8 +94,8 @@ Live docs fetched via ExternalScout. Read-only cache.
 
 **Step 5: Delegate**
 ```javascript
-task(
-  subagent_type="TaskManager",
+subagent(
+  agent="TaskManager",
   description="{brief}",
   prompt="Load context from .tmp/sessions/{session-id}/context.md
           {specific instructions}"

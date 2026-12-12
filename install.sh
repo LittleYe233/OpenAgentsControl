@@ -2,7 +2,7 @@
 
 #############################################################################
 # OpenAgents Control Installer
-# Interactive installer for OpenCode agents, commands, tools, and plugins
+# Interactive installer for OpenCode agents, commands, plugins, and skills
 #
 # Compatible with:
 # - macOS (bash 3.2+)
@@ -346,7 +346,7 @@ get_registry_key() {
 }
 
 # Helper function to convert registry path to installation path
-# Registry paths are like ".opencode/agent/foo.md"
+# Registry paths are like ".opencode/agents/foo.md"
 # We need to replace ".opencode" with the actual INSTALL_DIR
 get_install_path() {
     local registry_path=$1
@@ -969,15 +969,13 @@ show_collision_report() {
         # Skip empty entries
         [ -z "$file" ] && continue
         
-        if [[ $file == *"/agent/subagents/"* ]]; then
+        if [[ $file == *"/agents/subagents/"* ]]; then
             subagents+=("$file")
-        elif [[ $file == *"/agent/"* ]]; then
+        elif [[ $file == *"/agents/"* ]]; then
             agents+=("$file")
-        elif [[ $file == *"/command/"* ]]; then
+        elif [[ $file == *"/commands/"* ]]; then
             commands+=("$file")
-        elif [[ $file == *"/tool/"* ]]; then
-            tools+=("$file")
-        elif [[ $file == *"/plugin/"* ]]; then
+        elif [[ $file == *"/plugins/"* ]]; then
             plugins+=("$file")
         elif [[ $file == *"/skills/"* ]]; then
             skills+=("$file")
@@ -1246,7 +1244,7 @@ perform_installation() {
 
     # Post-install: if WSL mode, update agent file to reference platform compatibility
     if [ "$WSL_MODE" = true ]; then
-        local agent_file="${INSTALL_DIR}/agent/core/openagent.md"
+        local agent_file="${INSTALL_DIR}/agents/core/openagent.md"
         if [ -f "$agent_file" ]; then
             local ref_line="- Platform compatibility → @.opencode/context/core/standards/platform-compatibility.md (MANDATORY for Windows)"
             if ! grep -q "platform-compatibility" "$agent_file"; then
@@ -1444,8 +1442,8 @@ main() {
                 echo "  advanced, --advanced      Complete system with all components"
                 echo ""
                 echo -e "${BOLD}Options:${NC}"
-                echo "  --local                   Fetch components from local directory"
-                echo "                            (default if registry.json exists)"
+                echo "  --local                   Fetch components from this local repository"
+                echo "                            (required when testing an uncommitted migration)"
                 echo "  --wsl                     Enable WSL/Windows compatibility mode"
                 echo "                            (installs platform-compatibility context)"
                 echo "  --install-dir PATH        Custom installation directory"

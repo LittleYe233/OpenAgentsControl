@@ -169,8 +169,8 @@ When you install **advanced** profile, you get:
 
 - **Full Documentation**: [README.md](README.md)
 - **Detailed Guide**: [guide.md](guide.md)
-- **Architecture Details**: `.opencode/agent/system-builder.md`
-- **Command Reference**: `.opencode/command/build-context-system.md`
+- **Architecture Details**: `.opencode/agents/system-builder.md`
+- **Command Reference**: `.opencode/commands/build-context-system.md`
 
 ---
 

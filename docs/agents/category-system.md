@@ -22,7 +22,7 @@ The category-based agent system organizes agents into logical categories, making
 ## 📁 Directory Structure
 
 ```
-.opencode/agent/
+.opencode/agents/
 ├── core/                    # Core Agents (System-level)
 │   ├── openagent.md         # Universal coordinator
 │   └── opencoder.md         # Development specialist
@@ -275,7 +275,7 @@ See [ADDING_CATEGORY_AGENT.md](../contributing/ADDING_CATEGORY_AGENT.md) for det
 ### Quick Start
 
 1. **Choose a category** (development, content, data, product, learning)
-2. **Create agent file**: `.opencode/agent/{category}/{agent-name}.md`
+2. **Create agent file**: `.opencode/agents/{category}/{agent-name}.md`
 3. **Add frontmatter** with metadata
 4. **Create tests**: `evals/agents/{category}/{agent-name}/`
 5. **Submit PR**
@@ -284,35 +284,20 @@ See [ADDING_CATEGORY_AGENT.md](../contributing/ADDING_CATEGORY_AGENT.md) for det
 
 ```markdown
 ---
-id: agent-name
 name: Agent Name
 description: Brief description
-category: development
-type: standard
-version: 1.0.0
-author: your-name
-
 mode: primary
 model: anthropic/claude-sonnet-4-5
-temperature: 0.1
-
-tools:
-  read: true
-  write: true
-  edit: true
-  bash: false
-  glob: true
-  grep: true
-  task: true
-
-dependencies:
-  context:
-    - development/patterns
-  tools: []
-
-tags:
-  - development
-  - specialist
+permissions:
+  - action: shell
+    resource: "*"
+    effect: deny
+  - action: edit
+    resource: "*"
+    effect: allow
+  - action: subagent
+    resource: "*"
+    effect: allow
 ---
 
 # Agent Name
@@ -363,7 +348,7 @@ opencode --agent development/frontend-specialist
 
 ```bash
 # Create agent file
-vim .opencode/agent/product/product-manager.md
+vim .opencode/agents/product/product-manager.md
 
 # Create test structure
 mkdir -p evals/agents/product/product-manager/{config,tests}

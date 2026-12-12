@@ -226,7 +226,7 @@ npm run eval:sdk -- --agent=ContextScout --debug
 
 ## Related Documentation
 
-- [ContextScout Agent](.opencode/agent/ContextScout.md)
+- [ContextScout Agent](.opencode/agents/ContextScout.md)
 - [OpenAgent Integration Tests](../../openagent/tests/contextscout-integration/)
 - [Eval Framework Concepts](.opencode/context/openagents-repo/core-concepts/evals.md)
 

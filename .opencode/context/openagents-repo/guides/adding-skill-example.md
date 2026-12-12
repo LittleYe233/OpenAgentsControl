@@ -151,7 +151,7 @@ main().catch(console.error)
 ## Integration with Agents
 
 Skills integrate with agents via:
-- Event hooks (`tool.execute.before`, `tool.execute.after`)
+- V2 tool hooks (`ctx.tool.hook("execute.before"/"execute.after")`)
 - Skill content injection into conversation
 - Output enhancement
 

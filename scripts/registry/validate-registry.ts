@@ -347,7 +347,7 @@ function scanDirectory(dir: string, registryPaths: Set<string>): void {
       // Skip node_modules
       if (entry.name === 'node_modules') continue;
       // Skip plugin internal directories
-      if (relPath.includes('/plugin/docs/') || relPath.includes('/plugin/tests/')) continue;
+      if (relPath.includes('/plugins/') && !relPath.endsWith('/index.ts')) continue;
       // Skip scripts directories
       if (relPath.includes('/scripts/')) continue;
       
@@ -359,9 +359,6 @@ function scanDirectory(dir: string, registryPaths: Set<string>): void {
       // Skip exclusions
       if (entry.name === 'README.md') continue;
       if (entry.name.endsWith('-template.md')) continue;
-      if (relPath.endsWith('/tool/index.ts')) continue;
-      if (relPath.endsWith('/tool/template/index.ts')) continue;
-      if (relPath.endsWith('/plugin/agent-validator.ts')) continue;
       
       // Skip skill support files (only SKILL.md needs to be in registry, all other files are copied with the skill)
       if (relPath.includes('/skills/') && !entry.name.match(/^SKILL\.md$/i)) continue;
@@ -393,7 +390,7 @@ function scanForOrphanedFiles(registry: Registry): void {
     }
   }
   
-  const categories = ['agent', 'command', 'tool', 'plugin', 'context', 'skill'];
+  const categories = ['agents', 'commands', 'plugins', 'context', 'skills'];
   
   for (const category of categories) {
     const categoryDir = join(REPO_ROOT, '.opencode', category);
